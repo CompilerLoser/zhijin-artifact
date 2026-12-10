@@ -4381,15 +4381,15 @@
     {
       "path": "STATUS.txt",
       "source": "experment/STATUS.txt",
-      "source_sha256": "213f811cefd072e236a21d2ec01476fa7375a8780cffa9eaa8720c6d92a1f7aa",
-      "public_sha256": "1856785fbf5c7321e6cf7ebd0a8785ea14f37429d9849cf3b32ea1fa9d8aef26",
+      "source_sha256": "adf874804b2da3cf27c420d7c5f2004a6539dd43447027096c2a713717077587",
+      "public_sha256": "457732fa625a3c5c86bca6d7d0f3e0140966f03a7d49f94df18b5690820e5aa1",
       "deployment_text_normalized": true
     },
     {
       "path": "docs/COMPASS.txt",
       "source": "experment/COMPASS.txt",
-      "source_sha256": "be17888c4c018230377f26bd2695ca623cc3ebe4a9f69d6e63682052584d8bbe",
-      "public_sha256": "be17888c4c018230377f26bd2695ca623cc3ebe4a9f69d6e63682052584d8bbe",
+      "source_sha256": "4b18d65dfebd152929a1fa3b53be650047be0488496edec0836e7deb42708b40",
+      "public_sha256": "4b18d65dfebd152929a1fa3b53be650047be0488496edec0836e7deb42708b40",
       "deployment_text_normalized": false
     },
     {
@@ -10285,6 +10285,20 @@
       "source_sha256": "3d5c251985db462ca50828cf7c527b1f01054e9672fd9abb8300b3bc8b7c9425",
       "public_sha256": "3d5c251985db462ca50828cf7c527b1f01054e9672fd9abb8300b3bc8b7c9425",
       "deployment_text_normalized": false
+    },
+    {
+      "path": "docs/reviews/2026-12-10-gemini-feedback.txt",
+      "source": "experment/docs/reviews/2026-12-10-gemini-feedback.txt",
+      "source_sha256": "0039fd3d7a4f83bcf2aef733be64b797977c9e01e7b795c895f69ed9ffe41c9b",
+      "public_sha256": "0039fd3d7a4f83bcf2aef733be64b797977c9e01e7b795c895f69ed9ffe41c9b",
+      "deployment_text_normalized": false
+    },
+    {
+      "path": "docs/reviews/2026-12-10-author-direction.md",
+      "source": "experment/docs/reviews/2026-12-10-author-direction.md",
+      "source_sha256": "4823c8dc5cfc932491b5cc28365d7bdf2af51968c04af4f666563a21f88360cf",
+      "public_sha256": "4823c8dc5cfc932491b5cc28365d7bdf2af51968c04af4f666563a21f88360cf",
+      "deployment_text_normalized": false
     }
   ],
   "authored_review_documents": [
@@ -10303,5 +10317,10 @@
     "broken_review_links": 0,
     "known_private_identifier_or_credential_findings": 0,
     "new_gpu_experiments": false
+  },
+  "review_update": {
+    "date": "2026-12-10",
+    "scope": "Verbatim Gemini feedback, author single-stage 4/8/16-GPU SPMD scope, and FSDP/planning discussion; no new experiments.",
+    "feedback_sha256": "0039fd3d7a4f83bcf2aef733be64b797977c9e01e7b795c895f69ed9ffe41c9b"
   }
 }

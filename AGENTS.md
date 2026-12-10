@@ -3,6 +3,10 @@
 Read README.md, docs/IMPLEMENTATION.md and docs/RESULTS.md before changing code.
 This repository is a review snapshot of a paper-oriented prototype.
 
+- Current experimental scope (author decision, 2026-12-10): pp=1 with
+  4/8/16-GPU SPMD, representative model widths and real inputs, reducing depth
+  as needed for memory. Defer new PP and pipeline-combination work; preserve prior results.
+  See docs/reviews/2026-12-10-author-direction.md for decisions and proposed extensions.
 - Work toward the paper mechanisms: relation analysis, legal grouping,
   joint grouping/sharding/conversion selection, dynamic membership and paired backward execution.
 - Keep changes narrow and checks proportional to the concrete research question.
