@@ -1,0 +1,202 @@
+[
+  {
+    "lengths": [
+      582,
+      58
+    ],
+    "ratio": 4,
+    "strategy": "flat",
+    "local_outputs": 39,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        40,
+        40,
+        40,
+        39
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        120,
+        159
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 1,
+      "backward_value_collectives": 1,
+      "forward_peer_tx_bytes": 1404,
+      "forward_peer_rx_bytes": 1440,
+      "backward_peer_tx_bytes": 1440,
+      "backward_peer_rx_bytes": 1404,
+      "forward_tensor_send_bytes": 1872,
+      "backward_tensor_send_bytes": 1908,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  },
+  {
+    "lengths": [
+      582,
+      58
+    ],
+    "ratio": 4,
+    "strategy": "grouped",
+    "local_outputs": 39,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        40,
+        40,
+        40,
+        39
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        120,
+        159
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 1,
+      "backward_value_collectives": 1,
+      "forward_peer_tx_bytes": 1404,
+      "forward_peer_rx_bytes": 1440,
+      "backward_peer_tx_bytes": 1440,
+      "backward_peer_rx_bytes": 1404,
+      "forward_tensor_send_bytes": 1872,
+      "backward_tensor_send_bytes": 1908,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  },
+  {
+    "lengths": [
+      475
+    ],
+    "ratio": 128,
+    "strategy": "flat",
+    "local_outputs": 0,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        1,
+        1,
+        1,
+        0
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        3,
+        3
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 1,
+      "backward_value_collectives": 1,
+      "forward_peer_tx_bytes": 0,
+      "forward_peer_rx_bytes": 36,
+      "backward_peer_tx_bytes": 36,
+      "backward_peer_rx_bytes": 0,
+      "forward_tensor_send_bytes": 0,
+      "backward_tensor_send_bytes": 36,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  },
+  {
+    "lengths": [
+      475
+    ],
+    "ratio": 128,
+    "strategy": "grouped",
+    "local_outputs": 1,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        2,
+        3
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 1,
+      "backward_value_collectives": 1,
+      "forward_peer_tx_bytes": 36,
+      "forward_peer_rx_bytes": 24,
+      "backward_peer_tx_bytes": 24,
+      "backward_peer_rx_bytes": 36,
+      "forward_tensor_send_bytes": 48,
+      "backward_tensor_send_bytes": 36,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  },
+  {
+    "lengths": [
+      58
+    ],
+    "ratio": 128,
+    "strategy": "flat",
+    "local_outputs": 0,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        0,
+        0
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 0,
+      "backward_value_collectives": 0,
+      "forward_peer_tx_bytes": 0,
+      "forward_peer_rx_bytes": 0,
+      "backward_peer_tx_bytes": 0,
+      "backward_peer_rx_bytes": 0,
+      "forward_tensor_send_bytes": 0,
+      "backward_tensor_send_bytes": 0,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  },
+  {
+    "lengths": [
+      58
+    ],
+    "ratio": 128,
+    "strategy": "grouped",
+    "local_outputs": 0,
+    "status": "PASS",
+    "communication": {
+      "recipe": "dsk-ordered-bank-v1",
+      "counts": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "owner_monotone": true,
+      "local_interval": [
+        0,
+        0
+      ],
+      "count_ID_collectives": 0,
+      "forward_value_collectives": 0,
+      "backward_value_collectives": 0,
+      "forward_peer_tx_bytes": 0,
+      "forward_peer_rx_bytes": 0,
+      "backward_peer_tx_bytes": 0,
+      "backward_peer_rx_bytes": 0,
+      "forward_tensor_send_bytes": 0,
+      "backward_tensor_send_bytes": 0,
+      "note": "Peer payload excludes self; tensor send includes self. No NCCL protocol/header byte estimate; owner CPU metadata and local backward sum execute each invocation."
+    }
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "rank": 0,
+    "dp": 0,
+    "spmd": 0,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 1,
+    "dp": 0,
+    "spmd": 1,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 2,
+    "dp": 0,
+    "spmd": 2,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 3,
+    "dp": 0,
+    "spmd": 3,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 4,
+    "dp": 1,
+    "spmd": 0,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 5,
+    "dp": 1,
+    "spmd": 1,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 6,
+    "dp": 1,
+    "spmd": 2,
+    "host": "cluster-node"
+  },
+  {
+    "rank": 7,
+    "dp": 1,
+    "spmd": 3,
+    "host": "cluster-node"
+  }
+]

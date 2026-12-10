@@ -1,0 +1,12 @@
+{
+  "run.py": "beb5f8b3c961a01b10ebc4e03b10444d62d7072f9a2f30654c3a40b0c0b911f4",
+  "official_freqs.py": "15f06a715d14b25a8f214f906385b0d1a5c171ca8476c4c7aa0e933732236a4b",
+  "load_snapshot.py": "8597554a48189461dc41f78aee52817dd0a4111b12ae7977029ddb91881a73ed",
+  "hca.py": "1bbd70d719eedc0560e5f808c742b6a9afd593a6a8e4560dfdcd559fbf6a940a",
+  "job.sbatch": "724354551a2368e7ceebaaed4f5b2e25aafb5ca2323a7c50048f35b9e8cf5d1b",
+  "settings_snapshot.json": "b6500d8153e30b9421dec840ca5c438135dcf086aacc0e80ba8ee26a6ad39889",
+  "official/LICENSE": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+  "official/INFERENCE_SOURCE.json": "2ff9a2f6e7e3d79270952c755b2f8fe2d3dbd6a215b788bdc599532a5aa1d1e2",
+  "official/inference/config.json": "6cc6f816ca73a8d38750194e330398e4f6955b4b45f674f7d29c96da14ccb733",
+  "official/inference/model.py": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71"
+}

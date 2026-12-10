@@ -1,0 +1,26 @@
+Real DSK layer row execution + automatic planning work package complete, 2026-12-10 ~05:05 Asia/Shanghai.
+
+Implementation (remote src/cfp_next/experment):
+models/dsk_row.py: LayerPlan(query,attention_compression,indexer_compression,world); local mHC/norm/query/MoE with global positions/document masks, actual unique window KV fetch/reverse, both compression chains and fixed backward. Runtime receives only local input/token rows. Parameters replicated with one ordered sum. The reference harness alone constructs full inputs for comparison.
+Replicated candidate has SAME external row->row boundary: entry full-input values and token metadata fetch, local output selection, explicit entry backward. Its already-replicated normalized compression source reads stay local. It does not obtain free full input from the harness.
+Actual decision path is cfp/layer_factors.py: 3 node choices x, 2 query/compression local-factor tables z, actual shared conversion variables y (20 binary variables). 8 complete combinations are checked only AFTER MILP as a CPU oracle. cfp/layer_planner.py remains the cost/oracle utility and historical solver; current scripts invoke layer_factors. No generic VM/event-scheduling framework.
+
+Evidence:
+1784722: 2GPU row-sharded full-layer check PASS,23s, two consecutive real batches and AdamW, both flat/grouped compression.
+1784736: failed before initialization due to old module name shadowing; fixed explicit scripts.layer_profile import. No old source/env edits.
+1784746: 4GPU small complete-layer automatic loop PASS,32s, independent real documents; row and replicated boundaries, all33 parameter gradients/updates verified. Selected row/grouped/grouped. Timings noisy: selected median76.50ms vs row/flat/flat74.05ms; no guaranteed optimal measured ranking claimed.
+1784758: 4GPU standard4K/8K real workload package PASS,41s. Actual totals3896 and8013 tokens,4 complete docs each; calibration and measurement split separate. Same fixed plan + AdamW across both batches. Selected row/flat/flat. Three6-step windows alternate batches: selected median109.864ms, fixed manual row/grouped/grouped109.441ms, replicated/flat/flat258.391ms. Grouping difference is within noise; query-layout difference is not evidence of grouping speedup.
+Raw per-rank transfer counts are in result.json: window incoming rows[0,7,7,7] per batch. Replicated entry incoming rows[2922,2922,2922,2922] and[6009,6009,6009,6012]; input communication is not hidden. Compressed reverse uses actual full-flat all_reduce; counters report collective input elements, not invented wire bytes. Indexer source reverse is currently executed then discarded at its detach boundary, and is charged in the existing recipe (may be elided later).
+Node/local-factor solver was re-run on both existing requests after GPU completion: identical selected plans and objective values, all8 assignments agree with local-factor costs and optimum. Saved plan-factors.json alongside original plan.json; no repeated GPU matrix needed. Current entry scripts now call factor solver.
+
+Scope/memory:
+FP32 research width32/head16/index8/hc4, E8/top2, ratio4 CSA, dropout0, AdamW, pure PyTorch expert reference on both sides. Includes original compressed-RoPE/YaRN, top-k/KL, routing gradients, mHC. No pretrained weights. Full-layer source AST/semantic adapter supports these actual choices, not arbitrary model capture or feature/expert/PP planning.
+Explicit calibrated-dimension guard rejects widening without matching profile changes. Domain max8192 tokens/max64 docs; conservative full query/score/window/compression/MoE/parameter/optimizer managed-buffer estimate +2GiB reserve,4GiB planning budget. Recorded allocator peaks are rank0 samples (about143MB row /405MB replicated), not all-device or external-runtime guarantees.16K not used.
+Official fixed-source materials read: current research branches are current/previous; official ratio4 uses previous/current. Loading official weights requires joint kv/gate/ape permutation. Existing shared random-initialization comparisons remain valid. Ratio128 HCA is NOT implemented and cannot be enabled by just changing a constant.
+
+Reproduction / version:
+Source versions: source.sha256 (2GPU), auto-source-1784736.sha256, auto-source-1784746.sha256, packed-source-1784758.sha256, current-source.sha256.
+From remote root: CFP_NPROC=4 CFP_ENTRY=scripts/auto_layer_packed.py sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+Uses workloads/dsk/load.py and settings.json read-only. Small source/results mirrored locally; raw logs remain huwf/logs/cfp-dsk-JOBID.log.
+All owned jobs terminal; no active process/job at handoff. Storage scan previously completed69.872GB; no duplicate scan, new dependencies, weights or dataset download.
+Next: calibrate representative wider/BF16 settings with configuration-linked dimensions, address measured cost-ranking errors and obvious communication elisions, then extend useful strategy coverage/layers. Do not infer a grouping win from current tiny eager configuration or run a broad kernel-tuning matrix.

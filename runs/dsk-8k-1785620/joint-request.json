@@ -1,0 +1,5181 @@
+{
+  "identity": {
+    "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+    "world": 4,
+    "compute_dtype": "float32",
+    "width": 128,
+    "head_dim": 32,
+    "index_dim": 16,
+    "input_row_width": 512,
+    "recipe": "dsk-csa4-joint-exclusive-phases-v1",
+    "kernel": "FP32 eager full-layer YaRN",
+    "max_tokens": 8192
+  },
+  "configuration": {
+    "vocab_size": 129280,
+    "width": 128,
+    "ratios": [
+      0,
+      0,
+      4,
+      128
+    ],
+    "heads": 8,
+    "head_dim": 32,
+    "query_rank": 64,
+    "index_heads": 8,
+    "index_dim": 16,
+    "rope_dim": 16,
+    "output_groups": 2,
+    "output_rank": 64,
+    "window": 8,
+    "top_k": 2,
+    "expert_width": 256,
+    "experts": 8,
+    "active_experts": 2,
+    "hash_layers": 3,
+    "hash_seed": 917031,
+    "hash_table_path": null,
+    "route_scale": 1.5,
+    "swiglu_limit": 10.0,
+    "hc_mult": 4,
+    "hc_sinkhorn_iters": 20,
+    "hc_eps": 1e-06,
+    "norm_eps": 1e-06,
+    "rope_theta": 10000,
+    "compress_rope_theta": 160000,
+    "original_seq_len": 65536,
+    "rope_factor": 16,
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "compute_dtype": "float32",
+    "kv_accumulation": "float32"
+  },
+  "world": 4,
+  "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-8k-source-v2-dependencies/models/dsk_compress.py",
+  "query": {
+    "row": {
+      "noncompression": 111.22894287109375,
+      "noncompression_samples_ms": [
+        110.9662652015686,
+        111.75864189863205,
+        111.52498424053192,
+        112.11731284856796,
+        111.22894287109375,
+        230.97920417785645,
+        109.78657752275467,
+        111.1801341176033,
+        110.59169471263885
+      ],
+      "entry": 0.0,
+      "entry_samples_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bucket": 1.2771189212799072,
+      "bucket_samples_ms": [
+        1.199968159198761,
+        1.2927576899528503,
+        1.252785325050354,
+        1.2433603405952454,
+        1.2771189212799072,
+        1.1531859636306763,
+        1.346580684185028,
+        1.2994557619094849,
+        1.2883096933364868
+      ],
+      "update": 1.0309293866157532,
+      "update_samples_ms": [
+        1.0264068841934204,
+        1.0494068264961243,
+        0.9760633111000061,
+        1.0366514325141907,
+        1.0309293866157532,
+        1.0556578636169434,
+        0.984877347946167,
+        1.0392442345619202,
+        0.9675025939941406
+      ]
+    },
+    "replicated": {
+      "noncompression": 316.4531961083412,
+      "noncompression_samples_ms": [
+        314.1116350889206,
+        318.0042579770088,
+        317.9864138364792,
+        317.06688553094864,
+        314.7732689976692,
+        317.0999810099602,
+        315.7326728105545,
+        316.4531961083412,
+        315.2877166867256
+      ],
+      "entry": 6.014913320541382,
+      "entry_samples_ms": [
+        5.985066294670105,
+        6.092660129070282,
+        5.901440978050232,
+        6.014913320541382,
+        6.019569933414459,
+        5.902811884880066,
+        7.096312940120697,
+        6.055407226085663,
+        5.878351628780365
+      ],
+      "bucket": 1.1564865708351135,
+      "bucket_samples_ms": [
+        1.1282116174697876,
+        1.1342093348503113,
+        1.1298060417175293,
+        1.1564865708351135,
+        1.1639967560768127,
+        1.1520832777023315,
+        1.4660060405731201,
+        1.4676228165626526,
+        1.5340596437454224
+      ],
+      "update": 0.9907111525535583,
+      "update_samples_ms": [
+        0.9907111525535583,
+        1.0274872183799744,
+        0.979207456111908,
+        0.9599551558494568,
+        1.0121017694473267,
+        0.9697377681732178,
+        1.0128691792488098,
+        1.0096356272697449,
+        0.970207154750824
+      ]
+    }
+  },
+  "factors": {
+    "row": {
+      "attention": {
+        "flat": {
+          "compression": 5.145162343978882,
+          "compression_samples_ms": [
+            5.145162343978882,
+            5.202345550060272,
+            5.106382071971893
+          ],
+          "bank": 1.4408603310585022,
+          "bank_samples_ms": [
+            1.4408603310585022,
+            1.5785843133926392,
+            1.2637078762054443
+          ]
+        },
+        "grouped": {
+          "compression": 5.102664232254028,
+          "compression_samples_ms": [
+            5.078144371509552,
+            5.102664232254028,
+            5.10774552822113
+          ],
+          "bank": 1.3932064175605774,
+          "bank_samples_ms": [
+            1.4318525791168213,
+            1.3823136687278748,
+            1.3932064175605774
+          ]
+        },
+        "feature": {
+          "compression": 5.28949499130249,
+          "compression_samples_ms": [
+            5.306839942932129,
+            5.287185311317444,
+            5.28949499130249
+          ],
+          "bank": 1.0697618126869202,
+          "bank_samples_ms": [
+            1.0697618126869202,
+            1.1062920093536377,
+            1.049041748046875
+          ]
+        }
+      },
+      "indexer": {
+        "flat": {
+          "compression": 5.199000239372253,
+          "compression_samples_ms": [
+            5.199000239372253,
+            5.322754383087158,
+            5.117878317832947
+          ],
+          "bank": 13.706706464290619,
+          "bank_samples_ms": [
+            13.519056141376495,
+            13.766899704933167,
+            13.706706464290619
+          ]
+        },
+        "grouped": {
+          "compression": 5.211375653743744,
+          "compression_samples_ms": [
+            5.211375653743744,
+            5.1931217312812805,
+            5.225017666816711
+          ],
+          "bank": 13.860836625099182,
+          "bank_samples_ms": [
+            13.860836625099182,
+            13.396479189395905,
+            17.046190798282623
+          ]
+        },
+        "feature": {
+          "compression": 5.252845585346222,
+          "compression_samples_ms": [
+            5.239866673946381,
+            5.347266793251038,
+            5.252845585346222
+          ],
+          "bank": 11.830724775791168,
+          "bank_samples_ms": [
+            11.830724775791168,
+            12.410998344421387,
+            9.918570518493652
+          ]
+        }
+      }
+    },
+    "replicated": {
+      "attention": {
+        "flat": {
+          "compression": 4.455327987670898,
+          "compression_samples_ms": [
+            4.455327987670898,
+            4.429146647453308,
+            4.475116729736328
+          ],
+          "bank": 2.162329852581024,
+          "bank_samples_ms": [
+            2.051606774330139,
+            2.1807998418807983,
+            2.162329852581024
+          ]
+        },
+        "grouped": {
+          "compression": 4.485681653022766,
+          "compression_samples_ms": [
+            4.485681653022766,
+            4.439592361450195,
+            4.4964030385017395
+          ],
+          "bank": 2.1154358983039856,
+          "bank_samples_ms": [
+            1.9545555114746094,
+            2.1818801760673523,
+            2.1154358983039856
+          ]
+        },
+        "feature": {
+          "compression": 6.366744637489319,
+          "compression_samples_ms": [
+            6.366744637489319,
+            6.393790245056152,
+            6.349235773086548
+          ],
+          "bank": 1.19752436876297,
+          "bank_samples_ms": [
+            1.19752436876297,
+            1.1256411671638489,
+            1.2807995080947876
+          ]
+        }
+      },
+      "indexer": {
+        "flat": {
+          "compression": 4.329651594161987,
+          "compression_samples_ms": [
+            4.298202693462372,
+            4.385434091091156,
+            4.329651594161987
+          ],
+          "bank": 44.761382043361664,
+          "bank_samples_ms": [
+            41.3266196846962,
+            44.761382043361664,
+            46.03344947099686
+          ]
+        },
+        "grouped": {
+          "compression": 4.378214478492737,
+          "compression_samples_ms": [
+            4.667162895202637,
+            4.3528154492378235,
+            4.378214478492737
+          ],
+          "bank": 42.01727360486984,
+          "bank_samples_ms": [
+            42.01727360486984,
+            40.659964084625244,
+            42.947471141815186
+          ]
+        },
+        "feature": {
+          "compression": 5.955144762992859,
+          "compression_samples_ms": [
+            5.936980247497559,
+            5.955144762992859,
+            5.959890782833099
+          ],
+          "bank": 41.86904430389404,
+          "bank_samples_ms": [
+            41.86904430389404,
+            41.18998348712921,
+            42.25907474756241
+          ]
+        }
+      }
+    }
+  },
+  "memory_bound_bytes": {
+    "row": 20689269280,
+    "replicated": 34111042080
+  },
+  "budget_bytes": 38654705664,
+  "domain": {
+    "max_tokens": 8192,
+    "ratio": 4,
+    "external": "row->row",
+    "precision": "float32"
+  },
+  "calibration": {
+    "lengths": [
+      3889,
+      582,
+      1824,
+      1402,
+      475
+    ],
+    "ids": [
+      "train:00002",
+      "train:00006",
+      "train:00007",
+      "train:00072",
+      "train:00115"
+    ],
+    "setting": "calibration_default8192",
+    "warmup_per_context": 3,
+    "samples_per_context": 3
+  },
+  "raw_rank_samples": [
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.4408603310585022,
+        "compression:attention": 4.941336810588837,
+        "bank:indexer": 13.519056141376495,
+        "compression:indexer": 4.961162805557251,
+        "bucket": 1.199968159198761,
+        "update": 0.9055584669113159,
+        "total": 98.47089648246765
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.4408603310585022,
+        "compression:attention": 6.382197141647339,
+        "bank:indexer": 13.519056141376495,
+        "compression:indexer": 18.480218946933746,
+        "bucket": 1.199968159198761,
+        "update": 0.9055584669113159,
+        "total": 125.43883919715881
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.5785843133926392,
+        "compression:attention": 4.961669445037842,
+        "bank:indexer": 13.766899704933167,
+        "compression:indexer": 4.9516186118125916,
+        "bucket": 1.2927576899528503,
+        "update": 0.9011626243591309,
+        "total": 98.93079102039337
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.5785843133926392,
+        "compression:attention": 6.540253758430481,
+        "bank:indexer": 13.766899704933167,
+        "compression:indexer": 18.718518316745758,
+        "bucket": 1.2927576899528503,
+        "update": 0.9011626243591309,
+        "total": 126.38348340988159
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.2637078762054443,
+        "compression:attention": 4.922650754451752,
+        "bank:indexer": 13.706706464290619,
+        "compression:indexer": 5.0141289830207825,
+        "bucket": 1.252785325050354,
+        "update": 0.8981078863143921,
+        "total": 98.81601482629776
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.2637078762054443,
+        "compression:attention": 6.186358630657196,
+        "bank:indexer": 13.706706464290619,
+        "compression:indexer": 18.7208354473114,
+        "bucket": 1.252785325050354,
+        "update": 0.8981078863143921,
+        "total": 125.8741021156311
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.4318525791168213,
+        "compression:attention": 4.9060434103012085,
+        "bank:indexer": 13.860836625099182,
+        "compression:indexer": 4.975564777851105,
+        "bucket": 1.2433603405952454,
+        "update": 0.9114667773246765,
+        "total": 99.25498813390732
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.4318525791168213,
+        "compression:attention": 6.33789598941803,
+        "bank:indexer": 13.860836625099182,
+        "compression:indexer": 18.836401402950287,
+        "bucket": 1.2433603405952454,
+        "update": 0.9114667773246765,
+        "total": 126.58411264419556
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.3823136687278748,
+        "compression:attention": 4.91216778755188,
+        "bank:indexer": 13.396479189395905,
+        "compression:indexer": 4.9551501870155334,
+        "bucket": 1.2771189212799072,
+        "update": 0.9012222290039062,
+        "total": 98.70672971010208
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.3823136687278748,
+        "compression:attention": 6.294481456279755,
+        "bank:indexer": 13.396479189395905,
+        "compression:indexer": 18.351629376411438,
+        "bucket": 1.2771189212799072,
+        "update": 0.9012222290039062,
+        "total": 125.53118169307709
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.3932064175605774,
+        "compression:attention": 4.931017756462097,
+        "bank:indexer": 17.046190798282623,
+        "compression:indexer": 5.036875605583191,
+        "bucket": 1.1531859636306763,
+        "update": 0.936850905418396,
+        "total": 214.9227038025856
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.3932064175605774,
+        "compression:attention": 6.324224174022675,
+        "bank:indexer": 17.046190798282623,
+        "compression:indexer": 22.083066403865814,
+        "bucket": 1.1531859636306763,
+        "update": 0.936850905418396,
+        "total": 245.42003124952316
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.0697618126869202,
+        "compression:attention": 4.630178213119507,
+        "bank:indexer": 11.830724775791168,
+        "compression:indexer": 5.034506320953369,
+        "bucket": 1.346580684185028,
+        "update": 0.8924901485443115,
+        "total": 98.30160439014435
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.0697618126869202,
+        "compression:attention": 5.699940025806427,
+        "bank:indexer": 11.830724775791168,
+        "compression:indexer": 16.865231096744537,
+        "bucket": 1.346580684185028,
+        "update": 0.8924901485443115,
+        "total": 123.10584634542465
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.1062920093536377,
+        "compression:attention": 4.5177266001701355,
+        "bank:indexer": 12.410998344421387,
+        "compression:indexer": 5.0816610455513,
+        "bucket": 1.2994557619094849,
+        "update": 0.9334012866020203,
+        "total": 99.22651946544647
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1062920093536377,
+        "compression:attention": 5.624018609523773,
+        "bank:indexer": 12.410998344421387,
+        "compression:indexer": 17.492659389972687,
+        "bucket": 1.2994557619094849,
+        "update": 0.9334012866020203,
+        "total": 124.57605451345444
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.049041748046875,
+        "compression:attention": 4.606902599334717,
+        "bank:indexer": 9.918570518493652,
+        "compression:indexer": 5.045458674430847,
+        "bucket": 1.2883096933364868,
+        "update": 0.9231939911842346,
+        "total": 101.16886347532272
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.049041748046875,
+        "compression:attention": 5.655944347381592,
+        "bank:indexer": 9.918570518493652,
+        "compression:indexer": 14.9640291929245,
+        "bucket": 1.2883096933364868,
+        "update": 0.9231939911842346,
+        "total": 124.00034070014954
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.703061819076538,
+        "bank:attention": 2.051606774330139,
+        "compression:attention": 4.077203571796417,
+        "bank:indexer": 41.3266196846962,
+        "compression:indexer": 4.0544793009758,
+        "bucket": 1.1282116174697876,
+        "update": 0.9095221757888794,
+        "total": 273.64470064640045
+      },
+      "inclusive_ms": {
+        "entry": 5.703061819076538,
+        "bank:attention": 2.051606774330139,
+        "compression:attention": 6.128810346126556,
+        "bank:indexer": 41.3266196846962,
+        "compression:indexer": 45.381098985672,
+        "bucket": 1.1282116174697876,
+        "update": 0.9095221757888794,
+        "total": 332.8954055905342
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.80926239490509,
+        "bank:attention": 2.1807998418807983,
+        "compression:attention": 4.037357866764069,
+        "bank:indexer": 44.761382043361664,
+        "compression:indexer": 4.072301089763641,
+        "bucket": 1.1342093348503113,
+        "update": 0.9451806545257568,
+        "total": 273.8781273365021
+      },
+      "inclusive_ms": {
+        "entry": 5.80926239490509,
+        "bank:attention": 2.1807998418807983,
+        "compression:attention": 6.218157708644867,
+        "bank:indexer": 44.761382043361664,
+        "compression:indexer": 48.833683133125305,
+        "bucket": 1.1342093348503113,
+        "update": 0.9451806545257568,
+        "total": 336.8186205625534
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.640335381031036,
+        "bank:attention": 2.162329852581024,
+        "compression:attention": 4.026159644126892,
+        "bank:indexer": 46.03344947099686,
+        "compression:indexer": 4.066340625286102,
+        "bucket": 1.1298060417175293,
+        "update": 0.9438544511795044,
+        "total": 272.6040333509445
+      },
+      "inclusive_ms": {
+        "entry": 5.640335381031036,
+        "bank:attention": 2.162329852581024,
+        "compression:attention": 6.188489496707916,
+        "bank:indexer": 46.03344947099686,
+        "compression:indexer": 50.09979009628296,
+        "bucket": 1.1298060417175293,
+        "update": 0.9438544511795044,
+        "total": 336.60630881786346
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.741797387599945,
+        "bank:attention": 1.9545555114746094,
+        "compression:attention": 4.14421409368515,
+        "bank:indexer": 42.01727360486984,
+        "compression:indexer": 4.091270267963409,
+        "bucket": 1.1564865708351135,
+        "update": 0.9094774723052979,
+        "total": 275.95123648643494
+      },
+      "inclusive_ms": {
+        "entry": 5.741797387599945,
+        "bank:attention": 1.9545555114746094,
+        "compression:attention": 6.0987696051597595,
+        "bank:indexer": 42.01727360486984,
+        "compression:indexer": 46.10854387283325,
+        "bucket": 1.1564865708351135,
+        "update": 0.9094774723052979,
+        "total": 335.9663113951683
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.939774215221405,
+        "bank:attention": 2.1818801760673523,
+        "compression:attention": 4.032425582408905,
+        "bank:indexer": 40.659964084625244,
+        "compression:indexer": 4.044599831104279,
+        "bucket": 1.1639967560768127,
+        "update": 0.9288638830184937,
+        "total": 274.5521366596222
+      },
+      "inclusive_ms": {
+        "entry": 5.939774215221405,
+        "bank:attention": 2.1818801760673523,
+        "compression:attention": 6.214305758476257,
+        "bank:indexer": 40.659964084625244,
+        "compression:indexer": 44.70456391572952,
+        "bucket": 1.1639967560768127,
+        "update": 0.9288638830184937,
+        "total": 333.5036411881447
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.82759827375412,
+        "bank:attention": 2.1154358983039856,
+        "compression:attention": 4.0102750062942505,
+        "bank:indexer": 42.947471141815186,
+        "compression:indexer": 4.16102260351181,
+        "bucket": 1.1520832777023315,
+        "update": 0.9374618530273438,
+        "total": 274.5874300599098
+      },
+      "inclusive_ms": {
+        "entry": 5.82759827375412,
+        "bank:attention": 2.1154358983039856,
+        "compression:attention": 6.125710904598236,
+        "bank:indexer": 42.947471141815186,
+        "compression:indexer": 47.108493745326996,
+        "bucket": 1.1520832777023315,
+        "update": 0.9374618530273438,
+        "total": 335.73877811431885
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2040,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 6.9914087653160095,
+        "bank:attention": 1.19752436876297,
+        "compression:attention": 5.35120815038681,
+        "bank:indexer": 41.86904430389404,
+        "compression:indexer": 5.758732557296753,
+        "bucket": 1.4660060405731201,
+        "update": 1.0128691792488098,
+        "total": 273.9223539829254
+      },
+      "inclusive_ms": {
+        "entry": 6.9914087653160095,
+        "bank:attention": 1.19752436876297,
+        "compression:attention": 6.54873251914978,
+        "bank:indexer": 41.86904430389404,
+        "compression:indexer": 47.627776861190796,
+        "bucket": 1.4660060405731201,
+        "update": 1.0128691792488098,
+        "total": 337.56914734840393
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.815617740154266,
+        "bank:attention": 1.1256411671638489,
+        "compression:attention": 5.653850734233856,
+        "bank:indexer": 41.18998348712921,
+        "compression:indexer": 5.836673080921173,
+        "bucket": 1.4676228165626526,
+        "update": 0.963166356086731,
+        "total": 275.11676400899887
+      },
+      "inclusive_ms": {
+        "entry": 5.815617740154266,
+        "bank:attention": 1.1256411671638489,
+        "compression:attention": 6.779491901397705,
+        "bank:indexer": 41.18998348712921,
+        "compression:indexer": 47.026656568050385,
+        "bucket": 1.4676228165626526,
+        "update": 0.963166356086731,
+        "total": 337.1693193912506
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 0,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.6497156620025635,
+        "bank:attention": 1.2807995080947876,
+        "compression:attention": 5.599282681941986,
+        "bank:indexer": 42.25907474756241,
+        "compression:indexer": 5.731537938117981,
+        "bucket": 1.5340596437454224,
+        "update": 0.8941963315010071,
+        "total": 272.88535237312317
+      },
+      "inclusive_ms": {
+        "entry": 5.6497156620025635,
+        "bank:attention": 1.2807995080947876,
+        "compression:attention": 6.880082190036774,
+        "bank:indexer": 42.25907474756241,
+        "compression:indexer": 47.99061268568039,
+        "bucket": 1.5340596437454224,
+        "update": 0.8941963315010071,
+        "total": 335.8340188860893
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.3966560363769531,
+        "compression:attention": 4.955865442752838,
+        "bank:indexer": 11.811763048171997,
+        "compression:indexer": 5.009129643440247,
+        "bucket": 1.0967925190925598,
+        "update": 0.9117648005485535,
+        "total": 100.24327784776688
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.3966560363769531,
+        "compression:attention": 6.352521479129791,
+        "bank:indexer": 11.811763048171997,
+        "compression:indexer": 16.820892691612244,
+        "bucket": 1.0967925190925598,
+        "update": 0.9117648005485535,
+        "total": 125.42524933815002
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.4504045248031616,
+        "compression:attention": 5.051955580711365,
+        "bank:indexer": 12.540146708488464,
+        "compression:indexer": 5.103379487991333,
+        "bucket": 1.119568943977356,
+        "update": 0.945746898651123,
+        "total": 100.0981256365776
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.4504045248031616,
+        "compression:attention": 6.502360105514526,
+        "bank:indexer": 12.540146708488464,
+        "compression:indexer": 17.643526196479797,
+        "bucket": 1.119568943977356,
+        "update": 0.945746898651123,
+        "total": 126.30932778120041
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.2416839599609375,
+        "compression:attention": 4.960246384143829,
+        "bank:indexer": 12.599378824234009,
+        "compression:indexer": 5.0368532538414,
+        "bucket": 1.1208057403564453,
+        "update": 0.9290426969528198,
+        "total": 99.90742802619934
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.2416839599609375,
+        "compression:attention": 6.201930344104767,
+        "bank:indexer": 12.599378824234009,
+        "compression:indexer": 17.63623207807541,
+        "bucket": 1.1208057403564453,
+        "update": 0.9290426969528198,
+        "total": 125.79543888568878
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              3,
+              0,
+              3,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.391880214214325,
+        "compression:attention": 4.95322048664093,
+        "bank:indexer": 12.609027326107025,
+        "compression:indexer": 5.016505718231201,
+        "bucket": 1.0960698127746582,
+        "update": 0.9531006217002869,
+        "total": 100.54732114076614
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.391880214214325,
+        "compression:attention": 6.345100700855255,
+        "bank:indexer": 12.609027326107025,
+        "compression:indexer": 17.625533044338226,
+        "bucket": 1.0960698127746582,
+        "update": 0.9531006217002869,
+        "total": 126.56712532043457
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.370549201965332,
+        "compression:attention": 4.953734576702118,
+        "bank:indexer": 10.90819388628006,
+        "compression:indexer": 4.983678460121155,
+        "bucket": 1.0326355695724487,
+        "update": 0.9318813681602478,
+        "total": 101.30520910024643
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.370549201965332,
+        "compression:attention": 6.32428377866745,
+        "bank:indexer": 10.90819388628006,
+        "compression:indexer": 15.891872346401215,
+        "bucket": 1.0326355695724487,
+        "update": 0.9318813681602478,
+        "total": 125.48588216304779
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.3602375984191895,
+        "compression:attention": 4.938386380672455,
+        "bank:indexer": 15.440702438354492,
+        "compression:indexer": 5.0445497035980225,
+        "bucket": 1.0889992117881775,
+        "update": 0.9717494249343872,
+        "total": 216.50199592113495
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.3602375984191895,
+        "compression:attention": 6.298623979091644,
+        "bank:indexer": 15.440702438354492,
+        "compression:indexer": 20.485252141952515,
+        "bucket": 1.0889992117881775,
+        "update": 0.9717494249343872,
+        "total": 245.34662067890167
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              7,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.0640397667884827,
+        "compression:attention": 4.6400874853134155,
+        "bank:indexer": 9.949207305908203,
+        "compression:indexer": 5.036242306232452,
+        "bucket": 0.9718835353851318,
+        "update": 0.9277090430259705,
+        "total": 100.64174979925156
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.0640397667884827,
+        "compression:attention": 5.704127252101898,
+        "bank:indexer": 9.949207305908203,
+        "compression:indexer": 14.985449612140656,
+        "bucket": 0.9718835353851318,
+        "update": 0.9277090430259705,
+        "total": 123.23091924190521
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.055210828781128,
+        "compression:attention": 4.638291895389557,
+        "bank:indexer": 11.659584939479828,
+        "compression:indexer": 5.136802792549133,
+        "bucket": 1.11282616853714,
+        "update": 0.9450763463973999,
+        "total": 100.0024601817131
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.055210828781128,
+        "compression:attention": 5.693502724170685,
+        "bank:indexer": 11.659584939479828,
+        "compression:indexer": 16.79638773202896,
+        "bucket": 1.11282616853714,
+        "update": 0.9450763463973999,
+        "total": 124.55025315284729
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.04416161775589,
+        "compression:attention": 4.614725708961487,
+        "bank:indexer": 8.221544325351715,
+        "compression:indexer": 5.055651068687439,
+        "bucket": 1.0767728090286255,
+        "update": 0.9435117244720459,
+        "total": 102.94321179389954
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.04416161775589,
+        "compression:attention": 5.658887326717377,
+        "bank:indexer": 8.221544325351715,
+        "compression:indexer": 13.277195394039154,
+        "bucket": 1.0767728090286255,
+        "update": 0.9435117244720459,
+        "total": 123.89957904815674
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.622491240501404,
+        "bank:attention": 1.8412619829177856,
+        "compression:attention": 4.066742956638336,
+        "bank:indexer": 35.08742153644562,
+        "compression:indexer": 4.096753895282745,
+        "bucket": 1.0841339826583862,
+        "update": 0.9907111525535583,
+        "total": 279.95745837688446
+      },
+      "inclusive_ms": {
+        "entry": 5.622491240501404,
+        "bank:attention": 1.8412619829177856,
+        "compression:attention": 5.908004939556122,
+        "bank:indexer": 35.08742153644562,
+        "compression:indexer": 39.18417543172836,
+        "bucket": 1.0841339826583862,
+        "update": 0.9907111525535583,
+        "total": 332.7469751238823
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.923531949520111,
+        "bank:attention": 1.9838660955429077,
+        "compression:attention": 4.050076007843018,
+        "bank:indexer": 38.4363979101181,
+        "compression:indexer": 4.110395908355713,
+        "bucket": 1.07632577419281,
+        "update": 0.8908435702323914,
+        "total": 280.2780717611313
+      },
+      "inclusive_ms": {
+        "entry": 5.923531949520111,
+        "bank:attention": 1.9838660955429077,
+        "compression:attention": 6.033942103385925,
+        "bank:indexer": 38.4363979101181,
+        "compression:indexer": 42.546793818473816,
+        "bucket": 1.07632577419281,
+        "update": 0.8908435702323914,
+        "total": 336.74950897693634
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.823470652103424,
+        "bank:attention": 1.8602833151817322,
+        "compression:attention": 4.074260592460632,
+        "bank:indexer": 38.81407529115677,
+        "compression:indexer": 4.089489579200745,
+        "bucket": 1.0564178228378296,
+        "update": 0.9438395500183105,
+        "total": 279.87827360630035
+      },
+      "inclusive_ms": {
+        "entry": 5.823470652103424,
+        "bank:attention": 1.8602833151817322,
+        "compression:attention": 5.9345439076423645,
+        "bank:indexer": 38.81407529115677,
+        "compression:indexer": 42.90356487035751,
+        "bucket": 1.0564178228378296,
+        "update": 0.9438395500183105,
+        "total": 336.5401104092598
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.873501300811768,
+        "bank:attention": 1.8677860498428345,
+        "compression:attention": 4.054144024848938,
+        "bank:indexer": 35.81447899341583,
+        "compression:indexer": 4.667162895202637,
+        "bucket": 1.1061355471611023,
+        "update": 0.9599551558494568,
+        "total": 281.5769538283348
+      },
+      "inclusive_ms": {
+        "entry": 5.873501300811768,
+        "bank:attention": 1.8677860498428345,
+        "compression:attention": 5.9219300746917725,
+        "bank:indexer": 35.81447899341583,
+        "compression:indexer": 40.48164188861847,
+        "bucket": 1.1061355471611023,
+        "update": 0.9599551558494568,
+        "total": 335.9201177954674
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.8455318212509155,
+        "bank:attention": 1.8219947814941406,
+        "compression:attention": 4.068396985530853,
+        "bank:indexer": 35.91901808977127,
+        "compression:indexer": 4.1220784187316895,
+        "bucket": 1.118585467338562,
+        "update": 0.9445697069168091,
+        "total": 279.5077785849571
+      },
+      "inclusive_ms": {
+        "entry": 5.8455318212509155,
+        "bank:attention": 1.8219947814941406,
+        "compression:attention": 5.890391767024994,
+        "bank:indexer": 35.91901808977127,
+        "compression:indexer": 40.04109650850296,
+        "bucket": 1.118585467338562,
+        "update": 0.9445697069168091,
+        "total": 333.34795385599136
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.85927814245224,
+        "bank:attention": 1.7046630382537842,
+        "compression:attention": 4.076018929481506,
+        "bank:indexer": 36.825425922870636,
+        "compression:indexer": 4.210405051708221,
+        "bucket": 1.1086612939834595,
+        "update": 0.9365081787109375,
+        "total": 280.980221927166
+      },
+      "inclusive_ms": {
+        "entry": 5.85927814245224,
+        "bank:attention": 1.7046630382537842,
+        "compression:attention": 5.7806819677352905,
+        "bank:indexer": 36.825425922870636,
+        "compression:indexer": 41.03583097457886,
+        "bucket": 1.1086612939834595,
+        "update": 0.9365081787109375,
+        "total": 335.70118248462677
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 6.941691040992737,
+        "bank:attention": 1.184709370136261,
+        "compression:attention": 5.335897207260132,
+        "bank:indexer": 35.590171813964844,
+        "compression:indexer": 5.744971334934235,
+        "bucket": 1.4132186770439148,
+        "update": 0.9842664003372192,
+        "total": 280.2139222621918
+      },
+      "inclusive_ms": {
+        "entry": 6.941691040992737,
+        "bank:attention": 1.184709370136261,
+        "compression:attention": 6.520606577396393,
+        "bank:indexer": 35.590171813964844,
+        "compression:indexer": 41.33514314889908,
+        "bucket": 1.4132186770439148,
+        "update": 0.9842664003372192,
+        "total": 337.4088481068611
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.97778707742691,
+        "bank:attention": 1.1127293109893799,
+        "compression:attention": 5.357109010219574,
+        "bank:indexer": 35.48898547887802,
+        "compression:indexer": 5.81379234790802,
+        "bucket": 1.4161989092826843,
+        "update": 0.9150058031082153,
+        "total": 281.0550406575203
+      },
+      "inclusive_ms": {
+        "entry": 5.97778707742691,
+        "bank:attention": 1.1127293109893799,
+        "compression:attention": 6.469838321208954,
+        "bank:indexer": 35.48898547887802,
+        "compression:indexer": 41.30277782678604,
+        "bucket": 1.4161989092826843,
+        "update": 0.9150058031082153,
+        "total": 337.1366485953331
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 1,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.711846053600311,
+        "bank:attention": 1.2645572423934937,
+        "compression:attention": 5.306698381900787,
+        "bank:indexer": 34.71842408180237,
+        "compression:indexer": 5.725331604480743,
+        "bucket": 1.4791712164878845,
+        "update": 0.9610652923583984,
+        "total": 280.5934175848961
+      },
+      "inclusive_ms": {
+        "entry": 5.711846053600311,
+        "bank:attention": 1.2645572423934937,
+        "compression:attention": 6.571255624294281,
+        "bank:indexer": 34.71842408180237,
+        "compression:indexer": 40.44375568628311,
+        "bucket": 1.4791712164878845,
+        "update": 0.9610652923583984,
+        "total": 335.7605114579201
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.1585280299186707,
+        "compression:attention": 5.145162343978882,
+        "bank:indexer": 2.529717981815338,
+        "compression:indexer": 5.199000239372253,
+        "bucket": 0.9599104523658752,
+        "update": 1.0263100266456604,
+        "total": 109.58555340766907
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1585280299186707,
+        "compression:attention": 6.3036903738975525,
+        "bank:indexer": 2.529717981815338,
+        "compression:indexer": 7.7287182211875916,
+        "bucket": 0.9599104523658752,
+        "update": 1.0263100266456604,
+        "total": 125.60418248176575
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.2050271034240723,
+        "compression:attention": 5.199693143367767,
+        "bank:indexer": 2.1374747157096863,
+        "compression:indexer": 5.322754383087158,
+        "bucket": 0.9625852108001709,
+        "update": 1.0491088032722473,
+        "total": 110.79449206590652
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.2050271034240723,
+        "compression:attention": 6.40472024679184,
+        "bank:indexer": 2.1374747157096863,
+        "compression:indexer": 7.4602290987968445,
+        "bucket": 0.9625852108001709,
+        "update": 1.0491088032722473,
+        "total": 126.67113542556763
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.1685192584991455,
+        "compression:attention": 5.082607269287109,
+        "bank:indexer": 3.6637336015701294,
+        "compression:indexer": 5.096353590488434,
+        "bucket": 0.977247953414917,
+        "update": 0.9760633111000061,
+        "total": 108.9138612151146
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1685192584991455,
+        "compression:attention": 6.251126527786255,
+        "bank:indexer": 3.6637336015701294,
+        "compression:indexer": 8.760087192058563,
+        "bucket": 0.977247953414917,
+        "update": 0.9760633111000061,
+        "total": 125.87838619947433
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 511,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              1,
+              0,
+              6
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.1773556470870972,
+        "compression:attention": 5.076177418231964,
+        "bank:indexer": 2.103358507156372,
+        "compression:indexer": 5.205854773521423,
+        "bucket": 0.9568482637405396,
+        "update": 1.0080188512802124,
+        "total": 111.19430512189865
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1773556470870972,
+        "compression:attention": 6.253533065319061,
+        "bank:indexer": 2.103358507156372,
+        "compression:indexer": 7.309213280677795,
+        "bucket": 0.9568482637405396,
+        "update": 1.0080188512802124,
+        "total": 126.72191858291626
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.1653229594230652,
+        "compression:attention": 5.0741881132125854,
+        "bank:indexer": 2.051897346973419,
+        "compression:indexer": 5.1926299929618835,
+        "bucket": 0.9568482637405396,
+        "update": 1.0308250784873962,
+        "total": 110.27567833662033
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1653229594230652,
+        "compression:attention": 6.239511072635651,
+        "bank:indexer": 2.051897346973419,
+        "compression:indexer": 7.244527339935303,
+        "bucket": 0.9568482637405396,
+        "update": 1.0308250784873962,
+        "total": 125.74739009141922
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.16739422082901,
+        "compression:attention": 5.087941884994507,
+        "bank:indexer": 2.1121278405189514,
+        "compression:indexer": 5.213335156440735,
+        "bucket": 0.9514912962913513,
+        "update": 1.0556578636169434,
+        "total": 230.05152493715286
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.16739422082901,
+        "compression:attention": 6.255336105823517,
+        "bank:indexer": 2.1121278405189514,
+        "compression:indexer": 7.325462996959686,
+        "bucket": 0.9514912962913513,
+        "update": 1.0556578636169434,
+        "total": 245.63947319984436
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              5,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 0.4884302616119385,
+        "compression:attention": 5.299314856529236,
+        "bank:indexer": 1.0967031121253967,
+        "compression:indexer": 5.236513912677765,
+        "bucket": 0.9485185146331787,
+        "update": 0.984877347946167,
+        "total": 109.14997011423111
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.4884302616119385,
+        "compression:attention": 5.787745118141174,
+        "bank:indexer": 1.0967031121253967,
+        "compression:indexer": 6.333217024803162,
+        "bucket": 0.9485185146331787,
+        "update": 0.984877347946167,
+        "total": 123.20432811975479
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 0.4833638668060303,
+        "compression:attention": 5.275309085845947,
+        "bank:indexer": 2.0872801542282104,
+        "compression:indexer": 5.337223410606384,
+        "bucket": 0.9424611926078796,
+        "update": 1.0392442345619202,
+        "total": 109.58023369312286
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.4833638668060303,
+        "compression:attention": 5.7586729526519775,
+        "bank:indexer": 2.0872801542282104,
+        "compression:indexer": 7.424503564834595,
+        "bucket": 0.9424611926078796,
+        "update": 1.0392442345619202,
+        "total": 124.74511563777924
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 0.49185752868652344,
+        "compression:attention": 5.28949499130249,
+        "bank:indexer": 1.5858635306358337,
+        "compression:indexer": 5.247227847576141,
+        "bucket": 0.935383141040802,
+        "update": 0.9675025939941406,
+        "total": 109.31092500686646
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.49185752868652344,
+        "compression:attention": 5.781352519989014,
+        "bank:indexer": 1.5858635306358337,
+        "compression:indexer": 6.833091378211975,
+        "bucket": 0.935383141040802,
+        "update": 0.9675025939941406,
+        "total": 123.82825464010239
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.985066294670105,
+        "bank:attention": 1.7577633261680603,
+        "compression:attention": 4.316613078117371,
+        "bank:indexer": 3.9067342877388,
+        "compression:indexer": 4.29331511259079,
+        "bucket": 0.9352415800094604,
+        "update": 0.9687244892120361,
+        "total": 310.5580359697342
+      },
+      "inclusive_ms": {
+        "entry": 5.985066294670105,
+        "bank:attention": 1.7577633261680603,
+        "compression:attention": 6.074376404285431,
+        "bank:indexer": 3.9067342877388,
+        "compression:indexer": 8.20004940032959,
+        "bucket": 0.9352415800094604,
+        "update": 0.9687244892120361,
+        "total": 332.7214941382408
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.966544151306152,
+        "bank:attention": 1.9529536366462708,
+        "compression:attention": 4.318341612815857,
+        "bank:indexer": 3.7411078810691833,
+        "compression:indexer": 4.385434091091156,
+        "bucket": 0.9428933262825012,
+        "update": 1.0271593928337097,
+        "total": 314.57262486219406
+      },
+      "inclusive_ms": {
+        "entry": 5.966544151306152,
+        "bank:attention": 1.9529536366462708,
+        "compression:attention": 6.271295249462128,
+        "bank:indexer": 3.7411078810691833,
+        "compression:indexer": 8.12654197216034,
+        "bucket": 0.9428933262825012,
+        "update": 1.0271593928337097,
+        "total": 336.9070589542389
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.901440978050232,
+        "bank:attention": 1.7375722527503967,
+        "compression:attention": 4.353344440460205,
+        "bank:indexer": 5.531884729862213,
+        "compression:indexer": 4.323981702327728,
+        "bucket": 0.9207725524902344,
+        "update": 0.9787902235984802,
+        "total": 312.90625035762787
+      },
+      "inclusive_ms": {
+        "entry": 5.901440978050232,
+        "bank:attention": 1.7375722527503967,
+        "compression:attention": 6.090916693210602,
+        "bank:indexer": 5.531884729862213,
+        "compression:indexer": 9.855866432189941,
+        "bucket": 0.9207725524902344,
+        "update": 0.9787902235984802,
+        "total": 336.65403723716736
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 128,
+            "pool_rows": 511,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2048,
+            "projection_columns": 64,
+            "pool_rows": 511,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 6.014913320541382,
+        "bank:attention": 1.8542036414146423,
+        "compression:attention": 4.351481795310974,
+        "bank:indexer": 2.6445165276527405,
+        "compression:indexer": 4.306696355342865,
+        "bucket": 0.9428411722183228,
+        "update": 0.9545683860778809,
+        "total": 314.86503779888153
+      },
+      "inclusive_ms": {
+        "entry": 6.014913320541382,
+        "bank:attention": 1.8542036414146423,
+        "compression:attention": 6.2056854367256165,
+        "bank:indexer": 2.6445165276527405,
+        "compression:indexer": 6.9512128829956055,
+        "bucket": 0.9428411722183228,
+        "update": 0.9545683860778809,
+        "total": 335.93425899744034
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 6.019569933414459,
+        "bank:attention": 1.773923635482788,
+        "compression:attention": 4.368923604488373,
+        "bank:indexer": 2.1398141980171204,
+        "compression:indexer": 4.286348819732666,
+        "bucket": 0.9530782699584961,
+        "update": 1.0121017694473267,
+        "total": 312.97558546066284
+      },
+      "inclusive_ms": {
+        "entry": 6.019569933414459,
+        "bank:attention": 1.773923635482788,
+        "compression:attention": 6.142847239971161,
+        "bank:indexer": 2.1398141980171204,
+        "compression:indexer": 6.426163017749786,
+        "bucket": 0.9530782699584961,
+        "update": 1.0121017694473267,
+        "total": 333.52934569120407
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.902811884880066,
+        "bank:attention": 1.7303526401519775,
+        "compression:attention": 4.353351891040802,
+        "bank:indexer": 4.162557423114777,
+        "compression:indexer": 4.342958331108093,
+        "bucket": 0.9440183639526367,
+        "update": 0.9697005152702332,
+        "total": 313.3515194058418
+      },
+      "inclusive_ms": {
+        "entry": 5.902811884880066,
+        "bank:attention": 1.7303526401519775,
+        "compression:attention": 6.0837045311927795,
+        "bank:indexer": 4.162557423114777,
+        "compression:indexer": 8.50551575422287,
+        "bucket": 0.9440183639526367,
+        "update": 0.9697005152702332,
+        "total": 335.7572704553604
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 7.096312940120697,
+        "bank:attention": 0.7080063223838806,
+        "compression:attention": 6.366744637489319,
+        "bank:indexer": 3.612048923969269,
+        "compression:indexer": 5.881808698177338,
+        "bucket": 0.9292364120483398,
+        "update": 0.9796470403671265,
+        "total": 311.7891848087311
+      },
+      "inclusive_ms": {
+        "entry": 7.096312940120697,
+        "bank:attention": 0.7080063223838806,
+        "compression:attention": 7.0747509598731995,
+        "bank:indexer": 3.612048923969269,
+        "compression:indexer": 9.493857622146606,
+        "bucket": 0.9292364120483398,
+        "update": 0.9796470403671265,
+        "total": 337.36298978328705
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 6.055407226085663,
+        "bank:attention": 0.6623417139053345,
+        "compression:attention": 6.393790245056152,
+        "bank:indexer": 3.0803903937339783,
+        "compression:indexer": 5.955144762992859,
+        "bucket": 0.9265244007110596,
+        "update": 1.0096356272697449,
+        "total": 313.07342648506165
+      },
+      "inclusive_ms": {
+        "entry": 6.055407226085663,
+        "bank:attention": 0.6623417139053345,
+        "compression:attention": 7.056131958961487,
+        "bank:indexer": 3.0803903937339783,
+        "compression:indexer": 9.035535156726837,
+        "bucket": 0.9265244007110596,
+        "update": 1.0096356272697449,
+        "total": 337.15666085481644
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.878351628780365,
+        "bank:attention": 0.667668879032135,
+        "compression:attention": 6.349235773086548,
+        "bank:indexer": 4.359215497970581,
+        "compression:indexer": 5.947642028331757,
+        "bucket": 0.9457170963287354,
+        "update": 0.970207154750824,
+        "total": 310.82871556282043
+      },
+      "inclusive_ms": {
+        "entry": 5.878351628780365,
+        "bank:attention": 0.667668879032135,
+        "compression:attention": 7.016904652118683,
+        "bank:indexer": 4.359215497970581,
+        "compression:indexer": 10.306857526302338,
+        "bucket": 0.9457170963287354,
+        "update": 0.970207154750824,
+        "total": 335.9467536211014
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.1605620384216309,
+        "compression:attention": 5.143202841281891,
+        "bank:indexer": 1.1533349752426147,
+        "compression:indexer": 5.198344588279724,
+        "bucket": 0.9704306721687317,
+        "update": 1.0264068841934204,
+        "total": 110.9662652015686
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1605620384216309,
+        "compression:attention": 6.303764879703522,
+        "bank:indexer": 1.1533349752426147,
+        "compression:indexer": 6.351679563522339,
+        "bucket": 0.9704306721687317,
+        "update": 1.0264068841934204,
+        "total": 125.61854720115662
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.2025684118270874,
+        "compression:attention": 5.202345550060272,
+        "bank:indexer": 1.2076646089553833,
+        "compression:indexer": 5.320370197296143,
+        "bucket": 0.9840130805969238,
+        "update": 1.0494068264961243,
+        "total": 111.75864189863205
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.2025684118270874,
+        "compression:attention": 6.40491396188736,
+        "bank:indexer": 1.2076646089553833,
+        "compression:indexer": 6.528034806251526,
+        "bucket": 0.9840130805969238,
+        "update": 1.0494068264961243,
+        "total": 126.72501057386398
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.1442825198173523,
+        "compression:attention": 5.106382071971893,
+        "bank:indexer": 1.1261329054832458,
+        "compression:indexer": 5.117878317832947,
+        "bucket": 0.9968578815460205,
+        "update": 0.9740814566612244,
+        "total": 111.52498424053192
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1442825198173523,
+        "compression:attention": 6.250664591789246,
+        "bank:indexer": 1.1261329054832458,
+        "compression:indexer": 6.244011223316193,
+        "bucket": 0.9968578815460205,
+        "update": 0.9740814566612244,
+        "total": 125.9905993938446
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "flat",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 508,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 1.1754035949707031,
+        "compression:attention": 5.078144371509552,
+        "bank:indexer": 1.1769458651542664,
+        "compression:indexer": 5.211375653743744,
+        "bucket": 0.9897202253341675,
+        "update": 1.0366514325141907,
+        "total": 112.11731284856796
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1754035949707031,
+        "compression:attention": 6.253547966480255,
+        "bank:indexer": 1.1769458651542664,
+        "compression:indexer": 6.38832151889801,
+        "bucket": 0.9897202253341675,
+        "update": 1.0366514325141907,
+        "total": 126.78555399179459
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 1.1375918984413147,
+        "compression:attention": 5.102664232254028,
+        "bank:indexer": 1.1507868766784668,
+        "compression:indexer": 5.1931217312812805,
+        "bucket": 0.9702667593955994,
+        "update": 1.0309293866157532,
+        "total": 111.22894287109375
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1375918984413147,
+        "compression:attention": 6.240256130695343,
+        "bank:indexer": 1.1507868766784668,
+        "compression:indexer": 6.343908607959747,
+        "bucket": 0.9702667593955994,
+        "update": 1.0309293866157532,
+        "total": 125.81430375576019
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 1.1475682258605957,
+        "compression:attention": 5.10774552822113,
+        "bank:indexer": 1.1598244309425354,
+        "compression:indexer": 5.225017666816711,
+        "bucket": 0.9729489684104919,
+        "update": 1.0554194450378418,
+        "total": 230.97920417785645
+      },
+      "inclusive_ms": {
+        "bank:attention": 1.1475682258605957,
+        "compression:attention": 6.255313754081726,
+        "bank:indexer": 1.1598244309425354,
+        "compression:indexer": 6.384842097759247,
+        "bucket": 0.9729489684104919,
+        "update": 1.0554194450378418,
+        "total": 245.64772844314575
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 32,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "grouped",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 16,
+            "local_pool_rows": 510,
+            "valid_KV": 2041,
+            "bank": "row all-gather / full-bank SUM then select",
+            "source_protocol": "deduplicated counts/IDs/projected rows + scatter-add inverse",
+            "feature_norm_scalar_elements": 0,
+            "feature_norm_collectives": 0,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              0,
+              0,
+              6,
+              0
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "bank:attention": 0.4801228642463684,
+        "compression:attention": 5.306839942932129,
+        "bank:indexer": 0.5091801285743713,
+        "compression:indexer": 5.239866673946381,
+        "bucket": 0.9679123759269714,
+        "update": 0.9722411632537842,
+        "total": 109.78657752275467
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.4801228642463684,
+        "compression:attention": 5.786962807178497,
+        "bank:indexer": 0.5091801285743713,
+        "compression:indexer": 5.749046802520752,
+        "bucket": 0.9679123759269714,
+        "update": 0.9722411632537842,
+        "total": 123.26274067163467
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "bank:attention": 0.47241151332855225,
+        "compression:attention": 5.287185311317444,
+        "bank:indexer": 0.548727810382843,
+        "compression:indexer": 5.347266793251038,
+        "bucket": 0.9611174464225769,
+        "update": 1.0313615202903748,
+        "total": 111.1801341176033
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.47241151332855225,
+        "compression:attention": 5.759596824645996,
+        "bank:indexer": 0.548727810382843,
+        "compression:indexer": 5.895994603633881,
+        "bucket": 0.9611174464225769,
+        "update": 1.0313615202903748,
+        "total": 124.82820451259613
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "row",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "bank:attention": 0.49170106649398804,
+        "compression:attention": 5.288906395435333,
+        "bank:indexer": 0.510677695274353,
+        "compression:indexer": 5.252845585346222,
+        "bucket": 0.9381398558616638,
+        "update": 0.965021550655365,
+        "total": 110.59169471263885
+      },
+      "inclusive_ms": {
+        "bank:attention": 0.49170106649398804,
+        "compression:attention": 5.780607461929321,
+        "bank:indexer": 0.510677695274353,
+        "compression:indexer": 5.763523280620575,
+        "bucket": 0.9381398558616638,
+        "update": 0.965021550655365,
+        "total": 124.03898686170578
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 2043,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 2041,
+            "valid_KV": 2041,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 2041,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              2043,
+              2043,
+              2043,
+              2043
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 5.970768630504608,
+        "bank:attention": 1.0862648487091064,
+        "compression:attention": 4.455327987670898,
+        "bank:indexer": 1.1326968669891357,
+        "compression:indexer": 4.298202693462372,
+        "bucket": 0.9412094950675964,
+        "update": 0.9568408131599426,
+        "total": 314.1116350889206
+      },
+      "inclusive_ms": {
+        "entry": 5.970768630504608,
+        "bank:attention": 1.0862648487091064,
+        "compression:attention": 5.541592836380005,
+        "bank:indexer": 1.1326968669891357,
+        "compression:indexer": 5.430899560451508,
+        "bucket": 0.9412094950675964,
+        "update": 0.9568408131599426,
+        "total": 332.95294642448425
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 128,
+            "pool_rows": 508,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 64,
+            "pool_rows": 508,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 6.092660129070282,
+        "bank:attention": 1.0806024074554443,
+        "compression:attention": 4.429146647453308,
+        "bank:indexer": 1.1491701006889343,
+        "compression:indexer": 4.384763538837433,
+        "bucket": 0.9631142020225525,
+        "update": 1.0274872183799744,
+        "total": 318.0042579770088
+      },
+      "inclusive_ms": {
+        "entry": 6.092660129070282,
+        "bank:attention": 1.0806024074554443,
+        "compression:attention": 5.509749054908752,
+        "bank:indexer": 1.1491701006889343,
+        "compression:indexer": 5.533933639526367,
+        "bucket": 0.9631142020225525,
+        "update": 1.0274872183799744,
+        "total": 337.13120222091675
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 128,
+            "pool_rows": 508,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 64,
+            "pool_rows": 508,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "flat",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.864992737770081,
+        "bank:attention": 1.083076000213623,
+        "compression:attention": 4.475116729736328,
+        "bank:indexer": 1.1575892567634583,
+        "compression:indexer": 4.329651594161987,
+        "bucket": 0.949174165725708,
+        "update": 0.979207456111908,
+        "total": 317.9864138364792
+      },
+      "inclusive_ms": {
+        "entry": 5.864992737770081,
+        "bank:attention": 1.083076000213623,
+        "compression:attention": 5.558192729949951,
+        "bank:indexer": 1.1575892567634583,
+        "compression:indexer": 5.487240850925446,
+        "bucket": 0.949174165725708,
+        "update": 0.979207456111908,
+        "total": 336.8252217769623
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 128,
+            "pool_rows": 508,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "flat",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2036,
+            "projection_columns": 64,
+            "pool_rows": 508,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 6.001681089401245,
+        "bank:attention": 1.0956823825836182,
+        "compression:attention": 4.485681653022766,
+        "bank:indexer": 1.1327490210533142,
+        "compression:indexer": 4.441283643245697,
+        "bucket": 0.9563937783241272,
+        "update": 0.9545832872390747,
+        "total": 317.06688553094864
+      },
+      "inclusive_ms": {
+        "entry": 6.001681089401245,
+        "bank:attention": 1.0956823825836182,
+        "compression:attention": 5.581364035606384,
+        "bank:indexer": 1.1327490210533142,
+        "compression:indexer": 5.574032664299011,
+        "bucket": 0.9563937783241272,
+        "update": 0.9545832872390747,
+        "total": 336.1349403858185
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.915254354476929,
+        "bank:attention": 1.0888352990150452,
+        "compression:attention": 4.439592361450195,
+        "bank:indexer": 1.151442527770996,
+        "compression:indexer": 4.3528154492378235,
+        "bucket": 0.9649172425270081,
+        "update": 1.0118559002876282,
+        "total": 314.7732689976692
+      },
+      "inclusive_ms": {
+        "entry": 5.915254354476929,
+        "bank:attention": 1.0888352990150452,
+        "compression:attention": 5.5284276604652405,
+        "bank:indexer": 1.151442527770996,
+        "compression:indexer": 5.50425797700882,
+        "bucket": 0.9649172425270081,
+        "update": 1.0118559002876282,
+        "total": 333.69798213243484
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "grouped",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.78954815864563,
+        "bank:attention": 1.0832473635673523,
+        "compression:attention": 4.4964030385017395,
+        "bank:indexer": 1.104593276977539,
+        "compression:indexer": 4.378214478492737,
+        "bucket": 0.9412318468093872,
+        "update": 0.9697377681732178,
+        "total": 317.0999810099602
+      },
+      "inclusive_ms": {
+        "entry": 5.78954815864563,
+        "bank:attention": 1.0832473635673523,
+        "compression:attention": 5.579650402069092,
+        "bank:indexer": 1.104593276977539,
+        "compression:indexer": 5.482807755470276,
+        "bucket": 0.9412318468093872,
+        "update": 0.9697377681732178,
+        "total": 335.8629569411278
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 128,
+            "pool_rows": 510,
+            "pool_columns": 32,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "grouped",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 2044,
+            "projection_columns": 64,
+            "pool_rows": 510,
+            "pool_columns": 16,
+            "bank": "row all-gather / full-bank SUM then select",
+            "RMS_SUM_calls": 0
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 0,
+      "exclusive_ms": {
+        "entry": 6.947703659534454,
+        "bank:attention": 0.4691481590270996,
+        "compression:attention": 6.013832986354828,
+        "bank:indexer": 0.46531856060028076,
+        "compression:indexer": 5.936980247497559,
+        "bucket": 0.9429752826690674,
+        "update": 0.979393720626831,
+        "total": 315.7326728105545
+      },
+      "inclusive_ms": {
+        "entry": 6.947703659534454,
+        "bank:attention": 0.4691481590270996,
+        "compression:attention": 6.4829811453819275,
+        "bank:indexer": 0.46531856060028076,
+        "compression:indexer": 6.402298808097839,
+        "bucket": 0.9429752826690674,
+        "update": 0.979393720626831,
+        "total": 337.4880254268646
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 1,
+      "exclusive_ms": {
+        "entry": 5.903840065002441,
+        "bank:attention": 0.4817098379135132,
+        "compression:attention": 6.032563745975494,
+        "bank:indexer": 0.5180016160011292,
+        "compression:indexer": 5.9165358543396,
+        "bucket": 0.9342506527900696,
+        "update": 1.009330153465271,
+        "total": 316.4531961083412
+      },
+      "inclusive_ms": {
+        "entry": 5.903840065002441,
+        "bank:attention": 0.4817098379135132,
+        "compression:attention": 6.514273583889008,
+        "bank:indexer": 0.5180016160011292,
+        "compression:indexer": 6.434537470340729,
+        "bucket": 0.9342506527900696,
+        "update": 1.009330153465271,
+        "total": 337.24942803382874
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "query": "replicated",
+      "strategy": "feature",
+      "sample": 2,
+      "exclusive_ms": {
+        "entry": 5.873776972293854,
+        "bank:attention": 0.4905909299850464,
+        "compression:attention": 6.03920966386795,
+        "bank:indexer": 0.5040094256401062,
+        "compression:indexer": 5.959890782833099,
+        "bucket": 0.9518489241600037,
+        "update": 0.9698271751403809,
+        "total": 315.2877166867256
+      },
+      "inclusive_ms": {
+        "entry": 5.873776972293854,
+        "bank:attention": 0.4905909299850464,
+        "compression:attention": 6.529800593852997,
+        "bank:indexer": 0.5040094256401062,
+        "compression:indexer": 6.463900208473206,
+        "bucket": 0.9518489241600037,
+        "update": 0.9698271751403809,
+        "total": 336.07687056064606
+      },
+      "partition_error_ms": 0.0,
+      "source_loads": [
+        {
+          "chain": "attention",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 32,
+            "pool_rows": 2041,
+            "pool_columns": 8,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        },
+        {
+          "chain": "indexer",
+          "communication": {
+            "recipe": "dsk-csa4-replicated-source-local-projection-bank-v1",
+            "strategy": "feature",
+            "source_protocol": "already replicated source; local read/projection, no source payload collective",
+            "projected_rows": 8172,
+            "projection_columns": 16,
+            "pool_rows": 2041,
+            "pool_columns": 4,
+            "bank": "feature all-gather / reduce-scatter",
+            "RMS_SUM_calls": 2
+          }
+        }
+      ]
+    }
+  ],
+  "aggregation": "same-rank nested exclusive intervals first; per-phase max-rank then median3, query unary median9 across3contexts. Componentwise max/median additive approximation may exceed actual critical path; no subtraction of independent medians, no clamps.",
+  "parameter_shapes": {
+    "p.attention__compress__bias": [
+      4,
+      64
+    ],
+    "p.attention__compress__gate": [
+      128,
+      64
+    ],
+    "p.attention__compress__kv": [
+      128,
+      64
+    ],
+    "p.attention__compress__norm": [
+      32
+    ],
+    "p.attention__indexer__compress__bias": [
+      4,
+      32
+    ],
+    "p.attention__indexer__compress__gate": [
+      128,
+      32
+    ],
+    "p.attention__indexer__compress__kv": [
+      128,
+      32
+    ],
+    "p.attention__indexer__compress__norm": [
+      16
+    ],
+    "p.attention__indexer__q_up": [
+      64,
+      128
+    ],
+    "p.attention__indexer__weights": [
+      128,
+      8
+    ],
+    "p.attention__out_a": [
+      2,
+      128,
+      64
+    ],
+    "p.attention__out_b": [
+      128,
+      128
+    ],
+    "p.attention__q_down": [
+      128,
+      64
+    ],
+    "p.attention__q_norm": [
+      64
+    ],
+    "p.attention__q_up": [
+      64,
+      256
+    ],
+    "p.attention__sink": [
+      8
+    ],
+    "p.attention__window_kv": [
+      128,
+      32
+    ],
+    "p.attention__window_norm": [
+      32
+    ],
+    "p.attn_norm": [
+      128
+    ],
+    "p.ffn_norm": [
+      128
+    ],
+    "p.hc_attn__base": [
+      24
+    ],
+    "p.hc_attn__fn": [
+      512,
+      24
+    ],
+    "p.hc_attn__scale": [
+      3
+    ],
+    "p.hc_ffn__base": [
+      24
+    ],
+    "p.hc_ffn__fn": [
+      512,
+      24
+    ],
+    "p.hc_ffn__scale": [
+      3
+    ],
+    "p.moe__experts__down": [
+      8,
+      256,
+      128
+    ],
+    "p.moe__experts__gate": [
+      8,
+      128,
+      256
+    ],
+    "p.moe__experts__up": [
+      8,
+      128,
+      256
+    ],
+    "p.moe__gate": [
+      128,
+      8
+    ],
+    "p.moe__shared__down": [
+      256,
+      128
+    ],
+    "p.moe__shared__gate": [
+      128,
+      256
+    ],
+    "p.moe__shared__up": [
+      128,
+      256
+    ]
+  },
+  "source_manifest_hash": "6836f61e666ad38045020ed192ed0787ed8f53b01c541fc68395fe7fc9312bf3"
+}

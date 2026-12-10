@@ -1,0 +1,17 @@
+PASS — invocation-local latent request-map reuse,job1785493 COMPLETED elapsed00:01:57,4GPU/16CPU,10min limit,one attempt.
+Switch:model.core.latent_mapping_reuse=True (False default retains old path). Direct helper forward(...,strategy='row',reuse_mapping=True). models/hnet_latent_sharded.py apply_existing_transfer reads unchanged TransferRecord and sends NEW current-layer values. Firstlayer actualtransport.fetch builds counts/IDs/values;next5layers values-only. Sixindependent source leaves/localgraphs;reverse sixfetch_backward calls use same read-only map/scatter-add. shared localvariable/record lives only within oneinvocation;nextstep recomputes selectedcounts/requests/newrecord. No sharedtransport/vendor changes or genericcache framework.
+
+Evidence beyondlabels: localprotocol counters count realfetch/apply/adjoint callsites; benchmark wrapper forwards real dist.all_to_all_single andcounts allinvocations. Everyrank/everycompleteD/selected_row/D step:off42calls,on32calls. Latent counts6->1,IDs6->1,value6->6,adjoint6->6;distinctmappingobjects6->1. Outerconversions/oneparameterSUM unchanged. Emptyowners remain in everyvalue/adjoint communication.
+
+Separate correctnessprocess:two original complete4doc packs14424/10880 then declared2doc1396/3669,threecontinuousAdamWupdates againstserial,eps1e-8/rtol5e-4/atol2e-5 unchanged. Global selectedcounts change[1642,1392,1575,1709]->[1303,1297,1513,667]->[666,1628];lastcase rank2/3emptydocowners. Fulloutputs/loss,probability/encoded/ALLparametergrads,pad/6layers,updates pass. Maxgradientabs1.453e-7,probabilitygrad4.104e-9,postAdamWparameter5.700e-6,loss4.768e-7. Rawvalidation runs/hnet-mapping-reuse-check-1785493. Validationworkers exit before no-oraclebenchmark.
+
+Ablation:manualsameD/selected_row/D,FP32/MATH/IEEE,seed52/freshAdam peroff/on;identicalalternatingpacks,6warm+3windows x2steps. FiniteEMAclasswarmup/privatecaches reused. Allsteps andcompilerevents saved. Windowmeans max-rankms/step:
+off237.151 /123.518 /123.601;
+on119.632 /119.537 /120.118.
+No measuredcompiler/autotune events. Offstep6=357.796ms unexplainedspike retained;notattributedtocompilation andnotremoved. Lateron inherits warmkernelstate;listener/callcounteroverheadincluded. TimedFB/metadata/allcommunication/oneparameterSUM/Adam;diagnosticmax/lossSUM/resultwrite outside. Mechanismablation only;not an end-to-endwin overDDD orformalEvaluation. Measuredpeakallocatedoff580225024/on581783040bytes;no memorysavingclaim.
+
+Identity:eachstep mapping_recipe=per-layer-map-v1 orinvocation-map-v1;mode.reuse/model.research_configuration.latent_mapping_reuse explicit. Original12candidateprofile loaded only as sourceconfiguration/domain provenance,NOT reprofiled orusedtoauto-select newrecipe. Defaultoff preservesoldbehavior/profile. Future auto-use should bind/reprofile selected-row core with theexplicitflag;noinputhash/sourcehash whitelist.
+
+Reproduce: fromremoteexpermentroot,
+sbatch --export=ALL,CFP_HNET_SNAPSHOT=/opt/cfp-workspace/src/cfp_next/experment/runs/hnet-mapping-reuse-source-v1,CFP_HNET_TRITON_CACHE=/opt/cfp-workspace/cache/cfp-next-inputs-20261210/hnet-research-resume-warm-1785143 runs/hnet-mapping-reuse-source-v1/scripts/check_hnet_mapping_reuse.sbatch
+Reusable scripts check_hnet_mapping_reuse.py,bench_hnet_mapping_reuse.py;frozenexactsource andactiveH-Net-onlyfiles retained. Sharedruntime/othermodels/paperuntouched. Cachecombinedincrement4341270bytes(rank0+1080460,privateparent+3260810),df60GiBfree,no root scan/clone/download. STATUS,summary,rawrank/events/joblog saved;no furtherjob.

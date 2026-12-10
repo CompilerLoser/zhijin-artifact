@@ -1,0 +1,7 @@
+Published-tiny-trace adapter — 2026-12-10
+from workloads.blt.published import load_published
+b = load_published('materials/blt')
+# tokens int64, lengths=[81], patches (23 positive lengths, sum82), encoder/decoder IDs
+
+Reads and verifies materials/blt/PUBLISHED_TRACE.json SHA256 references for the two fixed official bbc205c2b7feae2b66c3c76912432002285db559 JSONs. Their tables agree; byte+4 IDs decode the79-byte original UTF-8 text, with BOS1/EOS2 and nb_boe0. The published start vector equals [1]+(entropy>1.335442066192627)[:-1]. Training include_next_token=True forces start IDs[0,1] then shifts thresholds on entropy[1:] by2. Last entropy is below threshold, so no new patch begins at slot81: the last published patch length19 becomes20, giving N+1=82 total without changing any of the81 original patch memberships. Decoder drops first length; every consumed global patch is completed by current position t (logit t targets t+1).
+Exact fixed official patcher and decoder helper bodies were executed via AST extraction in scripts/check_blt_global.py and match the adapter; job1785043 trace record retains lengths/hash. This is a published sample with unknown producing checkpoint/hash, NOT locally run pretrained entropy inference or representative entropy workload. Existing artificial-boundary loader/settings remain available and distinct. No weights or data downloaded.

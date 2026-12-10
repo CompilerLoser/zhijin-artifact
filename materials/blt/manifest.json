@@ -1,0 +1,47 @@
+{
+  "commit": "bbc205c2b7feae2b66c3c76912432002285db559",
+  "files": [
+    {
+      "path": "bytelatent/model/blt.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/blt.py",
+      "sha256": "1604981b9218e81f3b4f04d02d3d7d8431184d1af94d28baa41867a76c0ecf27",
+      "bytes": 39498
+    },
+    {
+      "path": "bytelatent/model/local_models.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/local_models.py",
+      "sha256": "45c4a841ec2dcd7a8d7916fa21e1f167b2d2afaab4edbd81a72beabdbb9cf10c",
+      "bytes": 14530
+    },
+    {
+      "path": "bytelatent/data/patcher.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/patcher.py",
+      "sha256": "8fa2eab345f981250364580e3a2a01e8c4809e9e66755294367b9c50e7b75ba1",
+      "bytes": 24092
+    },
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/LICENSE",
+      "sha256": "176fdd712458a69435102791f06cf14bc66f86089351415c9df9c3c263798631",
+      "bytes": 17689
+    },
+    {
+      "path": "bytelatent/model/latent_transformer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/latent_transformer.py",
+      "sha256": "2dc56c0051a7811c2f4cda57f91b1ccc30f066cbba6c418fb51c89319120654b",
+      "bytes": 5877
+    },
+    {
+      "path": "bytelatent/model/utils.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/utils.py",
+      "sha256": "a05989057bced24438b4610fe3b642f6f784778c171d37f40a9002c6d3827e7b",
+      "bytes": 6368
+    },
+    {
+      "path": "bytelatent/base_transformer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/base_transformer.py",
+      "sha256": "644df3f1b565f82b81a16c41a8ffa38e75efad0a07571883fe207b4801917e57",
+      "bytes": 19940
+    }
+  ]
+}

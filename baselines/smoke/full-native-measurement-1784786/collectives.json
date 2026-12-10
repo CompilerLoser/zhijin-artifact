@@ -1,0 +1,58 @@
+[
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 3,
+    "shapes": [
+      [
+        1948,
+        4,
+        32
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "c10d::allgather_into_tensor_coalesced_",
+    "count": 3,
+    "shapes": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 2,
+    "shapes": [
+      [
+        1948,
+        4,
+        32
+      ]
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 2,
+    "shapes": [
+      [
+        1948,
+        2
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 1,
+    "shapes": [
+      [
+        1948,
+        2
+      ]
+    ]
+  }
+]

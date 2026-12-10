@@ -1,0 +1,105 @@
+{
+  "n": 3896,
+  "lengths": [
+    836,
+    1593,
+    1114,
+    353
+  ],
+  "times": [
+    {
+      "window": 0,
+      "mode": "replicate",
+      "max_rank_ms": 7.1052422523498535
+    },
+    {
+      "window": 0,
+      "mode": "feature",
+      "max_rank_ms": 8.418630599975586
+    },
+    {
+      "window": 0,
+      "mode": "flat",
+      "max_rank_ms": 7.01240348815918
+    },
+    {
+      "window": 0,
+      "mode": "segment",
+      "max_rank_ms": 8.619991302490234
+    },
+    {
+      "window": 1,
+      "mode": "segment",
+      "max_rank_ms": 8.588939666748047
+    },
+    {
+      "window": 1,
+      "mode": "flat",
+      "max_rank_ms": 6.748622894287109
+    },
+    {
+      "window": 1,
+      "mode": "feature",
+      "max_rank_ms": 8.145920753479004
+    },
+    {
+      "window": 1,
+      "mode": "replicate",
+      "max_rank_ms": 6.744408130645752
+    },
+    {
+      "window": 2,
+      "mode": "replicate",
+      "max_rank_ms": 6.716685771942139
+    },
+    {
+      "window": 2,
+      "mode": "feature",
+      "max_rank_ms": 8.000653266906738
+    },
+    {
+      "window": 2,
+      "mode": "flat",
+      "max_rank_ms": 6.710094928741455
+    },
+    {
+      "window": 2,
+      "mode": "segment",
+      "max_rank_ms": 8.322531700134277
+    }
+  ],
+  "counters": {
+    "frames": {
+      "total": 6,
+      "ok": 6
+    },
+    "stats": {
+      "calls_captured": 101,
+      "unique_graphs": 6
+    },
+    "aot_autograd": {
+      "total": 6,
+      "autograd_cache_miss": 6,
+      "autograd_cache_saved": 6,
+      "ok": 6
+    },
+    "inductor": {
+      "fxgraph_cache_miss": 12,
+      "extern_calls": 6,
+      "pattern_matcher_count": 28,
+      "pattern_matcher_nodes": 35,
+      "async_compile_cache_miss": 39,
+      "triton_bundler_save_kernel": 608,
+      "triton_bundler_save_static_autotuner": 10,
+      "benchmarking.InductorBenchmarker.benchmark": 62,
+      "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+    },
+    "graph_break": {},
+    "aten_mm_info": {
+      "aten.mm_s77_64_128": 2,
+      "aten.mm_128_64_s77": 2,
+      "aten.mm_s77_128_64": 1,
+      "aten.addmm_s77_128_64": 1
+    }
+  }
+}

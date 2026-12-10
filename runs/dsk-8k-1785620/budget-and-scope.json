@@ -1,0 +1,138 @@
+{
+  "max_tokens": 8192,
+  "budgets": {
+    "row": {
+      "token_upper_bound": 8192,
+      "observed_tokens": 8192,
+      "world": 4,
+      "mode": "training",
+      "parameters": 35088785,
+      "parameter_optimizer_bucket_bytes": 1122841120,
+      "head_local_rows": 2048,
+      "vocab_workspace_bytes": 8472494080,
+      "cores": [
+        {
+          "query_rows": 2048,
+          "score_bytes": 4294967296,
+          "activation_bytes": 134217728,
+          "source_bank_bytes": 46137344,
+          "entry_bytes": 0
+        },
+        {
+          "query_rows": 2048,
+          "score_bytes": 4294967296,
+          "activation_bytes": 134217728,
+          "source_bank_bytes": 41943040,
+          "entry_bytes": 0
+        }
+      ],
+      "runtime_reserve_bytes": 2147483648,
+      "training_only_bytes": 20689269280,
+      "oracle_extra_bytes": 0,
+      "per_rank_bound_bytes": 20689269280,
+      "work_budget_bytes": 38654705664,
+      "note": "Head remains external row layout;8FP32 local-vocab buffers.32B/parameter includes Adam/SUM/update temps once perresident model. Fullquery core and entry never divided byworld. One2GiB runtime reserve; oracle adds separate full model/global buffers only in validation mode. Conservative estimate, no generic guarantee."
+    },
+    "replicated": {
+      "token_upper_bound": 8192,
+      "observed_tokens": 8192,
+      "world": 4,
+      "mode": "training",
+      "parameters": 35088785,
+      "parameter_optimizer_bucket_bytes": 1122841120,
+      "head_local_rows": 2048,
+      "vocab_workspace_bytes": 8472494080,
+      "cores": [
+        {
+          "query_rows": 8192,
+          "score_bytes": 17179869184,
+          "activation_bytes": 536870912,
+          "source_bank_bytes": 46137344,
+          "entry_bytes": 134217728
+        },
+        {
+          "query_rows": 2048,
+          "score_bytes": 4294967296,
+          "activation_bytes": 134217728,
+          "source_bank_bytes": 41943040,
+          "entry_bytes": 0
+        }
+      ],
+      "runtime_reserve_bytes": 2147483648,
+      "training_only_bytes": 34111042080,
+      "oracle_extra_bytes": 0,
+      "per_rank_bound_bytes": 34111042080,
+      "work_budget_bytes": 38654705664,
+      "note": "Head remains external row layout;8FP32 local-vocab buffers.32B/parameter includes Adam/SUM/update temps once perresident model. Fullquery core and entry never divided byworld. One2GiB runtime reserve; oracle adds separate full model/global buffers only in validation mode. Conservative estimate, no generic guarantee."
+    }
+  },
+  "oracle_estimate": {
+    "token_upper_bound": 8192,
+    "observed_tokens": 8013,
+    "world": 4,
+    "mode": "validation",
+    "parameters": 35088785,
+    "parameter_optimizer_bucket_bytes": 1122841120,
+    "head_local_rows": 2004,
+    "vocab_workspace_bytes": 8290467840,
+    "cores": [
+      {
+        "query_rows": 2004,
+        "score_bytes": 4110861312,
+        "activation_bytes": 131334144,
+        "source_bank_bytes": 45129216,
+        "entry_bytes": 0
+      },
+      {
+        "query_rows": 2004,
+        "score_bytes": 4110861312,
+        "activation_bytes": 131334144,
+        "source_bank_bytes": 41026560,
+        "entry_bytes": 0
+      }
+    ],
+    "runtime_reserve_bytes": 2147483648,
+    "training_only_bytes": 20131339296,
+    "oracle_extra_bytes": 68283319840,
+    "per_rank_bound_bytes": 88414659136,
+    "work_budget_bytes": 38654705664,
+    "note": "Head remains external row layout;8FP32 local-vocab buffers.32B/parameter includes Adam/SUM/update temps once perresident model. Fullquery core and entry never divided byworld. One2GiB runtime reserve; oracle adds separate full model/global buffers only in validation mode. Conservative estimate, no generic guarantee."
+  },
+  "validation": "SKIPPED_UNSAFE_ORACLE_BUDGET; numerical evidence remains1785524 small640/1082, no8K numerical certificate",
+  "inputs": [
+    {
+      "lengths": [
+        3889,
+        582,
+        1824,
+        1402,
+        475
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00006",
+        "train:00007",
+        "train:00072",
+        "train:00115"
+      ],
+      "sha256": "0d815eff250a5935412a584a5e27ad28a5eb59792628c32a0f9bd042860f83df",
+      "setting": "calibration_default8192"
+    },
+    {
+      "lengths": [
+        4470,
+        836,
+        1593,
+        1114
+      ],
+      "document_ids": [
+        "train:00000",
+        "train:00003",
+        "train:00004",
+        "train:00008"
+      ],
+      "sha256": "efa561a814dbe135132244b91d9951c910f7e8b38fc7c862df070dca8a483122",
+      "setting": "measurement_default8192"
+    }
+  ]
+}

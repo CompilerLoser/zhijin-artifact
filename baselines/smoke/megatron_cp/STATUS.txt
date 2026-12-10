@@ -1,0 +1,68 @@
+最新布局诊断1785129：原样仅dK失败；隔离副本reduce-scatter输入contiguous后全通过。
+详见LAYOUT_STATUS.txt；不得把修正版标为未修改Megatron。无活跃句柄。
+
+Megatron原生CP早期核查：1785111 FAILED1:0/66s；CP数值尚不通过，不登记可用训练基线。
+仅一个2GPU/8CPU/5min上限smoke，未重跑。无活跃job/PID/本地exec句柄。
+独立缓存核查仅fig4-local-compiled-1785068：du218M，未扫baseline前缀或huwf。
+
+环境/版本（原环境只读复用）：
+R=/opt/cfp-workspace
+source $R/env/activate_megatron.sh，nnscaler-a100入口复用Torch2.14.1+cu126；
+源码$R/src/upstream/megatron-lm-c4220af3，site overlay $R/envs/cfp-megatron-c4220af3-site。
+目录commit标签c4220af3；源码导入不是pip megatron-core发行包，不声称未修改git checkout。
+实际文件sha256在probe.log/result-1785111/gpu-probe.json，必要入口manifest预提交冻结。
+TE/TE-cu12/TE-torch2.20.2，einops0.8.2已在overlay；flash_attn无模块/发行元数据。
+登录节点native import报libcuda.so.1缺失；GPU节点native_import PASS，不能把登录错误当缺安装。
+megatron namespace find_spec.origin为None，不表示源码模块不存在，实际导入已通过。
+
+源码可见支持：
+megatron/core/transformer/dot_product_attention.py:60–65 要求CP dropout=0；
+:166–170 拒绝PackedSeqParams，要求改TEDotProductAttention；拒绝attention_bias。
+:191–202 真实原生AttentionFuncionWithContextParallel.apply并传Megatron CP process group。
+同目录dot_product_attention_context_parallel.py使用Torch/einops：
+AllGatherComm/forward按KV head汇聚，backward再汇聚KV并reduce-scatter梯度(:333–334)。
+to_zz_mask_attn_bias重排global key mask为zigzag；原生要求显式attention_mask。
+该路径不是FlashAttention，不要求flash-attn；没有替换成我们自己的ring或CFP runtime。
+extensions/transformer_engine.py:2444起TEDotProductAttention，:2532–2557原生CP group与
+p2p/a2a+p2p配置，:2698起接受PackedSeqParams。TE已安装，但本包没有测试其GPU backend选择、
+packed/varlen或反向；不能从安装成功推导cuDNN/FA fused CP已经可用。
+utils.py:2991起公开batch CP分片支持per-sequence/per-document/dynamic等接口；仅源码可见。
+
+唯一实际GPU检查：DotProductAttention(TransformerConfig(context_parallel_size=2,
+TP1,PP1,hidden32,heads2,kv_channels16,dropout0,FP32,masked_softmax_fusion=False))。
+S32/B1，rank0 token[0..7,24..31]，rank1[8..15,16..23]，与原生zigzag一致；
+本地query行/global key列causal mask，scale1/sqrt16，loss分母全局32*2*16=1024。
+独立single-device普通torch完整因果softmax参考，检查output/dQ/dK/dV。
+真实forward/backward运行完；日志出现all_gather_into_tensor与reduce_scatter_tensor调用。
+随后逐项assert失败：rank0 maxabs8.71144e-5 relative1.331858；
+rank1 maxabs8.61045e-5 relative1.575073，rtol2e-4/atol2e-6，非舍入级通过。
+第一版assert错误未携带指标名，因此不能精确断言失败的是dQ还是dK等；
+未写出最终result/profiler计数，只有真实原始调用日志，不伪造完整collective统计。
+PackedSeqParams拒绝测试在断言之后未执行，packed限制目前是源码证据。
+下一次诊断应先逐项保存output/dQ/dK/dV再判定；必要检查非连续KV梯度到reduce-scatter
+的布局(:315–334)及zigzag对应，但根因尚未证实，不将猜测当框架缺陷结论。
+已准备diagnostic_next_NOT_RUN.py（保存逐项passed与通信记录），未提交或运行。
+
+对DSK CSA/HCA的差距：
+1. 先排除本CP接口的小Q/K/V梯度不一致或入口契约误用，当前不能接正式性能比较。
+2. 原生batch zigzag与源连续row/owner(block_end)压缩布局需要显式转换和配对adjoint。
+3. packed文档重置、有效压缩长度、query与compressed-KV不同长度/位置及因果可见性未验证；
+   原生PackedSeqParams拒绝，TE packed路径是另一项待验证能力，不得靠全量padding宣称varlen支持。
+4. CSA需window+compressed注意力、Indexer/top-k/KL；HCA无Indexer但需完整因果压缩KV；
+   这些数学与压缩参数梯度尚未接Megatron CP。普通CP attention成功也不足以代表DSK端口。
+5. 原生CP分支直接调用底层函数，不能假设softmax-offset/sink、window等配置均被应用；
+   底层调用sinks=None且使用显式mask，未来需逐项核对DSK注意力分母/可见mask。
+不作Megatron速度结论，不重开后端选择，不安装/升级TE或CUDA扩展。
+
+复现：SNAP=$R/runs/cfp-next-baselines-20261210/megatron-cp-source-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/megatron-cp-%j.log $SNAP/job.sbatch $SNAP
+原日志及GPU依赖记录local result-1785111/；远端runs同前缀megatron-cp-1785111/。
+下一步仅在另获小诊断任务时用逐项记录入口定位；此包到此交付，无后台作业。
+
+TE packed后续核查1785142：明确NoBackend，能力FAIL；TE2.20.2/cuDNN9.27在A100
+对BF16 THD CP2拒绝：requires sm90 or later；FA缺失，unfused不支持CP。
+未执行第二批或得到TE前后向证据，细节TE_PACKED_STATUS.txt。无活跃句柄。
+
+文档mask+补齐rectangular fallback1785150通过，见RECTANGULAR_STATUS.txt。
+两真实pack的output/dQ/dK/dV及padding/no-visible零梯度均通过，最大relative1.244e-6。
+完整能力边界统一索引INDEX.txt；TE NoBackend与原样native失败保留。无活跃句柄。

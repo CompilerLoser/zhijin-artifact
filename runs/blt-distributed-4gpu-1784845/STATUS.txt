@@ -1,0 +1,29 @@
+BLT distributed cross-attention subgraphs — 2026-12-10
+Completed 2GPU job1784843 (22s) then 4GPU job1784845 (30s), sequential, each requested <=8min. FP32/NCCL existing environment, no installs/downloads. result.json per world retains 2 small membership cases, both sides/windows/candidates and per-rank errors/workload counts. No entropy or performance claim.
+
+Interface:
+models.blt_distributed.BLTCross(side='encoder'|'decoder',width=16,heads=2)
+metadata(document_lengths,patch_lengths,side,window,device)
+cfp.runtime.blt.Plan(organization='flat'|'grouped'|'flat_replicated',side,window)
+record=forward(plan,model,source_row_shard,query_row_shard_or_None,metadata)
+dsource,dquery=backward(record,model,local_output_cotangent)
+record['flat'] is the flat output ROW shard. Gradients returned for source/query ROW shards; backward sets replicated parameter .grad after exactly one SUM per parameter. Caller performs AdamW. Plan reused across changing membership; metadata regenerated per call. Caller passes consistent side/window to plan/model/metadata. Ceil-contiguous row ownership matches transport.owner. No common transport/executor files modified.
+
+Encoder: output patch queries assigned before source access; grouped owner=source segment containing patch end (clamped to last input for next-token tail). Requested byte union includes own-patch pooling and actual cross-window reads, deduplicated once per rank. Pool/query projection built directly at chosen owner; there is no preexisting query tensor to Regroup. Decoder: grouped owner=owner of shifted decoder patch ID among latent source rows; explicitly Regroup byte queries FIRST, then fetch union of required latent rows. None mask is identity; window2 includes prior adjacent patch, so grouped does not imply strictly same-patch reads. Both use real Q/K/V softmax and the pinned reference's double-residual convention.
+
+Output ownership restored with fetch_indexed into row shards. Fixed reverse order: output conversion adjoint -> local VJP -> source fetch adjoint (index_add for reused rows/destinations) -> decoder query Regroup adjoint -> per-parameter SUM. Empty-query ranks execute the same communication sequence and have zero local parameter VJP but supply owned source rows. No autograd collective hooks. Each forward invocation retains distinct transfer/VJP records.
+
+flat: row query ownership, deduplicated demand fetch.
+grouped: patch-anchor query ownership, Regroup (decoder) then deduplicated demand fetch.
+flat_replicated: row query ownership, explicitly fetch EVERY source row on every rank; recorded as full-source replication, not described as demand fetching. Common boundary is row->row. Full-source copy never occurs before a grouped fetch. Source/query values are supplied as row-sharded independent activations, not copied intermediate encoder/global/decoder blocks. Ordinary-block replication traffic is zero because those blocks are OUTSIDE this check, not because complete BLT has zero replication cost.
+
+Cases: [12] with patches[1,12]; [9,7] with [1,3,3,3]/[1,2,3,2]. Artificial patch metadata, random reproducible input activations, first1 and lengths=N+1. A fixed Plan and model/AdamW process both cases consecutively for each candidate/window. At4GPU first grouped encoder case: query populations[1,0,0,1], source shards[3,3,3,3], rank3 requests11 source rows including8 remote; ranks1/2 have no query yet supply their source rows. For each case compare serial subgraph output, all source/query activation gradients, ALL involved parameter gradients and AdamW updates. This is not a full-core logit or embedding-gradient check.
+
+Maximum absolute errors:
+2GPU output2.384e-7, source_grad7.451e-9, query_grad9.313e-10, parameter_grad1.863e-8, AdamW1.677e-7.
+4GPU output4.768e-7, source_grad7.451e-9, query_grad9.313e-10, parameter_grad1.863e-8, AdamW1.714e-7.
+All checks retained threshold3e-5. AdamW lr=.001,weight_decay=.01,eps=1e-5 for BOTH distributed/serial. First job1784842 with default eps1e-8 failed update threshold: output2.384e-7/gradient1.196e-9 but update1e-4; near-zero softmax-gradient roundoff amplified by Adam denominator. No gradient tolerance relaxation; rerun explicitly uses shared eps1e-5. Failure log retained under huwf/logs/cfp-next-inputs-20261210/blt-cross-1784842.log. These results do not establish default-eps optimizer bitwise equivalence.
+
+Not implemented: complete encoder/global/decoder connection, logits/language-model loss, frontend/automatic planner, large-scale metadata kernel or performance tuning, entropy checkpoint. Metadata uses small dense CPU-driven tensor masks and Python work allocation, suitable only as correctness reference. Follow-up can compose subgraphs with ordinary blocks and shared CFP interfaces after ownership coordination.
+
+Entry: scripts/check_blt_distributed.sbatch (2 GPUs); for4 use sbatch --gres=gpu:4 --export=ALL,CFP_BLT_NPROC=4 scripts/check_blt_distributed.sbatch. At most one own job at a time. Source hashes in result.json. Only BLT-owned new files changed.

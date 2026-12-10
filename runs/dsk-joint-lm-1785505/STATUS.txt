@@ -1,0 +1,1 @@
+FAILED before GPU model execution: Plan loader compared HCA identity against CSA base config instead of layer compress_ratio128. Strict guard correctly rejected. Corrected loader uses actual per-layer ratio config; no relaxed hash/threshold. Sourcev1 and logs retained.

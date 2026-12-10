@@ -1,0 +1,17 @@
+TRAINING-PATH COMPLETE, not a new8K numerical validation certificate.
+Job1785620 COMPLETED49s,4GPU FP32/eager single-stage[CSA4,HCA128], no width/depth/TP/PP/DP/kernel change. Prior1785605 failed import before profile/training due missing frozen analysis dependency; source/log retained. One snapshot dependency repair; CPU imports checked in existing training and separate SciPy solver environments, no install.
+DSKLM max_tokens explicit, default4096 unchanged, allowed upper8192. Thin train settings use existing complete-document loader, IDs/hash provenance, no token whitelist/dataset framework.
+Independent calibration_default8192:8172tokens, lengths[3889,582,1824,1402,475], existing original-order first-fit complete docs. measurement_default8192:8013tokens/8009targets, lengths[4470,836,1593,1114], docs train00000/00003/00004/00008. No truncation/speed selection.
+Fresh CSA query/compression x/z/y profile and independent HCA candidates,3warm+3samples each finite context, actual new lengths. Identity includes max_tokens8192;4K profiles not reused for8K prediction. CSA full/flat-only rowFeature/Feature; HCA full/flat-only rowFeature. HCA new profile also uses same-sample exclusive pool/projection and nestedbank, no independent median subtraction/clamp on new records. Scope per-layer selection, not wholeLM jointsearch.
+Budget split:
+training-only:32B/parameter once for parameter/grad/Adam/SUM/update temps; head8FP32 buffers onceil(N/world) local rows; percore fullorlocal query score/activation/sourcebank/entry temporaries; one2GiB runtime reserve.
+replicated query core/entry uses fullN, never divided byworld. Existing vocab/head not double-added. validation adds independent serial model/global-vocab/core workspace explicitly.
+Atmax8192 wholeLM bounds: row20,689,269,280bytes; replicatedCSA34,111,042,080bytes, both<=36GiB. Actual8013 serial+oracle conservative estimate88,414,659,136bytes >36GiB, so intentionally SKIPPED. Small640/1082 crosslayer correctness1785524 remains; this run supplies no new8K serial equivalence claim.
+Independent fresh no-oracle train process consumed new jointCSA/HCA Plans via explicitflags, actual8013 pack oneperstep CE/8009+CSA KL/8013, AdamW eps1e-8.1warm+3measured updates, first warmup gradients finite; one fullparameterSUM140355140bytes eachstep, paired records remaining0.
+Complete step diagnostic ms292.083/243.261/246.966; peakallocated4,807,103,488bytes, peakreserved6,599,737,344bytes. Allrank windowend allocated584,493,056bytes stable. No formal scaling/performance conclusion.
+Frozen source runs/dsk-8k-source-v2-dependencies/manifest.json, projectvendor, original environments/data reused. No large cache/download/weights.
+Full demonstrated entry:
+DSK_SNAPSHOT=$PWD/runs/dsk-8k-source-v2-dependencies sbatch runs/dsk-8k-source-v2-dependencies/scripts/check_dsk_8k.sbatch
+No-oracle existing-allocation entry:
+PYTHONPATH=$DSK_SNAPSHOT:$PWD python -m torch.distributed.run --standalone --nproc_per_node=4 $DSK_SNAPSHOT/scripts/train_dsk_research.py --mode full --max-tokens 8192 --settings measurement_default8192 --csa-plan runs/dsk-8k-1785620/joint-plan.json --hca-plan runs/dsk-8k-1785620/hca-plan.json --warmup 1 --window-steps 1 --output <output-directory>
+Evidence budget-and-scope.json,joint-request/plan.json,hca-request/plan.json,training/rank0..3.json,slurm.log. Active owned jobs/processes:none.

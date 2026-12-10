@@ -1,0 +1,24 @@
+PASS: singleCSA4 projected query-layout joint planning/execution.
+Job1785476 Slurm COMPLETED28s (platform epilogue walltime reports39s; retain raw). One4GPU FP32/eager research-width128, no HCA/LM/PP/DP expansion.
+Shortest chain:
+analysis cfp/dsk_projected_analysis.py (existing AST access/grouping/feature legality)
+-> scripts/dsk_joint_projected_profile.py + scripts/dsk_joint_phases.py
+-> joint-request.json
+-> cfp/dsk_joint_projected_planner.py
+-> joint-plan.json LayerPlan
+-> RowLayer projected row/replicated execution.
+Frozen runs/dsk-joint-projected-source-v1/manifest.json contains actual dependencies/vendor.
+Profile identity dsk-csa4-joint-exclusive-phases-v1; independent complete calibration882/960.
+Only6GPU calibration contexts(query2 x common chain strategy3), each3unprofiled warm+3instrumented samples; NOT18GPU fullPlan search. Both chains execute real math. Nested same-rank intervals capture compression, bank nested within compression, replicated raw-input/token entry+paired reverse, parameter bucket and AdamW. Compression EXCLUSIVE excludes bank; total EXCLUSIVE is query noncompression remainder. Each same-sample rank decomposition sums exactly to total (max recorded partition error0), no negative exclusive values, no independent-median subtraction or clamping.
+Aggregation: perphase maxrank then median3 conditional compression/bank; query unary/entry/bucket/update median9 across3contexts. Component-wise maxima/medians are an additive approximation; summary.json records reconstructed estimate vs measured same-calibration profiled totals. Raw rank phases and actual source/read/column load preserved in joint-request.json. Phase synchronization/host instrumentation overhead included; not a free query computation estimate.
+MILP37binary variables:2query x,6compression x,12local z with both marginals,12bank y,one shared entry y,2bucket y,2update y. One raw/token entry shared across query/twochains, each bank charged once for its consumers. Query-dependent redundant attention/MoE charged in unary. CPU18-combination posterior oracle agrees; flat-only27vars/8oracle retainsFeature. Solver time limit10s, subprocess30s.
+Full AND flat-only choose row/Feature/Feature, predicted synchronized calibration scope72.726ms; no grouped or full-vsflat-only advantage claim.
+Memory domain max4096: conservative row5,937,785,280bytes / replicated9,159,010,752bytes (16GiB budget); replicated query attention temporary NOT divided byworld.
+Selected Plan heldout640/1082,2independent AdamW steps eps1e-8/originaltol: all4rank PASS, all33parameter gradients/updates/routes/input/output/KL. Max parametergrad abs3.2014e-10 relativeL2 1.8992e-6; update abs2.3842e-7; routes0.
+Separate NO-phase-profile complete-layer1082 diagnostics (3warm+3samples, includesbucket/AdamW):
+selected rowFeature61.0/61.7/60.6ms; different-query replicatedFeature88.8/87.6/89.0ms. Different input from calibration; do NOT subtract these from calibration predictions to estimate instrumentation overhead or claim exact prediction accuracy. Only a short heldout ranking check, not formal Evaluation/scaling.
+Old row-only planner/profile/runtime defaults preserved. No repeated newcandidate matrix. No active owned jobs/processes.
+Command:
+DSK_SNAPSHOT=$PWD/runs/dsk-joint-projected-source-v1 sbatch runs/dsk-joint-projected-source-v1/scripts/check_dsk_joint_projected.sbatch
+CPU solve within existing cfp-reference environment:
+python -m cfp.dsk_joint_projected_planner runs/dsk-joint-projected-1785476/joint-request.json <new-output.json>

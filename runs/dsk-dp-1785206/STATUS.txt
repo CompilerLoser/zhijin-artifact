@@ -1,0 +1,15 @@
+PASS: fixed DP2 x SPMD4, no PP, mixed CSA4/HCA128 full LM.
+Job1785206 COMPLETED28s, all8rank PASS. Actual nodes agent196(ranks0..3) and agent252(ranks4..7). SPMD groups [0,1,2,3]/[4,5,6,7]; DP lanes [0,4],[1,5],[2,6],[3,7].
+Two independent continuous AdamW steps, FP32/eager, lr1e-4 eps1e-8, original atol2e-5 rtol1e-3. No same-state alignment. True vocabulary/head, CSA KL only, HCA no Indexer/KL.
+Step0 replica sizes640/1082: CE denominator1718, KL1722.
+Step1 replica sizes3896/3947: CE denominator7837, KL7843.
+Each rank contributes local CE/global targets + local KL/global tokens; one SPMD parameter SUM followed by one corresponding DP lane SUM. Each bucket140355140bytes;2buckets/rank/step. No averaging or allworld parameter SUM. Scalar world loss SUM is diagnostic only.
+Serial processes each complete pack sequentially, accumulates the same global objective, then updates once; all model parameters/gradients and both local layer boundary gradients checked each step. All KV/top-k/MoE mismatches zero.
+Max logits abs8.5235e-6; input-gradient abs2.7358e-9, relativeL2 2.0939e-6; parameter-gradient abs1.2154e-7, worst relativeL2 1.7862e-4 (full raw details incl near-zero reference norm preserved); parameter-update abs4.1910e-6; loss abs9.5367e-7.
+Validation peak allocated including oracle10,858,511,872bytes. No training-only performance windows collected; no scaling/throughput claim.
+Runtime cfp/runtime/dsk_lm.py now has optional group,target_denominator,token_denominator with old defaults; backward records denominator and SPMD group. DP reduction remains explicit in scripts/check_dsk_dp.py, no generic DDP framework.
+Per-layer world4 projected Feature plans copied from1785141, config identities checked for both layers. No new planner calibration or global DP/mesh search.
+Frozen source runs/dsk-dp-source-v1/manifest.json, project-local vendor/dsk with provenance. Historical runs unchanged.
+Command from remote experiment root:
+DSK_SNAPSHOT=$PWD/runs/dsk-dp-source-v1 sbatch runs/dsk-dp-source-v1/scripts/check_dsk_dp.sbatch
+Evidence rank0..7.json,summary.json,slurm.log. Active owned jobs/processes:none.16GPU failure chain remains stopped.

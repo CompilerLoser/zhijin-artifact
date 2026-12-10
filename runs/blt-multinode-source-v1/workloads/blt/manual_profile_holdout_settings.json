@@ -1,0 +1,92 @@
+{
+  "source_root": "/opt/cfp-workspace/data/intro_motivation_20261027",
+  "selection": "First two eligible complete documents in original first128 measurement order, excluding prior calibration/measurement IDs and hashes; no truncation or performance selection",
+  "settings": [
+    {
+      "name": "calibration_4096",
+      "split": "calibration",
+      "budget_bytes": 4096,
+      "document_indices": [
+        1,
+        23
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00124"
+      ],
+      "byte_lengths": [
+        2524,
+        190
+      ],
+      "text_sha256": [
+        "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c",
+        "72e186d78168ee38271402442d0fa037f362e4e4b97a8d2a7c1d2343b82b568c"
+      ],
+      "source_rows": [
+        [
+          394,
+          406
+        ],
+        [
+          8030,
+          8034
+        ]
+      ],
+      "bytes": 2714,
+      "token_lengths": [
+        2526,
+        192
+      ]
+    },
+    {
+      "name": "new_measurement_1",
+      "split": "measurement",
+      "document_indices": [
+        6
+      ],
+      "document_ids": [
+        "train:00009"
+      ],
+      "byte_lengths": [
+        2987
+      ],
+      "text_sha256": [
+        "cb1c13d961045126ae0f94b458ea76f9069a21e26d4239f17ef117f3a4d85350"
+      ],
+      "source_rows": [
+        null
+      ],
+      "token_lengths": [
+        2989
+      ],
+      "bytes": 2987,
+      "budget_bytes": 4094
+    },
+    {
+      "name": "new_measurement_2",
+      "split": "measurement",
+      "document_indices": [
+        50
+      ],
+      "document_ids": [
+        "train:00059"
+      ],
+      "byte_lengths": [
+        3897
+      ],
+      "text_sha256": [
+        "0f5c23e9654b0089c4145fde27a9311d3ae1b458a0af6aa501593a140cfeb48f"
+      ],
+      "source_rows": [
+        null
+      ],
+      "token_lengths": [
+        3899
+      ],
+      "bytes": 3897,
+      "budget_bytes": 4094
+    }
+  ],
+  "source_dataset": "cfp-wikitext2-rebuilt-20261027-v1-qwen",
+  "scope": "New independent manual-fixed4 semantic check; original raw source row ranges not available here; source index and ID/hash recorded"
+}

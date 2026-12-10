@@ -1,0 +1,9 @@
+PASS: CPU-only project-local DSK numerical dependency migration.
+Active entry models/dsk_layer.py resolves Path(__file__).resolve().parents[1]/vendor/dsk.
+Three numerical files unchanged byte-for-byte (20,089 bytes total); original absolute paths, SHA256 and sizes in vendor/dsk/SOURCE.json.
+Updated5 snapshot makers: snapshot_dsk_pipeline.py, snapshot_dsk_mixed_pipeline.py, snapshot_dsk_mixed_pipeline_16.py, snapshot_dsk_projected.py, snapshot_dsk_hca_mixed.py. They copy project vendor/dsk including provenance, no old-directory copy or import rewrite.
+CPU imports ReferenceLayer/RowLayer/HCAReference/HCARowLayer/DSKLM passed in separate processes for active root and newly generated runs/dsk-pipeline-source-vendor-path-check; all3 resolved module paths match each root/vendor/dsk; CUDA remained uninitialized. New snapshot numerical files hash/bytes match source.
+Validation command: existing activate_autoparallel.sh; CUDA_VISIBLE_DEVICES='' PYTHONDONTWRITEBYTECODE=1 python scripts/snapshot_dsk_pipeline.py vendor-path-check; separate CPU import/path checks recorded cpu-import.json.
+No additional same-directory numerical dependencies: internal imports are those3 files. Existing NumPy/Torch and lazy grouped_gemm remain environment dependencies; no environment installation.
+Remaining old-directory references:5 baseline-owned scripts baselines/smoke/{profile_step,layer_auto,compiled_step,train_step,direct_step}.py, and23 historical source/model/snapshot-script files under runs. Exact list remaining-old-paths.json. These were not changed; old run results and sources remain intact.
+Active models/cfp/scripts contain no layer_bench_20261028 reference. Only DSK path/snapshot code changed; common/H-Net/BLT/paper untouched. No GPU jobs or active owned processes.

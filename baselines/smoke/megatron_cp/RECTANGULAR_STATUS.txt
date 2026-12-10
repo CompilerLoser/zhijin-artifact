@@ -1,0 +1,37 @@
+带文档mask和均分通信补齐的native CP参照：1785150 COMPLETED0:0，sacct19s。
+只复用冻结native_cp_contiguous.py两行修正版，未改共享Megatron/TE。无活跃句柄。
+这不是TE packed、原生不补齐varlen或完整DSK训练。没有速度结论。
+
+范围：FP32/dropout0、CP2、H2/D16，独立随机Q/K/V输入，torch.manual_seed914。
+Q对应真实文档每个token原位置，KV每文档每个完整128块一个独立随机向量，记录块end位置。
+不是把compression输出或预训练激活拿来测试；本包验证HCA压缩bank的rectangular读取契约。
+可见性=同文档且q_position>=KV_block_end。没有window、sink、Indexer或压缩参数。
+两个既有完整真实WikiText2 measurement packs：
+- default4096 lengths836/1593/1114/353：真实Q3896/KV28，补齐Q3896/KV32。
+- default8192 lengths4470/836/1593/1114：真实Q8013/KV60，补齐Q8016/KV64。
+文档IDs/hash、逐Q/KV全局IDs、document IDs及原位置全部保存result.json。
+
+契约：Q和KV独立补到4倍数，各自按CP2 zigzag切两端四分块；并非把文档当一条长序列。
+本rank dense bool mask按global key顺序提供，原生模块内部转换为KV的zigzag次序。
+每rank mask shape/bytes：4K[1,1,1948,32]/62336B；8K[1,1,4008,64]/256512B。
+每pack预留一个补齐KV作为数值sentinel：仅当query无可见真实KV时开放该零K/V位置，
+然后将该query输出乘has_visible=0，保证零输出/零adjoint，避免all-masked softmax NaN。
+该零输出是测试定义，不声称等于含window/sink的完整DSK行为。
+真实query全部计入loss，no-visible项仅产生constant loss；padding query不计loss。
+全局loss分母4K=3896*2*16=124672，8K=8013*2*16=256416；未用local mean。
+独立逐文档serial math只计算有可见KV的query段，无可见段显式q*0。
+
+结果：两个形状依次运行、两个rank的output/dQ/dK/dV全通过，
+rtol2e-4/atol2e-6未改；最大relative1.24378e-6。
+padded Q/K/V全部grad==0（包含sentinel），no-visible query output与dQ均==0。
+每pack每rank真实8all-gather（前向4、反向4）及4reduce-scatter；
+profiler的c10d与NCCL条目是同次调用的上下层记录，不加成16/8。
+KV按补齐64/32行真实通信，mask及padding开销保留；本包未测step时间。
+无训练参数，故只称attention/VJP能力，未做AdamW/完整层训练。
+
+复现：R=/opt/cfp-workspace
+SNAP=$R/runs/cfp-next-baselines-20261210/megatron-cp-rectangular-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/megatron-cp-rectangular-%j.log $SNAP/rectangular_job.sbatch $SNAP
+快照先于提交冻结，rectangular-manifest.json含输入loader、修正版与许可证hash。
+结果远端runs/cfp-next-baselines-20261210/megatron-cp-1785150/；本地result-1785150/。
+后续仅在接DSK数学时复用此契约，既有原生dK失败/修正与TE NoBackend无需重复测试。

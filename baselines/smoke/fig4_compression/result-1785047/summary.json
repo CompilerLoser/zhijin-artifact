@@ -1,0 +1,500 @@
+[
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "mode": "replicate",
+    "median_ms": 7.126117706298828,
+    "min_ms": 7.07283353805542,
+    "max_ms": 7.246432304382324,
+    "remote_payload_bytes": {
+      "source/ids": 93504,
+      "source/payload": 1496064,
+      "source/inverse": 1496064
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 124672,
+      "source/payload": 1994752,
+      "source/inverse": 1994752,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 16,
+        "output_rows": 244
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "mode": "feature",
+    "median_ms": 9.407097816467285,
+    "min_ms": 9.402297019958496,
+    "max_ms": 9.619174003601074,
+    "remote_payload_bytes": {
+      "source/ids": 93504,
+      "source/payload": 1496064,
+      "feature/output": 46704,
+      "feature/output_inverse": 46704,
+      "source/inverse": 1496064
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 124672,
+      "source/payload": 1994752,
+      "norm/stat": 15568,
+      "feature/output": 62272,
+      "feature/output_inverse": 62272,
+      "norm/stat_inverse": 15568,
+      "source/inverse": 1994752,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "norm/stat": 4,
+      "feature/output": 4,
+      "feature/output_inverse": 4,
+      "norm/stat_inverse": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 4,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 4,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 4,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 3896,
+        "blocks": 973,
+        "feature_columns": 4,
+        "output_rows": 244
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "mode": "flat",
+    "median_ms": 7.134706974029541,
+    "min_ms": 7.065626621246338,
+    "max_ms": 7.189701557159424,
+    "remote_payload_bytes": {
+      "source/ids": 184,
+      "source/payload": 2944,
+      "source/inverse": 2944
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 31256,
+      "source/payload": 500096,
+      "source/inverse": 500096,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 974,
+        "requested_rows": 972,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 976,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 977,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 982,
+        "blocks": 244,
+        "feature_columns": 16,
+        "output_rows": 244
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "mode": "segment",
+    "median_ms": 8.620298385620117,
+    "min_ms": 8.586457252502441,
+    "max_ms": 8.66743278503418,
+    "remote_payload_bytes": {
+      "source/ids": 120,
+      "source/payload": 1920,
+      "output/ids": 16,
+      "output/payload": 128,
+      "output/inverse": 128,
+      "source/inverse": 1920
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 31256,
+      "source/payload": 500096,
+      "output/counts": 128,
+      "output/ids": 7784,
+      "output/payload": 62272,
+      "output/inverse": 62272,
+      "source/inverse": 500096,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "output/counts": 4,
+      "output/ids": 4,
+      "output/payload": 4,
+      "output/inverse": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 974,
+        "requested_rows": 972,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 980,
+        "blocks": 244,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 977,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 243
+      },
+      {
+        "source_rows": 974,
+        "requested_rows": 978,
+        "blocks": 243,
+        "feature_columns": 16,
+        "output_rows": 244
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "replicate",
+    "median_ms": 7.236049652099609,
+    "min_ms": 7.203848361968994,
+    "max_ms": 7.260679721832275,
+    "remote_payload_bytes": {
+      "source/ids": 192312,
+      "source/payload": 3076992,
+      "source/inverse": 3076992
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 256416,
+      "source/payload": 4102656,
+      "source/inverse": 4102656,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 16,
+        "output_rows": 501
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2004,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 16,
+        "output_rows": 501
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "feature",
+    "median_ms": 9.567306518554688,
+    "min_ms": 9.475271224975586,
+    "max_ms": 9.627120971679688,
+    "remote_payload_bytes": {
+      "source/ids": 192312,
+      "source/payload": 3076992,
+      "feature/output": 96096,
+      "feature/output_inverse": 96096,
+      "source/inverse": 3076992
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 256416,
+      "source/payload": 4102656,
+      "norm/stat": 32032,
+      "feature/output": 128128,
+      "feature/output_inverse": 128128,
+      "norm/stat_inverse": 32032,
+      "source/inverse": 4102656,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "norm/stat": 4,
+      "feature/output": 4,
+      "feature/output_inverse": 4,
+      "norm/stat_inverse": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 4,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 4,
+        "output_rows": 501
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 4,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2004,
+        "requested_rows": 8013,
+        "blocks": 2002,
+        "feature_columns": 4,
+        "output_rows": 501
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "flat",
+    "median_ms": 7.278553009033203,
+    "min_ms": 7.21497917175293,
+    "max_ms": 7.292810916900635,
+    "remote_payload_bytes": {
+      "source/ids": 160,
+      "source/payload": 2560,
+      "source/inverse": 2560
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 64184,
+      "source/payload": 1026944,
+      "source/inverse": 1026944,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "requested_rows": 2000,
+        "blocks": 500,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 2008,
+        "blocks": 501,
+        "feature_columns": 16,
+        "output_rows": 501
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 2006,
+        "blocks": 500,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2004,
+        "requested_rows": 2009,
+        "blocks": 501,
+        "feature_columns": 16,
+        "output_rows": 501
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "segment",
+    "median_ms": 8.823234558105469,
+    "min_ms": 8.77332592010498,
+    "max_ms": 8.948140144348145,
+    "remote_payload_bytes": {
+      "source/ids": 160,
+      "source/payload": 2560,
+      "output/ids": 0,
+      "output/payload": 0,
+      "output/inverse": 0,
+      "source/inverse": 2560
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "source/counts": 128,
+      "source/ids": 64184,
+      "source/payload": 1026944,
+      "output/counts": 128,
+      "output/ids": 16016,
+      "output/payload": 128128,
+      "output/inverse": 128128,
+      "source/inverse": 1026944,
+      "parameter/SUM": 35072
+    },
+    "call_count_sum_ranks": {
+      "source/counts": 4,
+      "source/ids": 4,
+      "source/payload": 4,
+      "output/counts": 4,
+      "output/ids": 4,
+      "output/payload": 4,
+      "output/inverse": 4,
+      "source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "requested_rows": 2000,
+        "blocks": 500,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 2008,
+        "blocks": 501,
+        "feature_columns": 16,
+        "output_rows": 501
+      },
+      {
+        "source_rows": 2003,
+        "requested_rows": 2006,
+        "blocks": 500,
+        "feature_columns": 16,
+        "output_rows": 500
+      },
+      {
+        "source_rows": 2004,
+        "requested_rows": 2009,
+        "blocks": 501,
+        "feature_columns": 16,
+        "output_rows": 501
+      }
+    ]
+  }
+]

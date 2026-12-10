@@ -1,0 +1,22 @@
+{
+  "commit": "bbc205c2b7feae2b66c3c76912432002285db559",
+  "files": [
+    {
+      "path": "fixtures/tokens_with_entropies.json",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/fixtures/tokens_with_entropies.json",
+      "bytes": 4717,
+      "sha256": "03739b8161762704b432411d58cf21b33326f43d4bec8ddb9a2bb99a0ad73d5d"
+    },
+    {
+      "path": "plot_data/entropy_figure.json",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/plot_data/entropy_figure.json",
+      "bytes": 6003,
+      "sha256": "5475bd381380ebba76f149b8633e4a729c593a8c0df5bf0506e671f66b8b4ec0"
+    }
+  ],
+  "tokens": 81,
+  "text_bytes": 79,
+  "published_patch_count": 23,
+  "threshold": 1.335442066192627,
+  "scope": "Official published token/entropy/patch example; exact producing checkpoint/hash and inference environment are not identified by these files. Unit/protocol reference only, not a representative entropy workload or locally reproduced model inference."
+}

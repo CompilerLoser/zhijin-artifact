@@ -1,0 +1,61 @@
+HCA128训练压缩子图完成：1785096 COMPLETED0:0/24s；4A100、16CPU/27488M。
+无活跃作业。纯eager PyTorch训练路径，未运行官方KV-cache推理/量化，不是全LM。
+
+官方依据：DeepSeek-V4-Flash revision60d8d70770c6776ff598c94bb586a859a38244f1，
+https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/60d8d70770c6776ff598c94bb586a859a38244f1/inference/model.py
+最少固定材料及LICENSE保留official/；官方源未执行。模型来源hash见INFERENCE_SOURCE.json。
+Compressor参数283–305，HCA pooling338–342，norm/位置361–367；
+频率200–229，Attention接压缩theta475–481、Indexer条件466–469。
+config.json n_layers43，compress_ratios列表44项，前两0后4/128交替且末尾0；
+本包不解释末尾额外槽用途，只实现HCA压缩数学，不把完整层序接入主线。
+
+独立HCA数学（非ratio4改常数）：
+每文档只取当前完整128-token块，无前块重叠；value/gate各D列，ape[128,D]；
+每feature沿128位置softmax，加权value，RMSNorm后partial RoPE，位置document-local end-127。
+短文档与不完整尾块不输出；所有输入的文档位置独立重置。
+官方HCA下游无Indexer，消费全部因果可见压缩KV；本包止于KV输出。
+FP32训练不模拟官方推理act_quant或rotate_activation/缓存状态，不能声称量化推理数值等价。
+
+研究配置W128/D32/RoPE16（官方W4096/D512/RoPE64）；FP32代替官方fp8/fp4推理设置。
+norm_eps1e-6；compress_theta160000，不用ModelArgs默认40000或普通attention10000。
+original_seq_len65536、factor16、beta_fast32、beta_slow1保留官方config。
+official_freqs.py原样提取官方precompute_freqs_cis，含原始correction/ramp和YaRN混合；
+original_seq_len>0就应用scaling，短序列不擅自关闭。维度变小会改变修正区间，明确为研究尺寸。
+主计算complex乘法实现旋转；独立oracle逐文档/块、实数cos/sin等价旋转。
+
+可复用API：hca.py HCA128(width=128,dim=32,rope_dim=16,device=...)；
+project(x)->[N,2D]（value D后gate D）；pool(projected,inverse[B,128],starts[B])->[B,D]；
+reference(x,lengths)独立训练oracle；metadata(lengths,device)->pos/ends/ids。
+参数布局：wkv[D,W]↔官方wkv.weight；wgate[D,W]↔wgate.weight；
+ape[128,D]↔ape；norm[D]↔norm.weight。无branch重排，无投影bias。
+未下载/载入任何权重。seed314随机参数、seed71随机层激活，绝非预训练激活。
+
+分布式run.py step：raw source-row→有效KV row，共同源owner投影一次；
+Flat按输出row等分，Segment按owner(block_end)分组；投影行去重fetch，
+真实counts→IDs→2D payload→配对逆向，Segment额外D宽KV输出转换。
+投影adjoint回源owner后执行projection VJP，全参数SUM bucket再AdamW，参数/状态复制。
+AdamW lr1e-4 betas(.9,.999) eps1e-8 wd.01 foreach=False；无新增分布式optimizer。
+
+数据：现有calibration_default4096 N3947 lengths[3889,58]，30KV；
+measurement_default8192 N8013 lengths[4470,836,1593,1114]，60KV。
+真实WikiText2 train重建完整文档，来源ID/hash见times.json；不同split用于语义覆盖，非统一正式性能样本。
+短58文档无KV；长文档尾49及其他不满128尾部显式断言dX==0。
+每pack另source边界[0,1,2,3,N]，前三rank无segment组仍供源，完整逆向通过。
+8case*4rank*10项输出/dX/四参数grad/AdamW更新均通过，maxrelative3.90694e-7，
+沿用rtol2e-4/atol2e-6；未调阈值。支持本地空组，全局无完整块loss归一化未列支持范围。
+
+诊断完整step中位ms（3交替窗口各3step，max-rank）：
+N3947 Flat6.895/Segment8.394；N8013 Flat6.587/Segment8.443。
+包含投影、metadata/去重、counts同步、ID/payload/逆向、freq生成与搬运、参数SUM/AdamW及小记账；
+不含数据加载/激活生成/oracle。小规模eager诊断，不找赢家，不声称正式优化性能。
+全rank远端payload bytes（不含self，逆向各等量）：
+3947 Flat源73472，Segment源40704+KV输出128；8013 Flat79872，Segment47104+KV128。
+源实际宽2D=64 floats，输出D=32 floats；metadata/ID/每rank工作详见summary/checks.json。
+参数SUM每rank(2*128*32+128*32+32)*4=49280bytes；SUM只记逻辑operand非NCCL wire实测。
+
+复现：R=/opt/cfp-workspace
+SNAP=$R/runs/cfp-next-baselines-20261210/hca128-source-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/hca128-%j.log $SNAP/job.sbatch $SNAP
+提交前冻结manifest.json，结果$R/runs/cfp-next-baselines-20261210/hca128-1785096/；
+本地result-1785096/含完整小结果。主线/环境未修改，无下载/冷编译/旧cache清理。
+下一步由主线决定接入HCA层序与无Indexer下游；本包不自行扩全层或Feature策略。

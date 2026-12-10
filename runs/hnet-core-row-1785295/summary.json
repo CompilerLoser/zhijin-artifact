@@ -1,0 +1,242 @@
+{
+  "gradient": {
+    "max_abs": {
+      "name": "head.weight-gradient",
+      "max_abs": 1.5273690223693848e-07,
+      "relative_l2": 2.0357205698928738e-07,
+      "reference_norm": 1.4575517177581787
+    },
+    "max_relative_l2": {
+      "name": "encoder.mixer.dt_bias-gradient",
+      "max_abs": 1.673470251262188e-10,
+      "relative_l2": 1.6473862842758535e-06,
+      "reference_norm": 0.00011923085548914969
+    }
+  },
+  "AdamW": {
+    "max_abs": {
+      "name": "decoder.mixer.out_proj.weight-AdamW",
+      "max_abs": 5.841255187988281e-06,
+      "relative_l2": 8.950722758527263e-07,
+      "reference_norm": 6.526182174682617
+    },
+    "max_relative_l2": {
+      "name": "core.residual_proj.weight-AdamW",
+      "max_abs": 1.8325226847082376e-07,
+      "relative_l2": 1.4318643479782622e-05,
+      "reference_norm": 0.012799634598195553
+    }
+  },
+  "logits": {
+    "max_abs": {
+      "name": "doc3-reset-logits",
+      "max_abs": 1.0102987289428711e-05,
+      "relative_l2": 8.553214456696878e-07,
+      "reference_norm": 568.0556640625
+    },
+    "max_relative_l2": {
+      "name": "row-logits",
+      "max_abs": 5.841255187988281e-06,
+      "relative_l2": 9.661677040639916e-07,
+      "reference_norm": 477.2302551269531
+    }
+  },
+  "loss": {
+    "max_abs": {
+      "name": "global-loss",
+      "max_abs": 4.76837158203125e-07,
+      "relative_l2": 8.264202477903382e-08,
+      "reference_norm": 5.769911289215088
+    },
+    "max_relative_l2": {
+      "name": "global-loss",
+      "max_abs": 4.76837158203125e-07,
+      "relative_l2": 8.544861884729471e-08,
+      "reference_norm": 5.5803961753845215
+    }
+  },
+  "selected": {
+    "encoder": "document",
+    "core": "document",
+    "decoder": "document"
+  },
+  "calibration": [
+    {
+      "setting": "calibration_fourdoc_0",
+      "lengths": [
+        2524,
+        3560,
+        1987,
+        190
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00073",
+        "train:00115",
+        "train:00124"
+      ],
+      "counts": [
+        1129,
+        1608,
+        894,
+        82
+      ]
+    }
+  ],
+  "memory": {
+    "max_tokens": 16384,
+    "max_doc_bytes": 4096,
+    "sum_length_squared_bound": 67108864,
+    "configuration": {
+      "name": "research-128-192-m1-T6-m1-v1-multidoc",
+      "outer": 128,
+      "latent": 192,
+      "latent_layers": 6,
+      "heads": 4,
+      "head_dim": 48,
+      "rope_dim": 24,
+      "intermediate": 512,
+      "state": 128,
+      "expand": 2,
+      "conv": 4,
+      "mamba_headdim": 64,
+      "chunk": 64,
+      "vocab": 256,
+      "max_tokens": 16384,
+      "max_documents": 16,
+      "precision": "float32",
+      "local_policy": "eager",
+      "official_kernel": "ieee",
+      "target_ratio": 4.0,
+      "max_doc_bytes": 4096,
+      "selected_row_core": true,
+      "sdpa": "MATH"
+    },
+    "parts": {
+      "parameters_grad_adam_bucket": 97309440,
+      "outer_router_restore_activations": 1073741824,
+      "latent_hidden_and_ffn": 4429185024,
+      "latent_score_and_adjoints": 19327352832,
+      "mamba_state_scratch": 8589934592,
+      "mamba_projection_and_conv": 1082130432,
+      "logits_loss_and_adjoint": 67108864,
+      "transport_buffers": 134217728,
+      "runtime_reserve": 2147483648,
+      "selected_row_fetch_and_adjoint_buffers": 336592896
+    },
+    "estimated_bytes": 37285057280,
+    "scope": "Conservative training bound across all whole-LM layouts; all N rows may be selected; oracle allocations separately observed. Endpoint not a measured guarantee."
+  },
+  "candidates": {
+    "encoder": [
+      "replicated",
+      "document"
+    ],
+    "core": [
+      "replicated",
+      "document",
+      "selected_row"
+    ],
+    "decoder": [
+      "replicated",
+      "document"
+    ]
+  },
+  "cpu_oracle_count": 12,
+  "peak_allocated_with_oracle": 3036276736,
+  "estimated_ms": 56.12504570186138,
+  "batches": [
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "selected_row",
+        "decoder": "replicated"
+      },
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "rank_counts": [
+        [
+          1642
+        ],
+        [
+          1392
+        ],
+        [
+          1575
+        ],
+        [
+          1709
+        ]
+      ],
+      "row_selected_counts": [
+        1580,
+        1580,
+        1580,
+        1578
+      ],
+      "global_counts": [
+        1642,
+        1392,
+        1575,
+        1709
+      ],
+      "parameter_bucket": {
+        "calls": 1,
+        "elements": 3040920,
+        "bytes": 12163680,
+        "dtype": "float32",
+        "operation": "SUM"
+      }
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "selected_row",
+        "decoder": "document"
+      },
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "rank_counts": [
+        [
+          1303
+        ],
+        [
+          1297
+        ],
+        [
+          1513
+        ],
+        [
+          667
+        ]
+      ],
+      "row_selected_counts": [
+        1195,
+        1195,
+        1195,
+        1195
+      ],
+      "global_counts": [
+        1303,
+        1297,
+        1513,
+        667
+      ],
+      "parameter_bucket": {
+        "calls": 1,
+        "elements": 3040920,
+        "bytes": 12163680,
+        "dtype": "float32",
+        "operation": "SUM"
+      }
+    }
+  ]
+}

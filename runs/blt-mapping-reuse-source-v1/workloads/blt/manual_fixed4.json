@@ -1,0 +1,9 @@
+{
+  "kind": "blt-manual-fixed4",
+  "settings_path": "workloads/blt/settings.json",
+  "rule": "Each complete document: first patch length 1; partition remaining N next-token slots into consecutive groups of 4, then a positive remainder. Sum=N+1. No entropy inference.",
+  "patch_size": 4,
+  "calibration": "calibration_4096",
+  "measurement": ["measurement_2048", "measurement_4096"],
+  "scope": "Complete WikiText byte documents with manual patch semantic fixtures; not pretrained entropy outputs or formal Evaluation. Rule fixed before profiling and shared by all packs."
+}

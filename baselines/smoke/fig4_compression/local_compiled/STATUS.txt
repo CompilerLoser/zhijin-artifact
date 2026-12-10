@@ -1,0 +1,51 @@
+局部compile包有界收口：eager保持默认；compile仅诊断，不宣称连续轨迹通过。
+无活跃作业/句柄。仅W128/D32、RoPE8、FP32、eps1e-6/theta10000，阈值未改。
+
+可复用入口kernels.py：projection、pool、square_sum、finish、feature_finish，
+全部torch.compile(dynamic=True)。counts/IDs、all-to-all、RMS SUM/adjoint、
+projection VJP调度、参数bucket和AdamW均在外部显式顺序执行。
+Feature与全feature路径同compile政策；donated_buffer=False支持retain_graph/VJP。
+rank独立Inductor/Triton缓存；没有全通信图捕获、新Triton或共享框架修改。
+未新增空组compile支持验证，不外推该入口的空组数学；上一包eager空组正确性有效。
+
+1785068：初次15min上限作业，约95s内FAILED1。4K四策略全部10项*4rank通过，
+连续8K的Replicate输出rank1触发逐元素阈值：maxabs1.14739e-5、relative7.60867e-7。
+阈值rtol2e-4/atol2e-6，不能凭整体相对误差小改写为PASS。
+1785075：8min短修，统一emulate_precision_casts=True（禁FMA收缩），
+4K仍通过；连续8K同处FAIL，maxabs1.15335e-5/relative7.61298e-7。
+因此禁FMA未解决；不能把问题直接归因于FMA或近零AdamW累积。
+两份原日志及失败前结果完整保存，未放宽eps/精度/阈值。
+
+1785083诊断发现optimizer.load_state_dict复用tensor会污染第二份同状态参考，
+其中same_state_compiled更新结果不可信（原记录保留，已由下一job替代）。
+1785088只修该诊断为deepcopy optimizer状态，COMPLETED0:0/50s，结果：
+- continuous_eager：rank1 output有4个超阈值元素，其他输出/dX/四参数梯度/更新检查通过。
+- same_state_eager：相同4个输出元素FAIL，maxabs1.15335e-5，相对7.61249e-7；其余检查通过。
+- same_state_compiled：全部rank输出/dX/梯度/更新通过，最大relative3.2662e-7。
+这定位为同状态下eager/compiled数学的细微数值差异，非仅优化器状态漂移；
+同kernel serial通过不替代原连续eager轨迹FAIL，不声称所有8K四策略验证完成。
+更细的具体算子归因留待另一个明确任务，本包不继续GPU链。
+
+4K诊断时间（ms，max-rank墙时，3窗口各3step）：
+                   Replicate Feature Flat Segment
+1785068 compiled   6.744     8.146   6.749 8.589
+1785075 precision  6.786     8.246   6.786 8.433
+1785058 eager      7.139     8.047   7.030 8.690
+跨job仅诊断对照，不是正式成对速度结论；8K无四策略compiled计时。
+包括公共projection、元数据/转换/反向、SUM、AdamW及小Python记账开销。
+首次调用含compile：1785068 replicate32.82s/feature26.78s，flat15.0ms/segment13.6ms复用；
+1785075 replicate30.88s/feature26.97s，flat21.5ms/segment19.3ms复用。
+4K图计数replicate3，加入feature累计6，flat/segment及窗口保持6（各rank）。
+同状态replicate诊断末累计4图（4K到8K/serial调用后），没有证据宣称完全无重编译；
+逐调用计数见checks.json，诊断最终计数见diagnostic.json。不另做图审计。
+
+源码/命令：R=/opt/cfp-workspace
+快照runs/cfp-next-baselines-20261210/fig4-local-source-v1、v2；
+诊断fig4-local-diagnostic-v1、v2（最后者修正状态隔离）。原冻结eager源未改。
+sbatch --output=$R/logs/cfp-next-baselines-20261210/fig4-local-%j.log \
+ $R/runs/cfp-next-baselines-20261210/fig4-local-source-v2/job.sbatch \
+ $R/runs/cfp-next-baselines-20261210/fig4-local-source-v2
+诊断替换为fig4-local-diagnostic-v2/diagnostic.sbatch及该目录。
+复用cache/cfp-next-baselines-20261210/fig4-local-compiled-1785068/rank私有子目录；未清缓存。
+结果runs/cfp-next-baselines-20261210/fig4-local-compiled-JOBID，本地result-JOBID保存小结果。
+推荐主线暂不默认接入；kernels.py可作为后续同kernel数值政策研究入口。

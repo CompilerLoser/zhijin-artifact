@@ -1,0 +1,47 @@
+BLT two-node singleworld integration PASS;1785673 COMPLETED2m23s,2nodesx4A100,
+8ranks,32CPU/node. Validation59s,profile51s,training31s,separate srun/torchrun
+processgroups sequentially. No activehandles/cachewriters; BLT line now stopped.
+Launch: sbatch scripts/check_blt_multinode.sbatch
+Frozen source runs/blt-multinode-source-v1. Nodes agent34/318 in job.log.
+Uses existing safe srun --kill-on-bad-exit,torchrun --nnodes2,nproc4,node_rank;
+defaultoneworld,NCCL;no Socketfallback/IBoverride/networktuning. No IBerror observed.
+
+Modelresearch128/local1-global6-local1,FP32/dropout0/AdamWlr.001,eps1e-5/wd.01.
+Shared compiledblock_queries in bothrow/rep;rowmappingreuse ON,rep no rowtransport.
+1398/3671 complete manual4packs,P351/919;originalserial2continuousupdates each
+strategy/all88parametergrad+update/globalCEdenominator1397/3670. All8ranks PASS.
+Maxlogit1.907349e-6,paramgrad4.470348e-8,update1.192093e-7;originaltolerances kept.
+Firstcheckedstep maxrank33.092s includesinitialcompile/peerwait;subsequent~.05s.
+Numericalraw rank0..7.json includeserrors/world/denominator/map+communicationstats.
+Roweachrank metadata1/transfer1/valuesleaf6. Actualworld8countlogicalremotebytes
+56 perglobalstep(7peersx8bytes) firstlayer only;next5count/IDtrafficzero,allfresh
+values/pairedadjoints retained. No claim these applicationbytes equal NCCLwire.
+
+Independentworld8 profile at runs/blt-batch-profile-1785673:
+4singlecompletedoc calibrationbatches2526/3562/1989/192tokens,633/892/499/49patches;
+onewarmcycle+3profilecycles,4factorcoverageconfigs,equalbatchmedian policy as1785462.
+New request.world8 and recipe includescompiledlocalmath+step-local-map-reuse;
+no world4cost reuse. CPUfull/flat-only solve both select flat/replicated/flat.
+Globalsrow21.014ms/rep13.921ms,y2.615ms; costs apply onlydeclaredbatchdistribution.
+P49 calibration creates empty globalrow rank7 with ceil-block7:rank7owns0rows.
+It still participates in mapping/control/value/adjoint calls; preservedstats show
+firstcounts56 andlater0,zero payloads; no ranks/collectives removed.
+Rank7 captures2Dynamographs on calibration(oneemptybranch);normalvalidation and
+largepackreplay use1graph. No assertion that emptyshape reused nonemptygraph.
+
+Fresh nooracletraining process,plansdeduplicated to2:rep(auto/full/flat-only) and
+row+mapreuse. Sameinit/seed991/2warmcycles+3windows,10continuousupdates each,
+1398then3671inputsequence,alternatingcandidateorder;all8rank PASS.
+Maxrankmsmedians and3windows:
+rep1398 45.902 [45.665,45.902,46.366];3671 47.280 [47.280,47.859,47.158].
+row1398 53.575 [53.575,53.601,52.784];3671 54.821 [54.423,55.443,54.821].
+Includesmetadata/actualcomm/FB/one7,191,040BparameterSUM/AdamW,notoracle/load/init.
+These are crossnodefeasibility/entrydiagnostics,NOT4vs8strongscaling evidence.
+
+Caches isolated by GLOBAL RANK,RANK notLOCAL_RANK:0..3reuse ownoldcache,4..7new
+subdirs under .../cache/cfp-next-baselines-20261210-blt-research-local-compile-1785495.
+Initialbaseline andendstagesize recorded perglobalrank;totalnew58,011,166bytes,
+below512MiB. Guardcaps cumulativegrowth60MB/rank acrossallstages;compile_threads1.
+No cachecopy/install/download. No DSK/H-Net/commontransport/reuse.py edits.
+Scope unchanged/manualfixed4semanticfixtures,unknownofficialentropycheckpoint.
+No furtherexperiments planned here; awaiting coordinator finalwrapup before11:00.

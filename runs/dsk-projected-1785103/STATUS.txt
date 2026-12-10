@@ -1,0 +1,36 @@
+STATUS: COMPLETE — DSK projected compression candidates, 2026-12-10 Beijing
+Remote root /opt/cfp-workspace/src/cfp_next/experment
+1785103 COMPLETED28s,4GPU, all ranks PASS. No active owned job/process.
+
+Implemented:
+cfp/runtime/dsk_projected.py: common one-time kv/gate projection on each original source-row owner for every candidate. Flat/grouped deduplicate valid projected rows (4D per source); masked slots alias valid block ends. Feature does real row->feature all-to-all, local feature-column gating/pooling, cross-feature RMS statistic and adjoint SUM. Actual configured norm_eps/LayerCompressor parameter names/current-previous branch order, layer YaRN frequency and end-position-3 RoPE retained; no standalone rope8/theta10000 constants copied.
+Feature output directly all-gathers column shards into replicated valid KV bank; paired reduce-scatter sums bank-consumer adjoints back to feature owners. No feature->row->replica detour. Row-owner projection VJP executes once after inverse projected transfer. Input adjoint from indexer chain discarded per original detach semantics, while kv/gate/bias/norm parameter gradients remain real.
+models/dsk_row.py adds configure_compression('projected'); default 'source' backend and old snapshots unchanged. Explicit projected query=row domain guard. Optional process group flows through every new collective; this package tests default4-rank SPMD, not a new subgroup/PP matrix.
+cfp/dsk_projected_analysis.py reuses actual metadata AST offset analysis and pointwise projection identity. Feature requires dimension divisibility and local complete RoPE pairs; illegal candidates excluded.
+cfp/dsk_projected_planner.py: independent recipe/configuration/world/FP32-eager-YaRN identity. Full domain has21 variables (fixed row node, two3-way nodes, local row factors, shared banks/metadata/final parameter update); nine whole combinations only post-solve CPU oracle. Flat-only15-variable domain removes grouped ONLY and keeps Feature for both chains. Old replicated-query planner/profile untouched.
+scripts/dsk_projected_profile.py: independent real calibration documents train:00073/00163, lengths882/960, disjoint from checks; seed117 random hidden-source fixture, not pretrained activations. Measures actual full projected forward/backward recipe per chain plus bank roundtrip, shared metadata once and final whole-layer parameter SUM/AdamW once. Common projection included once within selected node; bank y shared by local consumers. Fixed row factors carry legality, zero differential cost. Noncompression decoder compute omitted as candidate-invariant, so estimates are NOT full-layer latency predictions. Short profile subtraction clamps negative residuals if noisy.
+scripts/check_dsk_projected.py + launcher/snapshot helper provide the runnable entry.
+
+Correctness:
+width128/head_dim32/index_dim16/rope_dim16, FP32/eager, dropout0, AdamW1e-4 eps1e-8 and unchanged rtol1e-3 atol2e-5.
+Complete real doc packs [582,58] and [475,607], IDs/hashes in rank JSON. Mixed calls feature/grouped then flat/feature cover both Feature chains; automatic SAME Feature/Feature Plan runs continuously over both packs with persistent optimizer. All full outputs, KL, input gradients,33 parameter groups' gradients/updates checked against original serial ReferenceLayer. All top-k-set/MoE mismatches0.
+Max output abs5.96046e-8; gradient abs3.85626e-10, relative1.89913e-6; update abs2.70084e-7; KL abs2.23517e-7. One parameter SUM bucket per complete layer step. No threshold relaxation.
+
+Planning/short timing:
+Calibration9.629s. BOTH full CFP and flat-only select Feature/Feature, estimated selected compression/common-sync scope14.171ms. This does not demonstrate grouped benefit.
+Heldout1082-token full-layer step ms (1warm+3samples):
+flat-only61.873/61.513/61.375; full61.940/62.778/61.913; manual Feature61.788/61.698/61.940.
+All three have the SAME feature strategy and eager kernel policy, so these differences are measurement variation, not speedup. No claim Feature beats unmeasured full-layer alternatives or B standalone times. Original warnings for deprecated collective API names retained; actual NCCL collectives completed correctly.
+
+Versions/evidence:
+runs/dsk-projected-source-v1/manifest.json is PRE-SUBMISSION actual executable source plus common runtime and frozen numerical vendor; job executed FROM it. No dependency edits during run.
+runs/dsk-projected-source-v2-row-domain-guard/ is final current source; only post-test change is explicit rejection of projected backend with non-row query. Tested row numerical path unchanged; no GPU rerun.
+runs/dsk-projected-1785103/{request,plan,check-rank0..3,rank0..3}.json and slurm.log.
+Reproduce tested package:
+DSK_SNAPSHOT=$PWD/runs/dsk-projected-source-v1 sbatch scripts/check_dsk_projected.sbatch
+Direct API: layer.configure_local(False,'bucket').configure_compression('projected'); layer.execute(x,tokens,lengths,LayerPlan('row','feature','flat',world),group=stage_group); layer.execute_backward(loss).
+Old source backend is still default. Loader must use new recipe profile/Plan, not historical profile coefficients.
+Memory domain max4096, conservative projected complete-layer bound in request/plan (parameters/optimizer, row activation, quadratic score reserve,4GiB runtime allowance), no general full-size guarantee.
+No common transport/executor, H-Net/BLT/baseline, HCA, LM/PP code, data or environment edits. Shared df62GiB free; eager task requested no new compiler cache, only small code/results.
+Next: hand back this legal row-query Feature candidate; do not expand settings/compile/PP without a new experiment question.
+

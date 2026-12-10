@@ -1,0 +1,302 @@
+{
+  "full": {
+    "selected": {
+      "query": "row",
+      "attention_compression": "feature",
+      "indexer_compression": "none",
+      "world": 4
+    },
+    "identity": {
+      "configuration_sha256": "f14a4ddd4747be5be53999234031f8bed84cf60a291567d6abf0e8b9db66f83b",
+      "world": 4,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+      "ratio": 128,
+      "indexer": false,
+      "kernel": "FP32 eager full-layer YaRN",
+      "max_tokens": 8192
+    },
+    "ratio": 128,
+    "indexer": false,
+    "allowed": [
+      "flat",
+      "grouped",
+      "feature"
+    ],
+    "variables": [
+      "x_query_row",
+      "y_metadata",
+      "y_parameters",
+      "x_flat",
+      "z_row_flat",
+      "y_bank_flat",
+      "x_grouped",
+      "z_row_grouped",
+      "y_bank_grouped",
+      "x_feature",
+      "z_row_feature",
+      "y_bank_feature"
+    ],
+    "estimated_scope_ms": 7.5149388909339905,
+    "flat_only": false,
+    "parameter_shapes": {
+      "p.attention__compress__bias": [
+        128,
+        32
+      ],
+      "p.attention__compress__gate": [
+        128,
+        32
+      ],
+      "p.attention__compress__kv": [
+        128,
+        32
+      ],
+      "p.attention__compress__norm": [
+        32
+      ],
+      "p.attention__out_a": [
+        2,
+        128,
+        64
+      ],
+      "p.attention__out_b": [
+        128,
+        128
+      ],
+      "p.attention__q_down": [
+        128,
+        64
+      ],
+      "p.attention__q_norm": [
+        64
+      ],
+      "p.attention__q_up": [
+        64,
+        256
+      ],
+      "p.attention__sink": [
+        8
+      ],
+      "p.attention__window_kv": [
+        128,
+        32
+      ],
+      "p.attention__window_norm": [
+        32
+      ],
+      "p.attn_norm": [
+        128
+      ],
+      "p.ffn_norm": [
+        128
+      ],
+      "p.hc_attn__base": [
+        24
+      ],
+      "p.hc_attn__fn": [
+        512,
+        24
+      ],
+      "p.hc_attn__scale": [
+        3
+      ],
+      "p.hc_ffn__base": [
+        24
+      ],
+      "p.hc_ffn__fn": [
+        512,
+        24
+      ],
+      "p.hc_ffn__scale": [
+        3
+      ],
+      "p.moe__experts__down": [
+        8,
+        256,
+        128
+      ],
+      "p.moe__experts__gate": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__experts__up": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__gate": [
+        128,
+        8
+      ],
+      "p.moe__shared__down": [
+        256,
+        128
+      ],
+      "p.moe__shared__gate": [
+        128,
+        256
+      ],
+      "p.moe__shared__up": [
+        128,
+        256
+      ]
+    },
+    "parameter_elements": 984510,
+    "semantics": "trusted HCA128 adapter: current complete block only, offsets[-127,0], per-document reset, shared pointwise projection, all causal visible blocks; no top-k/KL",
+    "scope": "independent one-layer row-query compression choice; no cross-layer or pipeline search; excludes invariant noncompression decoder compute"
+  },
+  "flat_only": {
+    "selected": {
+      "query": "row",
+      "attention_compression": "feature",
+      "indexer_compression": "none",
+      "world": 4
+    },
+    "identity": {
+      "configuration_sha256": "f14a4ddd4747be5be53999234031f8bed84cf60a291567d6abf0e8b9db66f83b",
+      "world": 4,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+      "ratio": 128,
+      "indexer": false,
+      "kernel": "FP32 eager full-layer YaRN",
+      "max_tokens": 8192
+    },
+    "ratio": 128,
+    "indexer": false,
+    "allowed": [
+      "flat",
+      "feature"
+    ],
+    "variables": [
+      "x_query_row",
+      "y_metadata",
+      "y_parameters",
+      "x_flat",
+      "z_row_flat",
+      "y_bank_flat",
+      "x_feature",
+      "z_row_feature",
+      "y_bank_feature"
+    ],
+    "estimated_scope_ms": 7.5149388909339905,
+    "flat_only": true,
+    "parameter_shapes": {
+      "p.attention__compress__bias": [
+        128,
+        32
+      ],
+      "p.attention__compress__gate": [
+        128,
+        32
+      ],
+      "p.attention__compress__kv": [
+        128,
+        32
+      ],
+      "p.attention__compress__norm": [
+        32
+      ],
+      "p.attention__out_a": [
+        2,
+        128,
+        64
+      ],
+      "p.attention__out_b": [
+        128,
+        128
+      ],
+      "p.attention__q_down": [
+        128,
+        64
+      ],
+      "p.attention__q_norm": [
+        64
+      ],
+      "p.attention__q_up": [
+        64,
+        256
+      ],
+      "p.attention__sink": [
+        8
+      ],
+      "p.attention__window_kv": [
+        128,
+        32
+      ],
+      "p.attention__window_norm": [
+        32
+      ],
+      "p.attn_norm": [
+        128
+      ],
+      "p.ffn_norm": [
+        128
+      ],
+      "p.hc_attn__base": [
+        24
+      ],
+      "p.hc_attn__fn": [
+        512,
+        24
+      ],
+      "p.hc_attn__scale": [
+        3
+      ],
+      "p.hc_ffn__base": [
+        24
+      ],
+      "p.hc_ffn__fn": [
+        512,
+        24
+      ],
+      "p.hc_ffn__scale": [
+        3
+      ],
+      "p.moe__experts__down": [
+        8,
+        256,
+        128
+      ],
+      "p.moe__experts__gate": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__experts__up": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__gate": [
+        128,
+        8
+      ],
+      "p.moe__shared__down": [
+        256,
+        128
+      ],
+      "p.moe__shared__gate": [
+        128,
+        256
+      ],
+      "p.moe__shared__up": [
+        128,
+        256
+      ]
+    },
+    "parameter_elements": 984510,
+    "semantics": "trusted HCA128 adapter: current complete block only, offsets[-127,0], per-document reset, shared pointwise projection, all causal visible blocks; no top-k/KL",
+    "scope": "independent one-layer row-query compression choice; no cross-layer or pipeline search; excludes invariant noncompression decoder compute"
+  }
+}

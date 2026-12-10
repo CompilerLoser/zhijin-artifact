@@ -1,0 +1,295 @@
+{
+  "packs": [
+    {
+      "pack": 0,
+      "lengths": [
+        1398
+      ],
+      "ranking": [
+        {
+          "id": "flat-replicated-flat",
+          "predicted_ms": 151.15041844546795,
+          "median_ms": 53.95589065551758,
+          "min_ms": 53.86935806274414,
+          "max_ms": 56.42554473876953,
+          "windows_ms": [
+            53.95589065551758,
+            56.42554473876953,
+            53.86935806274414
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-replicated-flat",
+          "predicted_ms": 151.25361271202564,
+          "median_ms": 54.0001106262207,
+          "min_ms": 53.875526428222656,
+          "max_ms": 54.38431930541992,
+          "windows_ms": [
+            54.0001106262207,
+            54.38431930541992,
+            53.875526428222656
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-replicated-grouped",
+          "predicted_ms": 135.513661429286,
+          "median_ms": 54.16642379760742,
+          "min_ms": 54.14118194580078,
+          "max_ms": 54.71574401855469,
+          "windows_ms": [
+            54.14118194580078,
+            54.71574401855469,
+            54.16642379760742
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-replicated-grouped",
+          "predicted_ms": 135.4104671627283,
+          "median_ms": 55.28092575073242,
+          "min_ms": 54.65226364135742,
+          "max_ms": 56.39764404296875,
+          "windows_ms": [
+            55.28092575073242,
+            56.39764404296875,
+            54.65226364135742
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-row-flat",
+          "predicted_ms": 51.305677741765976,
+          "median_ms": 67.23373413085938,
+          "min_ms": 67.20614624023438,
+          "max_ms": 67.64862060546875,
+          "windows_ms": [
+            67.23373413085938,
+            67.20614624023438,
+            67.64862060546875
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-row-flat",
+          "predicted_ms": 51.20248347520828,
+          "median_ms": 67.44098663330078,
+          "min_ms": 67.01921844482422,
+          "max_ms": 68.09282684326172,
+          "windows_ms": [
+            67.44098663330078,
+            67.01921844482422,
+            68.09282684326172
+          ],
+          "aliases": [
+            "full",
+            "flat-only"
+          ]
+        },
+        {
+          "id": "grouped-row-grouped",
+          "predicted_ms": 52.15005204081535,
+          "median_ms": 68.55118560791016,
+          "min_ms": 67.91267395019531,
+          "max_ms": 69.65108489990234,
+          "windows_ms": [
+            69.65108489990234,
+            67.91267395019531,
+            68.55118560791016
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-row-grouped",
+          "predicted_ms": 52.04685777425766,
+          "median_ms": 68.61781311035156,
+          "min_ms": 67.96656036376953,
+          "max_ms": 69.93092346191406,
+          "windows_ms": [
+            69.93092346191406,
+            67.96656036376953,
+            68.61781311035156
+          ],
+          "aliases": []
+        }
+      ],
+      "auto_rank": 6,
+      "best_measured": "flat-replicated-flat",
+      "auto_vs_best_percent": 24.992815082747978,
+      "auto_minus_best_ms": 13.485095977783203
+    },
+    {
+      "pack": 1,
+      "lengths": [
+        3671
+      ],
+      "ranking": [
+        {
+          "id": "grouped-replicated-flat",
+          "predicted_ms": 151.25361271202564,
+          "median_ms": 55.444496154785156,
+          "min_ms": 55.37077713012695,
+          "max_ms": 59.76848602294922,
+          "windows_ms": [
+            55.37077713012695,
+            55.444496154785156,
+            59.76848602294922
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-replicated-flat",
+          "predicted_ms": 151.15041844546795,
+          "median_ms": 55.553768157958984,
+          "min_ms": 55.11151123046875,
+          "max_ms": 55.58148956298828,
+          "windows_ms": [
+            55.553768157958984,
+            55.11151123046875,
+            55.58148956298828
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-replicated-grouped",
+          "predicted_ms": 135.4104671627283,
+          "median_ms": 55.74940490722656,
+          "min_ms": 55.66191101074219,
+          "max_ms": 55.85495376586914,
+          "windows_ms": [
+            55.85495376586914,
+            55.66191101074219,
+            55.74940490722656
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-replicated-grouped",
+          "predicted_ms": 135.513661429286,
+          "median_ms": 56.00526809692383,
+          "min_ms": 55.514198303222656,
+          "max_ms": 56.179012298583984,
+          "windows_ms": [
+            56.00526809692383,
+            55.514198303222656,
+            56.179012298583984
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-row-flat",
+          "predicted_ms": 51.305677741765976,
+          "median_ms": 69.3495101928711,
+          "min_ms": 69.3136215209961,
+          "max_ms": 70.06251525878906,
+          "windows_ms": [
+            70.06251525878906,
+            69.3495101928711,
+            69.3136215209961
+          ],
+          "aliases": []
+        },
+        {
+          "id": "grouped-row-grouped",
+          "predicted_ms": 52.15005204081535,
+          "median_ms": 69.78147888183594,
+          "min_ms": 69.66410827636719,
+          "max_ms": 70.55921173095703,
+          "windows_ms": [
+            70.55921173095703,
+            69.66410827636719,
+            69.78147888183594
+          ],
+          "aliases": []
+        },
+        {
+          "id": "flat-row-flat",
+          "predicted_ms": 51.20248347520828,
+          "median_ms": 70.00614166259766,
+          "min_ms": 69.40210723876953,
+          "max_ms": 70.38671112060547,
+          "windows_ms": [
+            70.38671112060547,
+            70.00614166259766,
+            69.40210723876953
+          ],
+          "aliases": [
+            "full",
+            "flat-only"
+          ]
+        },
+        {
+          "id": "flat-row-grouped",
+          "predicted_ms": 52.04685777425766,
+          "median_ms": 70.32559204101562,
+          "min_ms": 70.30451965332031,
+          "max_ms": 70.62860870361328,
+          "windows_ms": [
+            70.30451965332031,
+            70.62860870361328,
+            70.32559204101562
+          ],
+          "aliases": []
+        }
+      ],
+      "auto_rank": 7,
+      "best_measured": "grouped-replicated-flat",
+      "auto_vs_best_percent": 26.263464397188407,
+      "auto_minus_best_ms": 14.5616455078125
+    }
+  ],
+  "profile_feedback": false,
+  "communication": {
+    "pack0:flat-row-flat": {
+      "global_forward_payload_bytes": 1622016,
+      "decoder_source_policy": "deduplicated requested source only",
+      "parameter_bucket_bytes_per_rank": 7191040,
+      "parameter_sum_calls_per_rank": 1,
+      "source_derived_global_conversion_collective_calls_per_rank": 24,
+      "source_derived_decoder_source_collective_calls_per_rank": 4,
+      "note": "Application payload and source-derived call count; not measured wire bytes or causal timing attribution"
+    },
+    "pack0:flat-replicated-flat": {
+      "global_forward_payload_bytes": 539136,
+      "decoder_source_policy": "existing replicated latent, local read only",
+      "parameter_bucket_bytes_per_rank": 7191040,
+      "parameter_sum_calls_per_rank": 1,
+      "source_derived_global_conversion_collective_calls_per_rank": 4,
+      "source_derived_decoder_source_collective_calls_per_rank": 0,
+      "note": "Application payload and source-derived call count; not measured wire bytes or causal timing attribution"
+    },
+    "pack1:flat-row-flat": {
+      "global_forward_payload_bytes": 4239360,
+      "decoder_source_policy": "deduplicated requested source only",
+      "parameter_bucket_bytes_per_rank": 7191040,
+      "parameter_sum_calls_per_rank": 1,
+      "source_derived_global_conversion_collective_calls_per_rank": 24,
+      "source_derived_decoder_source_collective_calls_per_rank": 4,
+      "note": "Application payload and source-derived call count; not measured wire bytes or causal timing attribution"
+    },
+    "pack1:flat-replicated-flat": {
+      "global_forward_payload_bytes": 1411584,
+      "decoder_source_policy": "existing replicated latent, local read only",
+      "parameter_bucket_bytes_per_rank": 7191040,
+      "parameter_sum_calls_per_rank": 1,
+      "source_derived_global_conversion_collective_calls_per_rank": 4,
+      "source_derived_decoder_source_collective_calls_per_rank": 0,
+      "note": "Application payload and source-derived call count; not measured wire bytes or causal timing attribution"
+    }
+  },
+  "distinct_programs": "Flat/grouped ownership differs by 2 encoder query rows and12 decoder query rows in EACH heldout pack; global row/replicated differ structurally. Eight distinct execution organizations; full/flat-only aliases deduplicated.",
+  "profile_diagnosis": {
+    "calibration_global_row_samples_ms": [
+      34.75430607795715,
+      42.20233857631683
+    ],
+    "calibration_global_replicated_samples_ms": [
+      42.40764304995537,
+      192.48197227716446
+    ],
+    "replicated_global_mean_ms": 117.44480766355991,
+    "replicated_decoder_flat_single_sample_ms": 24.318043142557144,
+    "scope": "Sparse synchronized phase profile; last combination has large global and decoder times. Rank inversion observed, root cause of outlier not measured. No cost feedback/refit."
+  }
+}

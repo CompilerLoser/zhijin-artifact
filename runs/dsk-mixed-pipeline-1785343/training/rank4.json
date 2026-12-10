@@ -1,0 +1,393 @@
+{
+  "status": "BENCH_ONLY",
+  "same_state_diagnostic": false,
+  "independent_trajectory_claim": false,
+  "ratios": [
+    4,
+    128
+  ],
+  "backend": "projected",
+  "plan_provenance": {
+    "source_directory": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-safe-pipeline-source-v1/layer_plans",
+    "stage_group_ranks": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "topology": [
+      {
+        "rank": 4,
+        "stage": 1,
+        "spmd_rank": 0,
+        "peer": 0,
+        "host": "cluster-node"
+      },
+      {
+        "rank": 5,
+        "stage": 1,
+        "spmd_rank": 1,
+        "peer": 1,
+        "host": "cluster-node"
+      },
+      {
+        "rank": 6,
+        "stage": 1,
+        "spmd_rank": 2,
+        "peer": 2,
+        "host": "cluster-node"
+      },
+      {
+        "rank": 7,
+        "stage": 1,
+        "spmd_rank": 3,
+        "peer": 3,
+        "host": "cluster-node"
+      }
+    ],
+    "profile_identity": {
+      "configuration_sha256": "f14a4ddd4747be5be53999234031f8bed84cf60a291567d6abf0e8b9db66f83b",
+      "world": 4,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+      "ratio": 128,
+      "indexer": false,
+      "kernel": "FP32 eager full-layer YaRN"
+    },
+    "ratio": 128,
+    "scope": "per-layer calibration selection + fixed PP, no cross-layer/PP search"
+  },
+  "bench_only": true,
+  "configuration": {
+    "vocab_size": 129280,
+    "width": 128,
+    "ratios": [
+      0,
+      0,
+      4,
+      128
+    ],
+    "heads": 8,
+    "head_dim": 32,
+    "query_rank": 64,
+    "index_heads": 8,
+    "index_dim": 16,
+    "rope_dim": 16,
+    "output_groups": 2,
+    "output_rank": 64,
+    "window": 8,
+    "top_k": 2,
+    "expert_width": 256,
+    "experts": 8,
+    "active_experts": 2,
+    "hash_layers": 3,
+    "hash_seed": 917031,
+    "hash_table_path": null,
+    "route_scale": 1.5,
+    "swiglu_limit": 10.0,
+    "hc_mult": 4,
+    "hc_sinkhorn_iters": 20,
+    "hc_eps": 1e-06,
+    "norm_eps": 1e-06,
+    "rope_theta": 10000,
+    "compress_rope_theta": 160000,
+    "original_seq_len": 65536,
+    "rope_factor": 16,
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "compute_dtype": "float32",
+    "kv_accumulation": "float32"
+  },
+  "setting": "default4096_pair",
+  "compiled": false,
+  "kernel_policy": "eager",
+  "preparation_seconds": 7.828713181428611,
+  "reference_policy": "eager serial",
+  "rank": 4,
+  "stage": 1,
+  "spmd_rank": 0,
+  "mapping": [
+    {
+      "rank": 0,
+      "stage": 0,
+      "spmd_rank": 0,
+      "peer": 4,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 1,
+      "stage": 0,
+      "spmd_rank": 1,
+      "peer": 5,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 2,
+      "stage": 0,
+      "spmd_rank": 2,
+      "peer": 6,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 3,
+      "stage": 0,
+      "spmd_rank": 3,
+      "peer": 7,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 4,
+      "stage": 1,
+      "spmd_rank": 0,
+      "peer": 0,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 5,
+      "stage": 1,
+      "spmd_rank": 1,
+      "peer": 1,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 6,
+      "stage": 1,
+      "spmd_rank": 2,
+      "peer": 2,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 7,
+      "stage": 1,
+      "spmd_rank": 3,
+      "peer": 3,
+      "host": "cluster-node"
+    }
+  ],
+  "plan": {
+    "query": "row",
+    "attention_compression": "feature",
+    "indexer_compression": "none",
+    "world": 4
+  },
+  "checks": [],
+  "steps": [],
+  "normalization": {
+    "total_tokens": 7843,
+    "total_valid_targets": 7837,
+    "KL": "sum of CSA-only per-token KL / total_tokens; HCA contributes zero",
+    "CE": "sum / total_valid_targets",
+    "optimizer": "AdamW lr1e-4 eps1e-8 FP32"
+  },
+  "inputs": [
+    {
+      "lengths": [
+        836,
+        1593,
+        1114,
+        353
+      ],
+      "document_ids": [
+        "train:00003",
+        "train:00004",
+        "train:00008",
+        "train:00116"
+      ],
+      "sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+    },
+    {
+      "lengths": [
+        3889,
+        58
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00124"
+      ],
+      "sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+    }
+  ],
+  "snapshot": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-safe-pipeline-source-v1",
+  "transport_policy": "delayed F1 payload after B0; no overlap claim",
+  "scope": "fixed PP2 x stage-SPMD, configurable local math, two real variable microbatches and two steps; reused legal row/flat core Plan, no pipeline-global planning or mesh search",
+  "training_pairs": [
+    {
+      "warmup_steps": 1,
+      "measurement_steps": 3,
+      "first_warmup_step_seconds": 3.660405248403549,
+      "peak_live_records": 1,
+      "stage_bucket": {
+        "parameter_SUM_calls": 1,
+        "payload_bytes": 70138124,
+        "group_ranks": [
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "completed_records_and_packets": 0,
+      "windows": [
+        {
+          "optimizer_steps": 1,
+          "end_allocated": 300593664,
+          "local_complete_step_ms": 281.0333017259836,
+          "max_rank_complete_step_ms": 338.5053405761719,
+          "peak_allocated": 2395777536,
+          "peak_reserved": 5232394240
+        },
+        {
+          "optimizer_steps": 1,
+          "end_allocated": 300593664,
+          "local_complete_step_ms": 250.74589625000954,
+          "max_rank_complete_step_ms": 305.1681213378906,
+          "peak_allocated": 2395778048,
+          "peak_reserved": 5232394240
+        },
+        {
+          "optimizer_steps": 1,
+          "end_allocated": 300593664,
+          "local_complete_step_ms": 246.87683396041393,
+          "max_rank_complete_step_ms": 301.3299255371094,
+          "peak_allocated": 2395778048,
+          "peak_reserved": 5232394240
+        }
+      ],
+      "baseline_after_warmup": {
+        "allocated": 300593152,
+        "reserved": 603979776
+      },
+      "stage_training_bound_bytes": 37816313952,
+      "final_global_loss": 11.662272453308105,
+      "peak_within_bound": true,
+      "scope": "oracle model/optimizer and completed validation references released; each completed training invocation and packet released before optimizer; full two-microbatch forward/backward/stage SUM/AdamW",
+      "caveat": "fixed delayed-F1 payload policy; no overlap claim; timing is prototype diagnosis, not PP speedup or fair comparison to a different SPMD width",
+      "setting": "default4096_pair",
+      "status": "MEASURED",
+      "total_tokens": 7843,
+      "total_valid_targets": 7837,
+      "inputs": [
+        {
+          "lengths": [
+            836,
+            1593,
+            1114,
+            353
+          ],
+          "document_ids": [
+            "train:00003",
+            "train:00004",
+            "train:00008",
+            "train:00116"
+          ],
+          "sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+        },
+        {
+          "lengths": [
+            3889,
+            58
+          ],
+          "document_ids": [
+            "train:00002",
+            "train:00124"
+          ],
+          "sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+        }
+      ]
+    }
+  ],
+  "training_only": {
+    "warmup_steps": 1,
+    "measurement_steps": 3,
+    "first_warmup_step_seconds": 3.660405248403549,
+    "peak_live_records": 1,
+    "stage_bucket": {
+      "parameter_SUM_calls": 1,
+      "payload_bytes": 70138124,
+      "group_ranks": [
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "completed_records_and_packets": 0,
+    "windows": [
+      {
+        "optimizer_steps": 1,
+        "end_allocated": 300593664,
+        "local_complete_step_ms": 281.0333017259836,
+        "max_rank_complete_step_ms": 338.5053405761719,
+        "peak_allocated": 2395777536,
+        "peak_reserved": 5232394240
+      },
+      {
+        "optimizer_steps": 1,
+        "end_allocated": 300593664,
+        "local_complete_step_ms": 250.74589625000954,
+        "max_rank_complete_step_ms": 305.1681213378906,
+        "peak_allocated": 2395778048,
+        "peak_reserved": 5232394240
+      },
+      {
+        "optimizer_steps": 1,
+        "end_allocated": 300593664,
+        "local_complete_step_ms": 246.87683396041393,
+        "max_rank_complete_step_ms": 301.3299255371094,
+        "peak_allocated": 2395778048,
+        "peak_reserved": 5232394240
+      }
+    ],
+    "baseline_after_warmup": {
+      "allocated": 300593152,
+      "reserved": 603979776
+    },
+    "stage_training_bound_bytes": 37816313952,
+    "final_global_loss": 11.662272453308105,
+    "peak_within_bound": true,
+    "scope": "oracle model/optimizer and completed validation references released; each completed training invocation and packet released before optimizer; full two-microbatch forward/backward/stage SUM/AdamW",
+    "caveat": "fixed delayed-F1 payload policy; no overlap claim; timing is prototype diagnosis, not PP speedup or fair comparison to a different SPMD width",
+    "setting": "default4096_pair",
+    "status": "MEASURED",
+    "total_tokens": 7843,
+    "total_valid_targets": 7837,
+    "inputs": [
+      {
+        "lengths": [
+          836,
+          1593,
+          1114,
+          353
+        ],
+        "document_ids": [
+          "train:00003",
+          "train:00004",
+          "train:00008",
+          "train:00116"
+        ],
+        "sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+      },
+      {
+        "lengths": [
+          3889,
+          58
+        ],
+        "document_ids": [
+          "train:00002",
+          "train:00124"
+        ],
+        "sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+      }
+    ]
+  },
+  "final_compile_counters": {
+    "stats": {},
+    "aot_autograd": {},
+    "graph_break": {}
+  },
+  "compile_runtime_seconds": {}
+}

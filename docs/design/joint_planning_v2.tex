@@ -1,0 +1,71 @@
+\section{Whole-Graph Joint Planning}
+\label{sec:joint-planning}
+\label{sec:joint-rationale}
+
+Section~\ref{sec:element-relations} equips the extended computation graph with legal grouping strategies on \texttt{Regroup} nodes and expanded sharding strategies on compute operators, yet a locally valid grouping does not automatically reduce training step time.
+Within an indexed operator, grouping lowers remote reads only when the chosen group placement aligns with the sharding of its upstream source tensor.
+Across connected operators, the communication saved by continuing along the group dimension $g$ must outweigh the cost of entering the grouped organization, restoring flat outputs through \texttt{Ungroup}, and aligning any side inputs.
+Across batches, choosing a finer grouping width $L$ tightens input locality but increases sensitivity to runtime variation in group sizes, which can create load imbalance across devices.
+Because these three effects couple organization, sharding, and conversion choices across the entire training graph, \sysname{} optimizes them jointly in a single whole-graph planner.
+
+\subsection{Joint Decision Formulation}
+\label{sec:joint-formulation}
+\label{sec:planning-layouts}
+\label{sec:planning-candidates}
+
+\sysname{} extends per-operator strategy selection from Section~\ref{sec:spmd-background} to jointly choose grouping strategies, operator shardings, and shared conversions on the extended computation graph.
+Let $\mathcal{V} = \mathcal{V}_{\text{reg}} \cup \mathcal{V}_{\text{op}}$ denote the set of \texttt{Regroup} nodes and compute operators.
+Each node $i \in \mathcal{V}$ carries a finite set of legal strategies $S_i$: a \texttt{Regroup} node chooses between keeping its input flat and applying one of its statically proved grouping rules (including candidate widths $L$), while a compute operator chooses among its original flat sharding strategies and its expanded grouped sharding strategies.
+Using a binary variable $x_{i,s} \in \{0,1\}$ to indicate whether node $i$ selects strategy $s \in S_i$, every node selects exactly one strategy:
+\begin{equation}
+\sum_{s \in S_i} x_{i,s} = 1, \quad \forall i \in \mathcal{V}.
+\label{eq:single-strategy}
+\end{equation}
+
+\phantomsection\label{sec:strategy-connections}
+Each strategy $s \in S_i$ fixes the organization and device sharding of its inputs and outputs.
+On an edge $(i, j)$ carrying tensor $T$, let $u$ be the output interface produced by strategy $s \in S_i$ and $v$ be the input interface required by strategy $t \in S_j$.
+Pairs $(s, t)$ that admit no legal conversion are excluded by $x_{i,s} + x_{j,t} \le 1$.
+When $u \neq v$ and a legal conversion exists (\texttt{Reshard}, \texttt{Ungroup}, or a fused conversion), \sysname{} introduces one shared binary variable $y_{T,u,v} \in \{0,1\}$ per distinct triple $(T, u, v)$ and activates it whenever any consumer requests interface $v$ from producer interface $u$:
+\begin{equation}
+y_{T,u,v} \ge x_{i,s} + x_{j,t} - 1,
+\label{eq:shared-conversion}
+\end{equation}
+for every edge $(i, j)$ carrying $T$ where $s$ produces $u$ and $t$ requires $v \neq u$.
+
+Under Equations~\ref{eq:single-strategy} and~\ref{eq:shared-conversion}, a single assignment to $(x, y)$ determines the entire parallelization structure.
+Selecting a grouped strategy at a \texttt{Regroup} node exposes $g$ to its consumer, each downstream operator independently decides whether to continue along $g$ or return to flat execution through its own $x_{i,s}$, and any group-to-flat exit activates the corresponding \texttt{Ungroup} once across all consumers that share the same target interface.
+Evaluating these candidate plans requires grounding their runtime cost and memory footprint in the actual data accesses induced by dynamic indices.
+
+\subsection{Cost and Memory Modeling under Dynamic Inputs}
+\label{sec:cost-memory}
+
+Because persistent model parameters, optimizer states, and whole-graph shardings are shared across training iterations, the planner seeks a single parallelization plan that minimizes steady-state iteration time without risking out-of-memory failures on skewed batches.
+However, two batches with identical tensor shapes and group lengths can induce very different remote transfer volumes depending on which source positions their indices reference.
+\sysname{} therefore evaluates execution time and device memory using two complementary criteria: access-grounded expected step time over representative sample batches guides throughput optimization, while worst-case memory bounds over the declared input domain guarantee execution safety.
+
+\textbf{Expected step time via access-grounded sample evaluation.}
+To capture typical workload distributions and actual data movement, \sysname{} evaluates candidate strategies and shared conversions over a small set of representative sample batches $\mathcal{B}$, drawing input-determined indices from data preparation and model-internal indices from representative reference execution.
+For each sample batch $b \in \mathcal{B}$, estimation proceeds in three steps.
+First, the planner applies each candidate grouping rule to the batch's indices to obtain concrete group memberships and their device assignments under each sharding option.
+Second, using the same grouping and deduplication semantics as runtime execution, \sysname{} computes each device's actual local computation, deduplicated remote source transfers (counting source elements shared by multiple outputs on the same device once), and activated conversion volumes across both forward and backward passes.
+Third, calibrated hardware profiles convert these per-device workloads into durations, and the cost model schedules them along the graph's data dependencies under a fixed execution policy, charging only the communication time that remains exposed after overlapping with independent computation.
+This three-step evaluation directly reflects both the communication saved by source-aligned grouping and the straggler delays caused by uneven group populations in the full-iteration step time $T_b(x, y)$.
+\sysname{} minimizes the expected step time across the sample set:
+\begin{equation}
+\min_{x, y} \quad \frac{1}{|\mathcal{B}|} \sum_{b \in \mathcal{B}} T_b(x, y).
+\label{eq:joint-objective}
+\end{equation}
+
+\textbf{Worst-case memory constraints.}
+Expected cost alone cannot guarantee memory safety, because an unusually skewed batch can still exceed device capacity.
+\sysname{} therefore bounds peak live memory conservatively over the declared supported input domain, such as maximum sequence lengths and output extents.
+For each candidate strategy, the static access bounds from Section~\ref{sec:construct-coords} and maximum output extents determine the worst-case sizes of local compute buffers, deduplicated remote-read buffers, and activations saved for backward.
+Tracking tensor lifetimes along the graph's data dependencies, including shared conversion outputs kept live until all matching consumers complete, yields a worst-case peak memory bound $M_d(x, y)$ on each device $d$ that includes persistent parameters and optimizer state.
+Every feasible plan must satisfy $M_d(x, y) \le M_{\mathrm{dev}}$ on all devices, ensuring that the selected static plan never runs out of memory on any valid input.
+
+\phantomsection\label{sec:planning-solving}
+\sysname{} encodes the joint selection constraints, shared conversion activations, expected timing objective, and worst-case memory bounds as a mixed-integer linear program (MILP).
+To keep compile-time planning fast on deep models, \sysname{} merges linear operator chains whose internal choices are fixed by their boundary interfaces, prunes dominated candidates, and reuses local cost templates across isomorphic repeated layers.
+Solving this MILP produces a single static parallelization plan that fixes every operator's organization, grouping width $L$, device sharding, and active shared conversions for execution in Section~\ref{sec:training-execution}.
+

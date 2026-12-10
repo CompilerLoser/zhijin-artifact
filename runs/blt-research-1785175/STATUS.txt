@@ -1,0 +1,67 @@
+BLT research128/global6变长训练入口完成 — 2026-12-10
+1785175 COMPLETED0:0/29s，4A100/16CPU；四rank全部PASS；无活跃句柄。
+
+配置：models/blt_configuration.py research128()/make_research()。
+width128、heads4/head_dim32、encoder1/global6/decoder1、SwiGLU FFN344（int(8W/3)向8取整）；
+encoder/decoder cross window2、byte causal window64、RoPE theta10000/原位置、RMS eps1e-5；
+dropout0/FP32/eager，AdamW lr.001 eps1e-5 wd.01。参数1797760/88个tensor，SUM bucket7191040B。
+配置hash33bda9cc223cb36f66fddb2c41e06fc6cbe7f406d7a91d4dfca257bbe2ef1ef8。
+这是研究宽深，不是published-size。官方固定bbc205c2b7feae2b66c3c76912432002285db559
+materials/blt/bytelatent/model/blt.py:406起区分dim_local_encoder/global/local_decoder与
+n_layers_local_encoder/global/local_decoder，:547/578起构造独立global stack。
+此实现沿既有数学适配：cross double residual、mean-pool初始化、k1、无hash/ngram tables；
+尺寸/FFN multiple8属于明确研究缩放，不宣称完整官方配置或预训练模型。
+
+Tiny默认未改：BLTCore()仍width16/heads2/global_layers1，global_block旧参数名保留；
+新global_blocks_extra ModuleList包含五个独立Block，零额外层时无新增参数。
+六层parameter data_ptr唯一性在作业断言，54个global参数tensor逐项grad/update核对。
+serial document()依次执行六层，跨文档独立reset。
+row runtime每层用该层真实输入ordinary_forward重新fetch causal KV并保留独立record，
+输出detach连接到下一显式步骤；backward按[5,4,3,2,1,0]逆序VJP/fetch adjoint。
+每层都发生新数值计算，不共享参数、不跨层复用旧KV。
+23patch row每层各rank远端请求[0,6,12,18]；46patch每层[0,12,1,13]，完整stats逐层保存。
+replicated路径同block_queries数学依次执行六层；只在进入global时gather一次，
+最终resident replica直接供decoder使用，不discard/refetch；global graph反向后gather adjoint。
+encoder/decoder byte与Cross规则、原位置RoPE、patch映射/decoder completed-patch位移均保留。
+
+输入/检查：load_published_pack(copies=1|2)只重复固定官方81-token/23patch trace，
+两文档各自原BOS/EOS与已发布entropy、首patch和reset，成员总数23→46，tokens81→162。
+重复文档是语义fixture，绝非两个独立真实测量样本。未生成新entropy/下载权重。
+官方trace helper/hash核验保留；checkpoint来源未知，代表性entropy workload仍待访问授权。
+每个组织组合独立匹配初始model/optimizer，然后两批连续AdamW：
+flat/row/grouped；grouped/replicated/flat；自动grouped/row/flat。
+全部logits/loss、encoder hidden、embedding-input、88参数梯度和更新与serial eager对齐。
+原阈值不变：logits/单tensor grad/update<3e-5、loss<3e-6、合并grad relative<3e-4。
+最大logits abs4.76837e-7、参数grad abs2.98023e-8、合并grad relative1.71559e-7、
+更新abs2.01166e-7。各层和Cross完整逐参数数据见rank0..3.json。
+没有新增compile，Dynamo/AOT/graph-break计数均空。
+
+校准/规划：仍使用calibration_4096的两个真实byte前缀96/80，人工size13 patch，
+不用公开trace做校准，不混称真实entropy。四个已有profile组织同research配置重新执行。
+global profile完整包括六层前向/实际通信/反向；replica物化单独一次计费。
+三个节点encoder-cross/global-stack/decoder-cross，global作为整体row或replicated，
+不宣称layer级全局搜索。自动选grouped encoder / row六层global / flat decoder，
+该Plan实际回放并在两个新成员规模上serial核对。
+request/plan保存新configuration和hash；旧profile不复用。
+profile是少量同步小样本，有明显噪声，不据所选Plan作速度/收益结论。
+共同byte/head/optimizer在目标中仍为省略常数，profile目标不是full-step预测。
+
+内存：512MiB研究预算；校准全step实际peak约53.6MB，含model/grad/AdamW；
+按W128/depth6/最大patch46增加1472000B启发式patch激活余量。
+全方案按global策略的保守校准envelope row55140352/replica55106560B进入MILP约束。
+该估计不是完整活跃张量证明；validation进程含serial oracle及多个对象共存，
+实际峰值132705280B，仍小于512MiB，不能直接与单模型envelope等同。
+两个selected训练-only step约91.98/66.57ms，仅可运行检查；无正式性能对照或收益宣称。
+
+源码：提交前runs/blt-research-source-v1冻结，research-manifest.json逐文件hash。
+继承blt-distributed-global-source-v3全部compatible common依赖；transport/executor hash
+与v3相同，运行断言实际导入snapshot。活动DSK/H-Net/common未编辑；未复制compile cache。
+已发布的BLT文件：models/blt_reference.py、models/blt_configuration.py、
+cfp/runtime/blt_row.py、cfp/blt_planner.py、workloads/blt/published.py、
+scripts/check_blt_research.py/.sbatch；发布前四个已有文件与v3完全一致，无覆盖他人新增改动。
+
+复现（remote root=/opt/cfp-workspace/src/cfp_next/experment）：
+BLT_SNAPSHOT="$PWD/runs/blt-research-source-v1" sbatch scripts/check_blt_research.sbatch
+结果runs/blt-research-1785175/{request,plan,rank0..3}.json及job.log。
+未验证：独立正式measurement文档/entropy模型、新1398-token宽六层规模、BF16、更多层、
+compiled路径、跨节点、正式profile稳定性；本包不追加setting或重新跑旧矩阵。

@@ -1,0 +1,4996 @@
+{
+  "status": "PASS",
+  "reports": [
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "passed": true,
+      "errors": {
+        "logits": {
+          "abs": 1.3113021850585938e-06,
+          "rel": 2.497518494237738e-07
+        },
+        "loss": 4.76837158203125e-07,
+        "gradients": {
+          "embedding.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.1969801505529176e-07
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 2.1820898155056057e-07
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 2.2770068142108357e-07
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.409816121622498e-07
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.5456569713023782e-07
+          },
+          "encoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 9.438664250183137e-08
+          },
+          "encoder.n2.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.2930942716593563e-07
+          },
+          "encoder.w1.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.6400578317643522e-07
+          },
+          "encoder.w3.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.6762874111009296e-07
+          },
+          "encoder.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.190472431744638e-07
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.1211903938601608e-07
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.3231812090452877e-07
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2874035348886537e-07
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0458582977435071e-07
+          },
+          "global_block.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.0230716185333222e-07
+          },
+          "global_block.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.1494003615553083e-07
+          },
+          "global_block.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.3617622585115896e-07
+          },
+          "global_block.w3.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.3780213237168937e-07
+          },
+          "global_block.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.1500256391627772e-07
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.0037646802629752e-07
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.2908212454476597e-07
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.2883307931588206e-07
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.0225624436088765e-07
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 9.990945670779183e-08
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.0465100785950199e-07
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.3043243995980447e-07
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.2437880059223971e-07
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0203816458442816e-07
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2658891535011207e-07
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.5148170007250883e-07
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.4057630437491753e-07
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.708584514100949e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.2979083408026781e-07
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 9.562796066120427e-08
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.3061300307981583e-07
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3363857931381062e-07
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.1039060865414285e-07
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.2268019133898633e-07
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.4712226459323574e-07
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2616111177976563e-07
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.371940734581585e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.0911248438105758e-07
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.1559259860405291e-07
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.3291598577325203e-07
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3441417934245692e-07
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0826142471387357e-07
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.3904822537824657e-07
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.503329940533149e-07
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2830025752919028e-07
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 8.948857299628799e-08
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.2387583581130457e-07
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.0291820018437647e-07
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.3051310077116796e-07
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.3684935140645393e-07
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0624655288893337e-07
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 5.820766091346741e-11,
+            "rel": 1.33748486064178e-07
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.4775282863865868e-07
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.2243286562352296e-07
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 8.830200926013276e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.1106465080956696e-07
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.0615611500952582e-07
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.2336870724993787e-07
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.215323237602206e-07
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 9.839815362511217e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.4027337158495357e-07
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.5590231328133086e-07
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.288692033085681e-07
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.261966104948442e-07
+          },
+          "decoder.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 9.407890644297368e-08
+          },
+          "decoder.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2671263505126262e-07
+          },
+          "decoder.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.6313221351538232e-07
+          },
+          "decoder.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.6158217874817637e-07
+          },
+          "decoder.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.192517800063797e-07
+          },
+          "pool_projection.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1166618207880674e-07
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 4.3655745685100555e-11,
+            "rel": 1.4898012068442767e-07
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3064891390968114e-07
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 1.3096723705530167e-10,
+            "rel": 1.291722639962245e-07
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.8837297943719022e-07
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 2.3283064365386963e-09,
+            "rel": 1.6787595313871861e-07
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.0844522080333263e-07
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 4.193187521650543e-07
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 7.314690009252445e-08
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.0550138540565968e-10,
+            "rel": 4.7032790462253615e-07
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 9.458744898438454e-11,
+            "rel": 4.5833550643692433e-07
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 8.590962607968322e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.3011455735068012e-07
+          },
+          "final_norm.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 7.615779651359844e-08
+          },
+          "output.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 9.135774803326058e-08
+          }
+        },
+        "all_gradients": {
+          "abs": 2.2351741790771484e-08,
+          "rel": 1.0585904419713188e-07
+        },
+        "updates": {
+          "embedding.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 9.920796406603927e-10
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6117095213985522e-08
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.5161836230959125e-08
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 3.5390257835388184e-08,
+            "rel": 1.3485480288011331e-08
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.725290298461914e-08,
+            "rel": 1.6850995265826896e-08
+          },
+          "encoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.w1.weight": {
+            "abs": 1.594889909029007e-08,
+            "rel": 1.3311351132472282e-08
+          },
+          "encoder.w3.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.3357213113351918e-08
+          },
+          "encoder.w2.weight": {
+            "abs": 2.9802322387695312e-08,
+            "rel": 1.7744849145628905e-08
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2190835008141221e-08
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1708705116575402e-08
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 1.5832483768463135e-08,
+            "rel": 1.3656642039450162e-08
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.2150747075168056e-08
+          },
+          "global_block.n1.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0537139161215237e-08
+          },
+          "global_block.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_block.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2075199506966783e-08
+          },
+          "global_block.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2438690966121158e-08
+          },
+          "global_block.w2.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.6558018955947773e-08
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1889317086399842e-08
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0721342036390524e-08
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.1586764436799513e-08
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 2.514570951461792e-08,
+            "rel": 1.1805015631694005e-08
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 8.614733815193176e-09,
+            "rel": 1.2830343010250544e-08
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1917593134569415e-08
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.639335422964905e-08
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1393650467539373e-08
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1282610401508464e-08
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.3728329584239418e-08
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.210719347000122e-08,
+            "rel": 1.1334913452287765e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2277634908741675e-08
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.203036603669716e-08
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.648887248961728e-08
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1269289501569801e-08
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0917113435482406e-08
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 3.3527612686157227e-08,
+            "rel": 1.4747353560551346e-08
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.198111121425427e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2156404771701546e-08
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1574275760040109e-08
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.6014833903454928e-08
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1915458841826876e-08
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0500113667433197e-08
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 8.381903171539307e-09,
+            "rel": 1.0654827242717602e-08
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 9.62639479240579e-09
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2305624963460104e-08
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2471789823109702e-08
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6305081729228732e-08
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0898932423231145e-08
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0511520542877406e-08
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.063815791013667e-08
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5509563411342242e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2752645162095178e-08
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2117440384429301e-08
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 6.984919309616089e-09,
+            "rel": 1.6382731615749435e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2275771510417144e-08
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2507450186660662e-08
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 9.997314975862537e-09
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0533330652151562e-08
+          },
+          "decoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2054850451193033e-08
+          },
+          "decoder.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.245070979649654e-08
+          },
+          "decoder.w2.weight": {
+            "abs": 1.4319084584712982e-08,
+            "rel": 1.6391556556527576e-08
+          },
+          "pool_projection.weight": {
+            "abs": 2.9802322387695312e-08,
+            "rel": 1.6557459403543362e-08
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.292170015432248e-08
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2619576494898865e-08
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.3750938165912885e-08
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.2048900543959462e-08
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.9031118014822823e-08
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.8993887351825833e-08
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.3313448121721194e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.4233684453301976e-08
+          },
+          "final_norm.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.270159864068091e-09
+          },
+          "output.weight": {
+            "abs": 4.377216100692749e-08,
+            "rel": 1.0518148130245208e-08
+          }
+        }
+      },
+      "actual_access": {
+        "stats": {
+          "query_population": 229,
+          "source_local_rows": 917,
+          "requested_unique_rows": 1609,
+          "remote_source_rows": 692,
+          "query_regroup_remote_rows": 0,
+          "output_to_row_remote_rows": 0,
+          "source_policy": "deduplicated requested source only",
+          "ordinary_block_replication_rows": 0
+        },
+        "source_send_counts": [
+          0,
+          0,
+          692,
+          0
+        ],
+        "source_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_send_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ID_elements": 692,
+        "exit_ID_elements": 0,
+        "counts_elements_per_call": 4,
+        "counts_calls": 2,
+        "IDs_calls": 2,
+        "values_calls": 2,
+        "parameter_payload_width": 128
+      },
+      "cpu_access_matched": true,
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      },
+      "prepare_check_seconds": 11.746123277116567,
+      "counters": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "last_patch_length": 7,
+      "empty_last_encoder_patch": false
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "passed": true,
+      "errors": {
+        "logits": {
+          "abs": 1.3113021850585938e-06,
+          "rel": 2.4946356802502123e-07
+        },
+        "loss": 4.76837158203125e-07,
+        "gradients": {
+          "embedding.weight": {
+            "abs": 8.149072527885437e-10,
+            "rel": 1.1053129611582335e-07
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 1.8611001451063203e-07
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.9213476321056078e-07
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.3881225413570064e-07
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.4221923549939675e-07
+          },
+          "encoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 9.570883463538848e-08
+          },
+          "encoder.n2.weight": {
+            "abs": 2.6193447411060333e-10,
+            "rel": 1.0106862191605614e-07
+          },
+          "encoder.w1.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.651552850034932e-07
+          },
+          "encoder.w3.weight": {
+            "abs": 1.6298145055770874e-09,
+            "rel": 1.6653602585847693e-07
+          },
+          "encoder.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.215527021258822e-07
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 8.003553375601768e-11,
+            "rel": 3.645518802386505e-07
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 6.002665031701326e-11,
+            "rel": 3.114983826435491e-07
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 2.0928560218180792e-07
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.8824829339791904e-07
+          },
+          "global_block.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.7726840439991065e-07
+          },
+          "global_block.n2.weight": {
+            "abs": 2.1100277081131935e-10,
+            "rel": 2.307565694081859e-07
+          },
+          "global_block.w1.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 2.474434381838364e-07
+          },
+          "global_block.w3.weight": {
+            "abs": 8.149072527885437e-10,
+            "rel": 2.4497700223946595e-07
+          },
+          "global_block.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.930653894532952e-07
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 8.003553375601768e-11,
+            "rel": 4.599737337684928e-07
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 6.338041202980094e-11,
+            "rel": 4.0059254047264403e-07
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.8232961451758456e-07
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.6687350523625355e-07
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 3.2014213502407074e-10,
+            "rel": 2.2973564739459107e-07
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.5410778075874987e-07
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.9174726162418665e-07
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 2.2509063057896128e-07
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.7295207044298877e-07
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 5.820766091346741e-11,
+            "rel": 3.120579492588149e-07
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 3.3168649338222167e-07
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.638597524333818e-07
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.591661060729166e-07
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.613231717101371e-07
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 9.458744898438454e-11,
+            "rel": 1.0402118988395159e-07
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.8221487607661402e-07
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.824325721599962e-07
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.5595053071137954e-07
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 5.093170329928398e-11,
+            "rel": 4.278196286122693e-07
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 6.548361852765083e-11,
+            "rel": 4.1610820744608645e-07
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.6869580576894805e-07
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.4784757240704494e-07
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.3577100332895498e-07
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 5.820766091346741e-11,
+            "rel": 1.1635561492084889e-07
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.8646740329586464e-07
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.660967257066659e-07
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.5681816023516149e-07
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 2.2282620193436742e-11,
+            "rel": 3.341424132941029e-07
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 4.3655745685100555e-11,
+            "rel": 3.7195465552031237e-07
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.5991989243957505e-07
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.495399146733689e-07
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 1.518983054893397e-07
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2614907518582186e-07
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.77065700768253e-07
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.7755164094523934e-07
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.526641995042155e-07
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 2.1827872842550278e-11,
+            "rel": 4.034673111164011e-07
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 4.231431773860095e-07
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.6701973493127298e-07
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.437588963426606e-07
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 1.7546862807193975e-07
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.805116625064329e-07
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.5567684386041947e-07
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.626722649916701e-07
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.4217182808806683e-07
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.416810277987679e-07
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 1.5116502538603527e-07
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.3353680117234035e-07
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2468892407468957e-07
+          },
+          "decoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 8.207145896221846e-08
+          },
+          "decoder.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 8.199197054636898e-08
+          },
+          "decoder.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.628802692721365e-07
+          },
+          "decoder.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.5929617802612484e-07
+          },
+          "decoder.w2.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.201666606220897e-07
+          },
+          "pool_projection.weight": {
+            "abs": 1.9426806829869747e-09,
+            "rel": 1.908342852630085e-07
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 2.605384850085102e-07
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 2.0979446446744987e-07
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 2.500899256574485e-07
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 2.9801634582327097e-07
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.0477378964424133e-09,
+            "rel": 2.3283396899387299e-07
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 6.421032594516873e-10,
+            "rel": 1.9305139176140074e-07
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 3.001332515850663e-11,
+            "rel": 9.18524108328711e-07
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 8.433225673343259e-08
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.5279510989785194e-10,
+            "rel": 1.0383334938524058e-06
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 1.0550138540565968e-10,
+            "rel": 1.084900304704206e-06
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.1263384891435635e-07
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 4.6566128730773926e-09,
+            "rel": 1.3499025897090178e-07
+          },
+          "final_norm.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 8.061258682801054e-08
+          },
+          "output.weight": {
+            "abs": 2.9802322387695312e-08,
+            "rel": 8.157622488624838e-08
+          }
+        },
+        "all_gradients": {
+          "abs": 2.9802322387695312e-08,
+          "rel": 1.0387700655201115e-07
+        },
+        "updates": {
+          "embedding.weight": {
+            "abs": 2.384185791015625e-07,
+            "rel": 1.935959614840499e-09
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.2270651101052863e-08
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.045953451101923e-08
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 3.5390257835388184e-08,
+            "rel": 1.815771000224231e-08
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.725290298461914e-08,
+            "rel": 2.096573403775892e-08
+          },
+          "encoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.w1.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.893157630661335e-08
+          },
+          "encoder.w3.weight": {
+            "abs": 1.955777406692505e-08,
+            "rel": 1.8125566825233363e-08
+          },
+          "encoder.w2.weight": {
+            "abs": 2.9802322387695312e-08,
+            "rel": 2.3834434870195764e-08
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7919180805847645e-08
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6306941574839584e-08
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.908696134478305e-08
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.807368121831132e-08
+          },
+          "global_block.n1.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0537745787075892e-08
+          },
+          "global_block.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_block.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6937752533863204e-08
+          },
+          "global_block.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7779196781475548e-08
+          },
+          "global_block.w2.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 2.359581330324545e-08
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.669302385209903e-08
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.5125872110388627e-08
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.6788680667900735e-08
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 2.9802322387695312e-08,
+            "rel": 1.619686074150195e-08
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7991895973068495e-08
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.654055559185963e-08
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 2.304867763314178e-08
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.593405585254004e-08
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5808254261173715e-08
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.8032439541570966e-08
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6270854885647168e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6994844642681528e-08
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.666251669973917e-08
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 2.256583364612652e-08
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.48964698354348e-08
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.5674466169457446e-08
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 3.3527612686157227e-08,
+            "rel": 1.89798328165125e-08
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.6591453544378965e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.267651648210858e-09
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6728735729998334e-08
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.635478596995199e-08
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 1.6763806343078613e-08,
+            "rel": 2.260809850440637e-08
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5915064821570013e-08
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.479197475617866e-08
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 8.381903171539307e-09,
+            "rel": 1.579461716971764e-08
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.496701962366842e-08
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6931346991100327e-08
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6969794458532306e-08
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 2.237785068359699e-08
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.4690559879682041e-08
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.4579486951049603e-08
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.572779773084676e-08
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.8772285059753813e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7127725016052864e-08
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6723838314192108e-08
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 2.24388330138936e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7307538513477994e-08
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.692532869412844e-08
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5067728398321378e-08
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.458515264118887e-08
+          },
+          "decoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7458562595606963e-08
+          },
+          "decoder.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7242246741488998e-08
+          },
+          "decoder.w2.weight": {
+            "abs": 1.5143086784519255e-08,
+            "rel": 2.264029319576366e-08
+          },
+          "pool_projection.weight": {
+            "abs": 3.725290298461914e-08,
+            "rel": 2.2141204425452088e-08
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.741201494098732e-08
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.7965440690659307e-08
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.902496826744482e-08
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.796211357429911e-08
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0535435635006252e-08
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.8392431516977013e-08
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.8219334424761655e-08
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.7116297712505002e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.83171522394332e-08
+          },
+          "final_norm.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 7.453499151210963e-09
+          },
+          "output.weight": {
+            "abs": 4.377216100692749e-08,
+            "rel": 1.3806728205167929e-08
+          }
+        }
+      },
+      "actual_access": {
+        "stats": {
+          "query_population": 229,
+          "source_local_rows": 917,
+          "requested_unique_rows": 229,
+          "remote_source_rows": 0,
+          "query_regroup_remote_rows": 0,
+          "output_to_row_remote_rows": 0,
+          "source_policy": "deduplicated requested source only",
+          "ordinary_block_replication_rows": 0
+        },
+        "source_send_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_recv_counts": [
+          0,
+          459,
+          236,
+          0
+        ],
+        "exit_send_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ID_elements": 0,
+        "exit_ID_elements": 0,
+        "counts_elements_per_call": 4,
+        "counts_calls": 2,
+        "IDs_calls": 2,
+        "values_calls": 2,
+        "parameter_payload_width": 128
+      },
+      "cpu_access_matched": true,
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      },
+      "prepare_check_seconds": 0.056972601916641,
+      "counters": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "last_patch_length": 1,
+      "empty_last_encoder_patch": true
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "passed": true,
+      "errors": {
+        "logits": {
+          "abs": 1.1920928955078125e-06,
+          "rel": 2.500549669548491e-07
+        },
+        "loss": 4.76837158203125e-07,
+        "gradients": {
+          "embedding.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.1638982755357574e-07
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 2.1737665178989118e-07
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 2.290109364366799e-07
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.395375193169457e-07
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.259629011154175e-09,
+            "rel": 1.5220918214708945e-07
+          },
+          "encoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 9.151825963726878e-08
+          },
+          "encoder.n2.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.255344841410988e-07
+          },
+          "encoder.w1.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.6643387823478406e-07
+          },
+          "encoder.w3.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.6873551089702232e-07
+          },
+          "encoder.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.176413420012068e-07
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.1276583933295115e-07
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2857917397468555e-07
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2766531654051505e-07
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.045903914587143e-07
+          },
+          "global_block.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.0503011793616679e-07
+          },
+          "global_block.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2135916449551587e-07
+          },
+          "global_block.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.3583208158252091e-07
+          },
+          "global_block.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3235505491593358e-07
+          },
+          "global_block.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.1112842202010143e-07
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.0673106487502082e-07
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.3489173511516128e-07
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.312020003751968e-07
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.000455753796814e-07
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.0640153647045736e-07
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 8.307920040806493e-08
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.3669109932834544e-07
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2756191836160724e-07
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0085825152827965e-07
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.1868301186268582e-07
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.4279994786647876e-07
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.3073540117147786e-07
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.705539838478217e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.2704317953193822e-07
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 8.791543848474248e-08
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.2590366793574503e-07
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3380613950175757e-07
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.0731401545172048e-07
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.262649362843149e-07
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.5046562396037189e-07
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.2441401509022398e-07
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.584316984501129e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.1957224899106222e-07
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.0444917819540933e-07
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3635764162245323e-07
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.3502193496606196e-07
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0617742418617127e-07
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.4784028223857604e-07
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.5964685928793187e-07
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.2918748382162448e-07
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 8.999547418397924e-08
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.0953976925520692e-07
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 9.683390800319103e-08
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.31969372318963e-07
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.3554813449445646e-07
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0449365817066791e-07
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 5.820766091346741e-11,
+            "rel": 1.313340902697746e-07
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.4692056993226288e-07
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.1777645170241158e-07
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.056815031271981e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 9.696332625708237e-08
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 9.76063105895264e-08
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.223767327473979e-07
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.2052655051775218e-07
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 9.96408076048283e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.4271225268203125e-07
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.522980426216236e-07
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.2855358022534347e-07
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.267592608655832e-07
+          },
+          "decoder.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 8.827907294062243e-08
+          },
+          "decoder.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.2721426401185454e-07
+          },
+          "decoder.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.6460649021610152e-07
+          },
+          "decoder.w3.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.6334499264303304e-07
+          },
+          "decoder.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.1932513643841958e-07
+          },
+          "pool_projection.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.127338222772778e-07
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 1.2425330453424976e-07
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.1056277315901752e-07
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.187738121188886e-07
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 2.0372681319713593e-10,
+            "rel": 1.7907339611156203e-07
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.6904074584545015e-07
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.0926803639677019e-07
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 3.296918293926865e-11,
+            "rel": 4.1600435451982776e-07
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 6.46777920110253e-08
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.0186340659856796e-10,
+            "rel": 4.622964127065643e-07
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 4.5083456257088983e-07
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 8.691552721984408e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 4.6566128730773926e-09,
+            "rel": 1.310285000499789e-07
+          },
+          "final_norm.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 8.117662986251162e-08
+          },
+          "output.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 9.113007592986833e-08
+          }
+        },
+        "all_gradients": {
+          "abs": 1.4901161193847656e-08,
+          "rel": 1.0566461838834584e-07
+        },
+        "updates": {
+          "embedding.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0619187751359505e-09
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.61086273209321e-08
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.493452650436211e-08
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.3317136726698209e-08
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.5390257835388184e-08,
+            "rel": 1.6277022396593566e-08
+          },
+          "encoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.n2.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0537819505884727e-08
+          },
+          "encoder.w1.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.3247270835847758e-08
+          },
+          "encoder.w3.weight": {
+            "abs": 1.816079020500183e-08,
+            "rel": 1.3216203242905067e-08
+          },
+          "encoder.w2.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.8169606263995774e-08
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2172196584003814e-08
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1736230653980328e-08
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 1.5832483768463135e-08,
+            "rel": 1.3366673989878564e-08
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.181560449481367e-08
+          },
+          "global_block.n1.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0537139161215237e-08
+          },
+          "global_block.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_block.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2092489676263085e-08
+          },
+          "global_block.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2395868331793736e-08
+          },
+          "global_block.w2.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.6393713053730607e-08
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1983463998888055e-08
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0435702080258125e-08
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.1813283684602993e-08
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 2.1420419216156006e-08,
+            "rel": 1.165302609962282e-08
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.2531006454707949e-08
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.2121693870881245e-08
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.6356757726043725e-08
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0603074862558515e-08
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1230988583577073e-08
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2561172546554644e-08
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.1457206738896275e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.218378997691616e-08
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.2079598654679558e-08
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6338905339807752e-08
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1678626066213837e-08
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0872007294437935e-08
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 3.725290298461914e-08,
+            "rel": 1.5215592341633055e-08
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.1234212671240584e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2265362059338258e-08
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1695861168448118e-08
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.5831112420983118e-08
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1618296547055706e-08
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.143551120463826e-08
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.170018215645996e-08
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 9.928549538074094e-09
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2712992436547665e-08
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.234888102885634e-08
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.6509176248291624e-08
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0469565658866031e-08
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 9.950979595885201e-09
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0375596382061758e-08
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 1.5299061573159634e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2771218749207947e-08
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.233022217661528e-08
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 7.916241884231567e-09,
+            "rel": 1.640933966484681e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2662571435839709e-08
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2229182111411774e-08
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.016630601924362e-08
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.0620925472437648e-08
+          },
+          "decoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.w1.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2215968681061895e-08
+          },
+          "decoder.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.1999193638700945e-08
+          },
+          "decoder.w2.weight": {
+            "abs": 1.6065314412117004e-08,
+            "rel": 1.6171247452234638e-08
+          },
+          "pool_projection.weight": {
+            "abs": 4.470348358154297e-08,
+            "rel": 1.683486772208198e-08
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.2554381534357617e-08
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.211744127260772e-08
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.2784138192500905e-08
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.2718942343781237e-08
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.268640634881194e-09
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.9563977105008235e-08
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.882198930047707e-08
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.2958333961421431e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.3680540256189033e-08
+          },
+          "final_norm.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.270159864068091e-09
+          },
+          "output.weight": {
+            "abs": 3.3527612686157227e-08,
+            "rel": 1.013201078592374e-08
+          }
+        }
+      },
+      "actual_access": {
+        "stats": {
+          "query_population": 132,
+          "source_local_rows": 917,
+          "requested_unique_rows": 930,
+          "remote_source_rows": 13,
+          "query_regroup_remote_rows": 0,
+          "output_to_row_remote_rows": 97,
+          "source_policy": "deduplicated requested source only",
+          "ordinary_block_replication_rows": 0
+        },
+        "source_send_counts": [
+          0,
+          0,
+          13,
+          0
+        ],
+        "source_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_send_counts": [
+          0,
+          0,
+          97,
+          0
+        ],
+        "exit_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "source_ID_elements": 13,
+        "exit_ID_elements": 97,
+        "counts_elements_per_call": 4,
+        "counts_calls": 2,
+        "IDs_calls": 2,
+        "values_calls": 2,
+        "parameter_payload_width": 128
+      },
+      "cpu_access_matched": true,
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      },
+      "prepare_check_seconds": 0.08671672502532601,
+      "counters": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "last_patch_length": 7,
+      "empty_last_encoder_patch": false
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "passed": true,
+      "errors": {
+        "logits": {
+          "abs": 1.1920928955078125e-06,
+          "rel": 2.491027260020928e-07
+        },
+        "loss": 4.76837158203125e-07,
+        "gradients": {
+          "embedding.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.1142297751121077e-07
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.9099631742847123e-07
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.8846758109702932e-07
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.4044124441170425e-07
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.422774289494555e-07
+          },
+          "encoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 9.775270370937506e-08
+          },
+          "encoder.n2.weight": {
+            "abs": 2.6193447411060333e-10,
+            "rel": 1.0794855143103632e-07
+          },
+          "encoder.w1.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.6641818945117848e-07
+          },
+          "encoder.w3.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.6584510831307853e-07
+          },
+          "encoder.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.2268402826975944e-07
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 3.550544818153867e-07
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 6.730260793119669e-11,
+            "rel": 3.159039749789372e-07
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 2.174320883341352e-07
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.280568540096283e-09,
+            "rel": 2.0112908316605171e-07
+          },
+          "global_block.n1.weight": {
+            "abs": 2.9103830456733704e-10,
+            "rel": 1.9666637740556325e-07
+          },
+          "global_block.n2.weight": {
+            "abs": 1.2732925824820995e-10,
+            "rel": 2.0069089146090846e-07
+          },
+          "global_block.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 2.600027642074565e-07
+          },
+          "global_block.w3.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 2.523418629607477e-07
+          },
+          "global_block.w2.weight": {
+            "abs": 5.238689482212067e-10,
+            "rel": 2.093062363428544e-07
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 7.275957614183426e-11,
+            "rel": 4.339865142810595e-07
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 1.0913936421275139e-10,
+            "rel": 4.075455706242792e-07
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.9650775584523217e-07
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.7380209271777858e-07
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 3.41970007866621e-10,
+            "rel": 2.2725392057054705e-07
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.7053837098046642e-07
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 2.0364460340260848e-07
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 2.2047893821763864e-07
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.7970420174151513e-07
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 5.093170329928398e-11,
+            "rel": 3.844972980004968e-07
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 9.458744898438454e-11,
+            "rel": 3.879118253280467e-07
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.6449440920496272e-07
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.6338722730324662e-07
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.3441180612971948e-07
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 8.731149137020111e-11,
+            "rel": 1.2641747559882788e-07
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.820191215529121e-07
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.7699198906484526e-07
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.6526112744941202e-07
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 7.275957614183426e-11,
+            "rel": 4.031029163797939e-07
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 6.548361852765083e-11,
+            "rel": 4.3588383391579555e-07
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.7239453597994725e-07
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.5049108981202153e-07
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.5837964895126788e-07
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.277832382129418e-07
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.8746908381217509e-07
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.7603355217943317e-07
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.5485635174172785e-07
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 4.1590010368963704e-07
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 3.637978807091713e-11,
+            "rel": 4.1368679148945375e-07
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.525688588799312e-07
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 1.440661776541674e-07
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 1.3096723705530167e-10,
+            "rel": 1.1856862869308316e-07
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 1.3209394467139646e-07
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.8552159986029437e-07
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.7551414543959254e-07
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 1.439096877220436e-07
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 1.8189894035458565e-11,
+            "rel": 3.590160986277624e-07
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 2.9103830456733704e-11,
+            "rel": 4.2693554291872715e-07
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.565913834156163e-07
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.367968849308454e-07
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 2.3283064365386963e-10,
+            "rel": 1.529008955003519e-07
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 1.0186340659856796e-10,
+            "rel": 1.6123325963235402e-07
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.618906964040434e-07
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.6166349325885676e-07
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 1.3984907809572178e-07
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.3739089865794085e-07
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 3.4924596548080444e-10,
+            "rel": 1.5470740777345782e-07
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 1.3108828511576576e-07
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 1.3969838619232178e-09,
+            "rel": 1.244924590082519e-07
+          },
+          "decoder.n1.weight": {
+            "abs": 4.656612873077393e-10,
+            "rel": 7.225762743701125e-08
+          },
+          "decoder.n2.weight": {
+            "abs": 1.1641532182693481e-10,
+            "rel": 8.518260585788084e-08
+          },
+          "decoder.w1.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.6293319049509591e-07
+          },
+          "decoder.w3.weight": {
+            "abs": 5.820766091346741e-10,
+            "rel": 1.60590374775893e-07
+          },
+          "decoder.w2.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.1737130733990853e-07
+          },
+          "pool_projection.weight": {
+            "abs": 2.7939677238464355e-09,
+            "rel": 1.961714417575422e-07
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 4.3655745685100555e-11,
+            "rel": 3.0901202308086795e-07
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 1.7462298274040222e-10,
+            "rel": 1.831276961183903e-07
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 1.0186340659856796e-10,
+            "rel": 2.6851230927604774e-07
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 2.0372681319713593e-10,
+            "rel": 2.980255544571264e-07
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.1641532182693481e-09,
+            "rel": 2.3167592644313117e-07
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 6.984919309616089e-10,
+            "rel": 1.9366015635569056e-07
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 3.501554601825774e-11,
+            "rel": 1.0268939831803436e-06
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 9.313225746154785e-10,
+            "rel": 7.611665608919793e-08
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.6916601452976465e-10,
+            "rel": 1.057927534020564e-06
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 1.0277290130034089e-10,
+            "rel": 9.90667103906162e-07
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 3.725290298461914e-09,
+            "rel": 1.0952560813848322e-07
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 5.587935447692871e-09,
+            "rel": 1.36263395233982e-07
+          },
+          "final_norm.weight": {
+            "abs": 1.862645149230957e-09,
+            "rel": 7.696195325479493e-08
+          },
+          "output.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 8.539782214711522e-08
+          }
+        },
+        "all_gradients": {
+          "abs": 1.4901161193847656e-08,
+          "rel": 1.0618818180319067e-07
+        },
+        "updates": {
+          "embedding.weight": {
+            "abs": 2.384185791015625e-07,
+            "rel": 2.0542660905675802e-09
+          },
+          "encoder.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.2042225822360706e-08
+          },
+          "encoder.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.0386115906489977e-08
+          },
+          "encoder.attn.wv.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.8555976311063205e-08
+          },
+          "encoder.attn.wo.weight": {
+            "abs": 3.5390257835388184e-08,
+            "rel": 2.0575972925485075e-08
+          },
+          "encoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder.n2.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0533905303589108e-08
+          },
+          "encoder.w1.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.8933185685909848e-08
+          },
+          "encoder.w3.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.8373031096530212e-08
+          },
+          "encoder.w2.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 2.427237966173834e-08
+          },
+          "global_block.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7576299526922412e-08
+          },
+          "global_block.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6361054733238234e-08
+          },
+          "global_block.attn.wv.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 1.894665224710934e-08
+          },
+          "global_block.attn.wo.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.7632038051829113e-08
+          },
+          "global_block.n1.weight": {
+            "abs": 1.1920928955078125e-07,
+            "rel": 1.0537745787075892e-08
+          },
+          "global_block.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_block.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.695930151868197e-08
+          },
+          "global_block.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7720504175144924e-08
+          },
+          "global_block.w2.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.3553671013587518e-08
+          },
+          "global_blocks_extra.0.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.645276448414279e-08
+          },
+          "global_blocks_extra.0.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.5226380156718733e-08
+          },
+          "global_blocks_extra.0.attn.wv.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.758415102415256e-08
+          },
+          "global_blocks_extra.0.attn.wo.weight": {
+            "abs": 2.60770320892334e-08,
+            "rel": 1.617553735400179e-08
+          },
+          "global_blocks_extra.0.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.0.w1.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.755513068246728e-08
+          },
+          "global_blocks_extra.0.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6888732190523115e-08
+          },
+          "global_blocks_extra.0.w2.weight": {
+            "abs": 1.1175870895385742e-08,
+            "rel": 2.2700499258121454e-08
+          },
+          "global_blocks_extra.1.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.575436137102315e-08
+          },
+          "global_blocks_extra.1.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6071972197551077e-08
+          },
+          "global_blocks_extra.1.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7254924600251798e-08
+          },
+          "global_blocks_extra.1.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5989598978194408e-08
+          },
+          "global_blocks_extra.1.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.1.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7376843075567194e-08
+          },
+          "global_blocks_extra.1.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6707113914549154e-08
+          },
+          "global_blocks_extra.1.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 2.2590995740756625e-08
+          },
+          "global_blocks_extra.2.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5682045884091167e-08
+          },
+          "global_blocks_extra.2.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.602170129899605e-08
+          },
+          "global_blocks_extra.2.attn.wv.weight": {
+            "abs": 3.725290298461914e-08,
+            "rel": 1.991482001528766e-08
+          },
+          "global_blocks_extra.2.attn.wo.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.5484403093068977e-08
+          },
+          "global_blocks_extra.2.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.2.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.707134167361346e-08
+          },
+          "global_blocks_extra.2.w3.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.6248618450731556e-08
+          },
+          "global_blocks_extra.2.w2.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 2.225131723321283e-08
+          },
+          "global_blocks_extra.3.attn.wq.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.5790133645054993e-08
+          },
+          "global_blocks_extra.3.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6192483798249668e-08
+          },
+          "global_blocks_extra.3.attn.wv.weight": {
+            "abs": 9.313225746154785e-09,
+            "rel": 1.685924466698907e-08
+          },
+          "global_blocks_extra.3.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5127248786939163e-08
+          },
+          "global_blocks_extra.3.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.3.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.719606856909195e-08
+          },
+          "global_blocks_extra.3.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6924651902172627e-08
+          },
+          "global_blocks_extra.3.w2.weight": {
+            "abs": 2.2351741790771484e-08,
+            "rel": 2.265400844692067e-08
+          },
+          "global_blocks_extra.4.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.4404178294569192e-08
+          },
+          "global_blocks_extra.4.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.3726766390220746e-08
+          },
+          "global_blocks_extra.4.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.5358892824224313e-08
+          },
+          "global_blocks_extra.4.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.8427465775516794e-08
+          },
+          "global_blocks_extra.4.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "global_blocks_extra.4.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7241758243358163e-08
+          },
+          "global_blocks_extra.4.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6791588564046833e-08
+          },
+          "global_blocks_extra.4.w2.weight": {
+            "abs": 7.916241884231567e-09,
+            "rel": 2.246255981219747e-08
+          },
+          "decoder.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.782213843171121e-08
+          },
+          "decoder.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.6647499379018882e-08
+          },
+          "decoder.attn.wv.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.4707318030104943e-08
+          },
+          "decoder.attn.wo.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.4309890161712246e-08
+          },
+          "decoder.n1.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.n2.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder.w1.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.756984602252487e-08
+          },
+          "decoder.w3.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.732333565485078e-08
+          },
+          "decoder.w2.weight": {
+            "abs": 1.696753315627575e-08,
+            "rel": 2.2358729978577685e-08
+          },
+          "pool_projection.weight": {
+            "abs": 4.470348358154297e-08,
+            "rel": 2.1767304403397247e-08
+          },
+          "encoder_cross.nq.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "encoder_cross.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.7674691932256792e-08
+          },
+          "encoder_cross.attn.wk.weight": {
+            "abs": 7.450580596923828e-09,
+            "rel": 1.7762317838787567e-08
+          },
+          "encoder_cross.attn.wv.weight": {
+            "abs": 1.6298145055770874e-08,
+            "rel": 1.859609000121054e-08
+          },
+          "encoder_cross.attn.wo.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 1.8619125796703884e-08
+          },
+          "decoder_cross.nq.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.268658842538798e-09
+          },
+          "decoder_cross.nkv.weight": {
+            "abs": 0.0,
+            "rel": 0.0
+          },
+          "decoder_cross.attn.wq.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.850232228013283e-08
+          },
+          "decoder_cross.attn.wk.weight": {
+            "abs": 1.4901161193847656e-08,
+            "rel": 2.717439073762762e-08
+          },
+          "decoder_cross.attn.wv.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.635271829059093e-08
+          },
+          "decoder_cross.attn.wo.weight": {
+            "abs": 1.862645149230957e-08,
+            "rel": 1.721413411814865e-08
+          },
+          "final_norm.weight": {
+            "abs": 5.960464477539063e-08,
+            "rel": 5.270419656255854e-09
+          },
+          "output.weight": {
+            "abs": 3.3527612686157227e-08,
+            "rel": 1.3214317640120044e-08
+          }
+        }
+      },
+      "actual_access": {
+        "stats": {
+          "query_population": 525,
+          "source_local_rows": 917,
+          "requested_unique_rows": 926,
+          "remote_source_rows": 9,
+          "query_regroup_remote_rows": 0,
+          "output_to_row_remote_rows": 0,
+          "source_policy": "deduplicated requested source only",
+          "ordinary_block_replication_rows": 0
+        },
+        "source_send_counts": [
+          0,
+          0,
+          9,
+          0
+        ],
+        "source_recv_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_send_counts": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "exit_recv_counts": [
+          0,
+          66,
+          230,
+          0
+        ],
+        "source_ID_elements": 9,
+        "exit_ID_elements": 0,
+        "counts_elements_per_call": 4,
+        "counts_calls": 2,
+        "IDs_calls": 2,
+        "values_calls": 2,
+        "parameter_payload_width": 128
+      },
+      "cpu_access_matched": true,
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      },
+      "prepare_check_seconds": 0.08146029617637396,
+      "counters": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "last_patch_length": 1,
+      "empty_last_encoder_patch": true
+    }
+  ],
+  "windows": [
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "phase": "warmup",
+      "cycle": 0,
+      "local_ms": 54.490319918841124,
+      "max_rank_ms": 54.77379608154297,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "phase": "warmup",
+      "cycle": 0,
+      "local_ms": 49.44574506953359,
+      "max_rank_ms": 49.567909240722656,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "phase": "warmup",
+      "cycle": 0,
+      "local_ms": 52.807622123509645,
+      "max_rank_ms": 53.30057907104492,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "phase": "warmup",
+      "cycle": 0,
+      "local_ms": 49.42972492426634,
+      "max_rank_ms": 49.429725646972656,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "phase": "warmup",
+      "cycle": 1,
+      "local_ms": 49.53517718240619,
+      "max_rank_ms": 49.72053909301758,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "phase": "warmup",
+      "cycle": 1,
+      "local_ms": 49.251521937549114,
+      "max_rank_ms": 49.32297134399414,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "phase": "warmup",
+      "cycle": 1,
+      "local_ms": 49.60317816585302,
+      "max_rank_ms": 49.71379089355469,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "phase": "warmup",
+      "cycle": 1,
+      "local_ms": 49.68738975003362,
+      "max_rank_ms": 49.751731872558594,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 2,
+      "local_ms": 49.605288077145815,
+      "max_rank_ms": 49.88909149169922,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 2,
+      "local_ms": 48.87988558039069,
+      "max_rank_ms": 48.962646484375,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 2,
+      "local_ms": 49.63796911761165,
+      "max_rank_ms": 49.7794189453125,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 2,
+      "local_ms": 51.43602890893817,
+      "max_rank_ms": 51.493919372558594,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 3,
+      "local_ms": 49.35630364343524,
+      "max_rank_ms": 49.493385314941406,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 3,
+      "local_ms": 48.95720724016428,
+      "max_rank_ms": 49.0247802734375,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 3,
+      "local_ms": 49.658358097076416,
+      "max_rank_ms": 49.76647186279297,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 3,
+      "local_ms": 49.067439045757055,
+      "max_rank_ms": 49.1103401184082,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 4,
+      "local_ms": 49.30480197072029,
+      "max_rank_ms": 49.444515228271484,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 692,
+          "forward_payload_bytes": 354304,
+          "reverse_payload_bytes": 354304,
+          "request_ids_bytes": 5536,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "flat",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 4,
+      "local_ms": 48.566400073468685,
+      "max_rank_ms": 48.841514587402344,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "short_to_long",
+      "phase": "window",
+      "cycle": 4,
+      "local_ms": 49.31627307087183,
+      "max_rank_ms": 49.55706787109375,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 110,
+          "forward_payload_bytes": 56320,
+          "reverse_payload_bytes": 56320,
+          "request_ids_bytes": 880,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    },
+    {
+      "encoder": "grouped",
+      "layout": "long_to_short",
+      "phase": "window",
+      "cycle": 4,
+      "local_ms": 49.096389673650265,
+      "max_rank_ms": 49.4945068359375,
+      "before": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "after": {
+        "calls_captured": 120,
+        "unique_graphs": 1
+      },
+      "stats": {
+        "encoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "decoder_halo": {
+          "remote_rows_requested": 63,
+          "forward_payload_bytes": 32256,
+          "reverse_payload_bytes": 32256,
+          "request_ids_bytes": 504,
+          "counts_bytes": 24
+        },
+        "next_label": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 24
+        },
+        "encoder_cross": {
+          "remote_rows_requested": 9,
+          "forward_payload_bytes": 4608,
+          "reverse_payload_bytes": 4608,
+          "request_ids_bytes": 72,
+          "counts_bytes": 48
+        },
+        "decoder_cross": {
+          "remote_rows_requested": 0,
+          "forward_payload_bytes": 0,
+          "reverse_payload_bytes": 0,
+          "request_ids_bytes": 0,
+          "counts_bytes": 48
+        },
+        "global_strategy": "replicated",
+        "global_mapping_reuse": false,
+        "global_metadata_objects": 0,
+        "global_transfer_maps": 0,
+        "global_values_leaves": 0,
+        "global_patch_gather": {
+          "forward_payload_bytes": 351744,
+          "row_ids_bytes": 5496,
+          "counts_bytes": 24,
+          "reverse_allreduce_tensor_bytes": 470528
+        },
+        "global_halo": null,
+        "global_layers": 6,
+        "global_halo_by_layer": null,
+        "global_vjp_order": [
+          5,
+          4,
+          3,
+          2,
+          1,
+          0
+        ],
+        "decoder_source_policy": "existing replicated latent, local read only",
+        "final_parameter_allreduce_tensor_bytes": 7191040,
+        "parameter_sum_calls": 1,
+        "loss_allreduce_tensor_bytes": 4,
+        "token_allgather_bytes": 0,
+        "byte_activation_gather_bytes": 0
+      }
+    }
+  ],
+  "compile_stats": {
+    "calls_captured": 120,
+    "unique_graphs": 1
+  },
+  "graph_break": {},
+  "scope": "Controlled synthetic patch layout, same complete text,N3671/P919,not realentropy or formalbenefit;globalrep/decoderflat fixed",
+  "token_sha256": [
+    "0bc6dec191200fcb637f0c6ee954f77a938070cbc4e1f87eb8273f8ee3f013b5"
+  ]
+}

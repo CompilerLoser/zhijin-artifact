@@ -1,0 +1,138 @@
+{
+  "profiles": [
+    {
+      "sample": {
+        "setting": "calibration_fourdoc_0",
+        "lengths": [
+          2524,
+          3560,
+          1987,
+          190
+        ],
+        "document_ids": [
+          "train:00006",
+          "train:00073",
+          "train:00115",
+          "train:00124"
+        ],
+        "counts": [
+          1129,
+          1608,
+          894,
+          82
+        ]
+      },
+      "cost": {
+        "y_shared_identity": 0.4631541669368744,
+        "x_encoder_document": 7.455835342407227,
+        "x_core_document": 32.82803726196289,
+        "x_decoder_document": 6.926205158233643,
+        "y_entry_document": 2.1027774810791016,
+        "y_exit_document": 1.6107503175735474,
+        "x_encoder_replicated": 25.98220443725586,
+        "x_core_replicated": 94.15071105957031,
+        "x_decoder_replicated": 25.109460830688477,
+        "y_entry_replicated": 1.2425333261489868,
+        "y_exit_replicated": 0.12650713324546814,
+        "x_core_selected_row": 83.54727172851562,
+        "z_0_document_document": 0.043589621782302856,
+        "z_0_document_replicated": 2.24688458442688,
+        "z_0_document_selected_row": 0.042671337723731995,
+        "z_0_replicated_document": 0.12630224227905273,
+        "z_0_replicated_replicated": 0.04218146204948425,
+        "z_0_replicated_selected_row": 0.14695711433887482,
+        "z_1_document_document": 0.04114024341106415,
+        "z_1_document_replicated": 2.2227559089660645,
+        "z_1_replicated_document": 0.12889690697193146,
+        "z_1_replicated_replicated": 0.04103034734725952,
+        "z_1_selected_row_document": 0.0413600355386734,
+        "z_1_selected_row_replicated": 2.223975896835327,
+        "y_common_training": 4.6535561084747314
+      }
+    }
+  ],
+  "identity": {
+    "world": 4,
+    "configuration": {
+      "name": "research-128-192-m1-T6-m1-v1-multidoc",
+      "outer": 128,
+      "latent": 192,
+      "latent_layers": 6,
+      "heads": 4,
+      "head_dim": 48,
+      "rope_dim": 24,
+      "intermediate": 512,
+      "state": 128,
+      "expand": 2,
+      "conv": 4,
+      "mamba_headdim": 64,
+      "chunk": 64,
+      "vocab": 256,
+      "max_tokens": 16384,
+      "max_documents": 16,
+      "precision": "float32",
+      "local_policy": "eager",
+      "official_kernel": "ieee",
+      "target_ratio": 4.0,
+      "max_doc_bytes": 4096,
+      "selected_row_core": true,
+      "sdpa": "MATH"
+    },
+    "configuration_sha256": "b977c36ad6a621b598d5e82feee8e7d0cfbee1250aa70b453ecb198d5fba489b",
+    "parameter_elements": 3040920,
+    "policy": "eager-local/SDPA-MATH/official-ieee",
+    "kernel": "mamba-chunk-scan-a6a1dae6efbf804c9944a0c2282b437deb4886d8-fp32-ieee-chunk64-seqidx-v1"
+  },
+  "domain": {
+    "max_tokens": 16384,
+    "max_documents": 16,
+    "max_doc_bytes": 4096,
+    "budget_bytes": 38654705664
+  },
+  "memory": {
+    "max_tokens": 16384,
+    "max_doc_bytes": 4096,
+    "sum_length_squared_bound": 67108864,
+    "configuration": {
+      "name": "research-128-192-m1-T6-m1-v1-multidoc",
+      "outer": 128,
+      "latent": 192,
+      "latent_layers": 6,
+      "heads": 4,
+      "head_dim": 48,
+      "rope_dim": 24,
+      "intermediate": 512,
+      "state": 128,
+      "expand": 2,
+      "conv": 4,
+      "mamba_headdim": 64,
+      "chunk": 64,
+      "vocab": 256,
+      "max_tokens": 16384,
+      "max_documents": 16,
+      "precision": "float32",
+      "local_policy": "eager",
+      "official_kernel": "ieee",
+      "target_ratio": 4.0,
+      "max_doc_bytes": 4096,
+      "selected_row_core": true,
+      "sdpa": "MATH"
+    },
+    "parts": {
+      "parameters_grad_adam_bucket": 97309440,
+      "outer_router_restore_activations": 1073741824,
+      "latent_hidden_and_ffn": 4429185024,
+      "latent_score_and_adjoints": 19327352832,
+      "mamba_state_scratch": 8589934592,
+      "mamba_projection_and_conv": 1082130432,
+      "logits_loss_and_adjoint": 67108864,
+      "transport_buffers": 134217728,
+      "runtime_reserve": 2147483648,
+      "selected_row_fetch_and_adjoint_buffers": 336592896
+    },
+    "estimated_bytes": 37285057280,
+    "scope": "Conservative training bound across all whole-LM layouts; all N rows may be selected; oracle allocations separately observed. Endpoint not a measured guarantee."
+  },
+  "bucket_optimizer_ms": 3.4842638969421387,
+  "recipe": "forward+local VJP per node; counts/IDs/values and paired reverse per edge; shared entry+targets; exit+reverse; row head/CE, one true SUM bucket and AdamW"
+}

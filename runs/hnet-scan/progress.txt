@@ -1,0 +1,90 @@
+2026-12-10 H-Net official-scan + tiny byte-LM package complete
+Root /opt/cfp-workspace/src/cfp_next/experment
+Current source hashes: runs/hnet-scan/source.sha256. Small end-of-package source snapshot:
+runs/hnet-scan/source-final.tgz (NOT retroactively claimed as a pre-launch snapshot).
+Next package: save necessary owned source snapshot BEFORE submission, and keep those
+execution files stable during the job. DSK ownership transferred to C; no DSK changes here.
+
+Implementation:
+models/hnet_scan.py: isolated fixed-commit official Mamba scan and Mamba2 loader.
+models/hnet_reference.py / hnet_distributed.py: shared scan dispatch; CUDA default official,
+CPU retains mathematical Python reference (explicit CFP_HNET_EMA_KERNEL override available).
+models/hnet_lm.py: width16 m1/T1/m1 byte LM with official Mamba2 encoder/decoder, current
+T1 dynamic core, byte embedding/head and within-document next-byte CE+.01 router aux.
+Mamba2 d_state16,expand2,headdim16,d_conv4,chunk64,use_mem_eff_path=False; torch depthwise
+conv fallback invoked separately for each full document, resetting conv/SSM state.
+Outer block prenorm/residual/final RMSNorm follows m1 structure; no Transformer substitution.
+cfp/hnet_planner.py and scripts/hnet_profile.py: kernel identity bound to calibration;
+packed official EMA cost is one local launch over total local selected rows, not a sum
+of one launch per document. Nonnegative NNLS terms prevent negative-size-cost extrapolation.
+Entries: scripts/check_hnet_scan.py, check_bench_hnet_scan.sbatch, bench_hnet_core.py,
+check_hnet_lm.py (reuses existing check_dsk.sbatch only as launcher, unchanged).
+
+Dependencies and numerical policy:
+third_party/mamba contains only needed unmodified Python/Triton files + LICENSE from
+commit a6a1dae6efbf804c9944a0c2282b437deb4886d8, fixed by official H-Net pyproject.
+SOURCE.json has hashes. ~329KB source; private einops0.8.1 wheel64,359 bytes under
+third_party/python_deps (license/hash retained). Total download<1MB, well below20MB.
+No shared-environment modification, CUDA extension build, new environment or weights.
+Namespace-only loading skips unrelated selective_scan_cuda package initialization.
+For Mamba2 only optional Hub serialization mixin/import is omitted via AST; numerical
+class code/init unchanged. Hub serialization is unavailable in this isolated loader.
+IEEE FP32 tl.dot explicitly selected by TRITON_F32_DEFAULT=ieee; PyTorch TF32 flag alone
+was insufficient. Official source remains unchanged. EMA uses upstream dt=log(1/(1-p)),
+x=value/dt,B=p,C=1,A=-1,clamp1e-4..1-1e-4 and true per-document seq_idx.
+Private fixed rank caches huwf/packages/hnet-triton-ieee. Cache is runtime compilation,
+not downloaded source. Final scoped footprint~1000MiB; obsolete diagnostic TF32 cache110MiB.
+Shared df free67GiB. No repeated full-huwf scan; previous total scan69,872,312,320 bytes.
+
+Evidence and jobs:
+1784848 4GPU Python-EMA baseline, default measurement_4096 (one full doc3669 bytes).
+  Full-step windows auto599.85/662.12/603.60ms; manual grouped600.88/599.26/631.48ms;
+  manual replicated644.75/709.34/647.52ms. Direct EMA fwd+bwd630.50ms, confirming hotspot.
+1784855 failed missing einops (added private dependency);1784857 failed missing shared
+  Triton cache JSON (moved to rank-private cache);1784858 failed default-TF32 value parity.
+1784867 IEEE: tiny vector relative errors~1e-6; rank1 near-zero probability gradient failed
+  original elementwise tolerance. Raw failure retained; did not label whole job PASS.
+1784924 2GPU scan validation PASS against FP64 recurrence: max relativeL2 1.971e-6;
+  max abs probability-gradient error5.294e-5 with reference max magnitude14.08.
+  Tests bound relativeL2<1e-5 AND max_abs<1e-5*max(1,refmax); exact document isolation.
+  lengths[1,7,65,2] exercise mid-chunk/between-chunk boundaries and probability clamps.
+1784929 4GPU selected core two-call forward/backward/AdamW recheck PASS (max gradient
+  relativeL2 7.952e-6), then SAME official kernel for auto/manual grouped/replicated.
+  Fresh calibration255.33s includes cold JIT/qualification; separately reported, not step.
+  Auto selected latent grouped / EMA replicated:27.56/29.49/30.17ms (median29.49).
+  Manual grouped:22.23/22.43/23.26ms (median22.43).
+  Manual replicated:21.90/22.70/22.74ms (median22.70).
+  EMA-only fwd+bwd5.31ms. Complete step includes Router, metadata, communication, local
+  VJPs, parameter allreduce and AdamW. Same initialization and input sequence; no oracle
+  in timing. Manual constants and automatic choice share the same static lowered driver.
+  These short windows show kernel integration benefit, NOT CFP grouping speedup.
+  Auto's original ranking is worse than both manual controls and is retained as measured.
+Cost correction after1784929: decreasing small EMA samples extrapolated to zero large-scan
+  cost. Nonnegative coefficient fitting fixes this nonphysical extrapolation. CPU re-solve
+  using the SAME request/profile gives grouped/grouped,17.09ms estimated differing work,
+  saved plan-monotone.json. NO new automatic GPU timing claimed for this corrected selection;
+  its layout matches the already timed manual grouped path. Original plan/result untouched.
+1784936 2GPU full tiny m1/T1/m1 LM PASS: logits/global loss/encoder-output gradient/all
+  parameter gradients/AdamW vs same-precision serial reference. Loss5.71363449,21,132 params,
+  actual selected counts[1333,97],q/k gradient norms[.02478069,.02418824]. Maximum gradient
+  relativeL2 across ranks1.798e-6, max absolute comparison7.004e-6. Real complete calibration
+  docs2524+190 bytes. One optimizer step; no pretrained/convergence/performance claim.
+  Outer encoder/decoder/head replicated correctness starting point. Explicit token entry
+  (FP32 representation of byte IDs, width1) and core-output gather/reverse(width16) each
+  send/receive1357 rows/rank. Core parameters8000 and outer13132 each reduced exactly once.
+  Core remains row->row; pre-held outer full activations are not silently used by core fetch.
+
+Reproduction from root (sequential, one GPU job at a time):
+CFP_NPROC=2 CFP_ENTRY=scripts/check_hnet_scan.py sbatch --gres=gpu:2 scripts/check_dsk.sbatch
+sbatch scripts/check_bench_hnet_scan.sbatch
+CFP_NPROC=2 CFP_ENTRY=scripts/check_hnet_lm.py sbatch --gres=gpu:2 --time=00:12:00 scripts/check_dsk.sbatch
+For explicit Python baseline: CFP_HNET_EMA_KERNEL=python with bench_hnet_core.py and its
+matching old Plan. Never reuse a Python-loop profile for official-scan selection.
+Raw results runs/hnet-scan-1784924/,hnet-core-1784929/,hnet-bench-{1784848,1784929}/,
+hnet-lm-1784936/. Logs huwf/logs/cfp-dsk-JOB.log. Earlier failed logs retained.
+
+No active owned GPU job or background process. Only H-Net/owned vendor files changed;
+shared transport/executor, BLT, DSK, baselines, workloads, materials, paper untouched.
+Next bounded work: common local compilation policy for suitable local blocks (no comm
+capture), then verify corrected planner's ranking on a small independent setting. LM outer
+replication remains explicit; core-only memory bound is NOT a full-LM memory guarantee.

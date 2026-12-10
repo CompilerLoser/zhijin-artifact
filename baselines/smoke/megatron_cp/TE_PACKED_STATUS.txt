@@ -1,0 +1,51 @@
+TE packed/CP2核查收口：1785142 COMPLETED0:0（sacct44s），但能力结果passed=false。
+脚本捕获并保存backend错误后正常结束，不把Slurm exit0当attention PASS。无活跃句柄。
+
+环境：现有Megatron c4220af3源码路径、TE2.20.2 overlay、Torch2.14.1+cu126，
+运行时cuDNN92700（9.27.0），NVIDIA A100-PCIE-40GB/sm80。flash_attn未安装。
+源码实际hash在result.json；保留当前部署源码身份，不断言等同未修改发行包。
+未安装/编译/升级组件，未使用之前原生CP的contiguous修正模块。
+
+真实API：Megatron extensions/transformer_engine.py TEDotProductAttention，
+cp_comm_type='p2p'，TP1/CP2；PackedSeqParams(qkv_format='thd',
+cu_seqlens_q/kv和padded均为全局完整文档边界，pad_between_seqs=False)。
+该adapter将causal转换成padding_causal，这是TE THD mask要求，不表示存在padding。
+TE context_parallel.get_thd_partitioned_indices的DUAL_CHUNK_SWAP生成每文档CP索引，
+并与每文档前/后四分块的显式索引核对；没有将packed展平成一个长文档。
+无token padding，无cu_seqlens伪造，保留全局原始位置；每rank IDs逐个保存contract JSON。
+
+计划两批人工小多文档attention fixture（不是WikiText/DSK预训练激活）：
+第一批lengths[128,256]：global cu=[0,128,384]，每rank cu=[0,64,192]；
+本rank192tokens，布局THD，head2/D64、BF16、dropout0、scale1/8。
+第二批[192,64,128]：global cu=[0,192,256,384]，local=[0,96,128,192]；
+因第一批backend明确不可用而未执行第二批，不声称两批通过。
+FP32纯数学按文档causal计算，输入为相同BF16量化Q/K/V，输出cast BF16再构造loss；
+全局有效元素分母384*2*64=49152，绝非local mean。QKV无训练参数。
+预设BF16阈值rtol0.03/output atol0.002，梯度atol0.002/49152；未发生实际误差比较。
+这不是沿用或修改DSK FP32阈值。
+
+实际backend选择（两rank一致，第一批前向即失败）：
+- FlashAttention=False：未安装flash-attn。
+- Unfused=False：TE utils.py:1269–1272明确不支持context parallelism。
+- Fused=False：utils.py:1655–1715枚举CP per-step配置并调用tex.get_fused_attn_backend。
+  运行时准确拒绝："F16/BF16 fused attention with THD format requires sm90 or later."
+  per-step padding_causal，max_seqlen_q/kv128，num_tokens_q/kv192，head2/D64。
+- Selected backend=NoBackend；ValueError:
+  "No dot product attention backend is available for the provided inputs. ..."
+实际只有契约准备/参考计算；没有TE attention前向、QKV反向或CP attention通信成功证据。
+不是cuDNN未安装，也不能从本例推断所有TE/A100布局皆不可用；结论限定当前THD CP2请求。
+不改为padding-only或自写ring冒充packed能力，不追其他cp_comm_type/精度/版本。
+
+后续DSK接入事实：
+1. 当前安装组合无法作为已验证的THD packed CP attention端口，不能拿速度或全层训练作结论。
+2. 原生CP隔离contiguous版本已有小FP32 attention/VJP证据，但其PackedSeqParams接口拒绝仍在。
+3. 是否补现有环境缺失的另一backend是后续资源决策；本包不安装、不承诺安装FA即可通过。
+4. 即使未来packed CP可用，DSK非等长Q与压缩KV、CSA选择/窗口/sink/HCA全因果可见性、
+   文档reset、RoPE原位置及压缩参数adjoint仍需独立适配；本包未移植DSK。
+
+复现：R=/opt/cfp-workspace
+SNAP=$R/runs/cfp-next-baselines-20261210/megatron-te-packed-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/megatron-te-packed-%j.log $SNAP/te_job.sbatch $SNAP
+提交前te-manifest.json冻结；NVTE_DEBUG=1/NVTE_DEBUG_LEVEL=2。
+原始result/contract/rank JSON、backend日志在local result-1785142/；
+远端runs/cfp-next-baselines-20261210/megatron-cp-1785142/。无需重跑即可复核准确拒绝原因。

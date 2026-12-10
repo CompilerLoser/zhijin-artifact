@@ -1,0 +1,54 @@
+Fig.4投影后分配版本：1785058 COMPLETED0:0，sacct48s，4A100/16CPU/27488M。
+平台epilog时间文本为88s，与sacct不一致；稳态以下述进程内max-rank墙时为准。
+无活跃作业。原before-projection版本与1785047结果完整保留。
+
+数学/数据：仅复制上一包冻结Compressor和loader，不读活动主线。
+W32/D16与W128/D32，统一RoPE8、theta10000、eps1e-6、ratio4、FP32/TF32关闭。
+这是冻结standalone压缩配置，非width128完整decoder/YaRN配置；非官方checkpoint。
+两路gate/value、8位置按feature softmax、bias、RMSNorm、有效完整块与重置不变。
+研究current/previous参数顺序沿用；官方previous/current需共同参数置换。
+真实完整pack N3896/K973及N8013/K2002，ID/hash/lengths在各times.json；
+seed71可复现随机层激活，不是预训练激活；参数seed314。
+
+端到端raw row input→有效KV row output，四策略共同先在原始row owner执行
+一次kv/gate投影：每源行value两路2D、gate两路2D，拼接4D。
+Feature用真实all-to-all从row布局转为每rank全部token的本地D/4列，
+计算只有本地列的压缩，交换RMS统计和adjoint；完整RoPE pair落在同rank。
+随后feature→row KV all-to-all。此版本不复制全W原始源，也不计算全宽压缩再切。
+Flat/Segment对有效mask所需投影行去重；masked槽映射到本块已有效end，不额外请求虚行。
+Replicate复制4D投影行后计算。Segment按owner(block_end)，输出转回统一row边界。
+所有路径先把投影梯度送回源owner，统一projected.backward执行本地projection VJP，
+再同一全参数SUM bucket+复制AdamW状态（lr1e-4,betas.9/.999,eps1e-8,wd.01）。
+
+检查：32cases*4rank*10项输出/dX/四参数梯度与更新全部通过，最大relative9.79e-7。
+每配置/pack均包含source边界[0,1,2,3,N]：无压缩组rank仍供源及执行projection VJP。
+独立逐文档逐块single-GPU oracle；容差rtol2e-4/atol2e-6。
+
+端到端step ms中位数，3个交替窗口各3step，max-rank：
+W/D     N      Replicate Feature Flat-row Segment
+32/16   3896   7.146     8.266   7.071    8.649
+32/16   8013   7.191     8.207   7.170    8.826
+128/32  3896   7.139     8.047   7.030    8.690
+128/32  8013   7.168     8.117   7.140    8.685
+普通eager共同算子；含projection/VJP、metadata、counts主机同步、ID/payload/逆向、
+参数同步/AdamW及Python通信账小记录开销。不含磁盘加载、fixture生成、oracle。
+负结果保留；小宽度下额外collective与调度仍主导。跨job的旧版差值不是严格成对速度结论。
+
+通信账：summary.json列各事件全rank远端发送bytes（排除self）、调用数与逻辑operand；
+checks.json列每rank工作/误差/通信。N3896,D16：
+Replicate投影payload2992128；Feature748032；Flat5888；Segment3840。
+投影逆向各等量；Feature KV输出46704及同量逆向，Segment输出128及同量逆向。
+Feature RMS统计/adjoint各K*4bytes/rank；投影交换counts32bytes/rank，IDs隐含连续行序无需发送。
+其余取数策略counts→IDs→payload及逆向显式固定顺序；参数SUM bucket每rank
+D16/W32为8768bytes，D32/W128为66688bytes。统计为逻辑通信，不声称NCCL wire实测。
+Feature投影payload为3/4*N*(4D)*4bytes全rank总量；最终KV为3/4*K*D*4bytes。
+二者宽度不同，不能套论文单个D的常数流量公式。其余配置完整账见summary.json。
+
+源码提交前冻结manifest：
+R=/opt/cfp-workspace
+SNAP=$R/runs/cfp-next-baselines-20261210/fig4-projected-source-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/fig4-projected-%j.log $SNAP/job.sbatch $SNAP
+原始结果$R/runs/cfp-next-baselines-20261210/fig4-projected-1785058/，本地result-1785058/。
+仅此一个短作业，无新环境/数据/权重/冷编译；未清旧缓存。
+结论：强feature recipe可作为主线未来合法候选的实现依据，但当前结果不支持默认选择它。
+本包仅验证共同row-owner projection这一放置，未覆盖/优化所有全层候选；不继续扫参。

@@ -1,0 +1,2442 @@
+[
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "mode": "replicate",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 3.039836883544922e-06,
+            "relative": 1.5923396290418168e-07
+          },
+          "dx": {
+            "max_abs": 3.4924596548080444e-10,
+            "relative": 2.89965299771211e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.672293579867983e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.0979172560563484e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.731281535441667e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 32.8246712051332,
+        "counters": {
+          "frames": {
+            "total": 3,
+            "ok": 3
+          },
+          "stats": {
+            "calls_captured": 66,
+            "unique_graphs": 3
+          },
+          "aot_autograd": {
+            "total": 3,
+            "autograd_cache_miss": 3,
+            "autograd_cache_saved": 3,
+            "ok": 3
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 6,
+            "extern_calls": 6,
+            "pattern_matcher_count": 17,
+            "pattern_matcher_nodes": 21,
+            "async_compile_cache_miss": 20,
+            "triton_bundler_save_kernel": 344,
+            "triton_bundler_save_static_autotuner": 4,
+            "benchmarking.InductorBenchmarker.benchmark": 38,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 38
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.3245811462402344e-06,
+            "relative": 1.873956136932975e-07
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 3.1095183317120245e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.672293579867983e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.0979172560563484e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.731281535441667e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 32.66810444369912,
+        "counters": {
+          "frames": {
+            "total": 3,
+            "ok": 3
+          },
+          "stats": {
+            "calls_captured": 66,
+            "unique_graphs": 3
+          },
+          "aot_autograd": {
+            "total": 3,
+            "autograd_cache_miss": 3,
+            "autograd_cache_saved": 3,
+            "ok": 3
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 6,
+            "extern_calls": 6,
+            "pattern_matcher_count": 17,
+            "pattern_matcher_nodes": 21,
+            "async_compile_cache_miss": 20,
+            "triton_bundler_save_kernel": 344,
+            "triton_bundler_save_static_autotuner": 4,
+            "benchmarking.InductorBenchmarker.benchmark": 38,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 38
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.649162292480469e-06,
+            "relative": 2.570321555595001e-07
+          },
+          "dx": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 3.5907305573346093e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.672293579867983e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.0979172560563484e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.731281535441667e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 32.62172660604119,
+        "counters": {
+          "frames": {
+            "total": 3,
+            "ok": 3
+          },
+          "stats": {
+            "calls_captured": 66,
+            "unique_graphs": 3
+          },
+          "aot_autograd": {
+            "total": 3,
+            "autograd_cache_miss": 3,
+            "autograd_cache_saved": 3,
+            "ok": 3
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 6,
+            "extern_calls": 6,
+            "pattern_matcher_count": 17,
+            "pattern_matcher_nodes": 21,
+            "async_compile_cache_miss": 20,
+            "triton_bundler_save_kernel": 344,
+            "triton_bundler_save_static_autotuner": 4,
+            "benchmarking.InductorBenchmarker.benchmark": 38,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 38
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.708766937255859e-06,
+            "relative": 1.975070063053863e-07
+          },
+          "dx": {
+            "max_abs": 2.6193447411060333e-10,
+            "relative": 3.03673630241974e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.672293579867983e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.0979172560563484e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.731281535441667e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 1994752,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 1496064
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 244
+        },
+        "first_call_seconds": 32.62165741249919,
+        "counters": {
+          "frames": {
+            "total": 3,
+            "ok": 3
+          },
+          "stats": {
+            "calls_captured": 66,
+            "unique_graphs": 3
+          },
+          "aot_autograd": {
+            "total": 3,
+            "autograd_cache_miss": 3,
+            "autograd_cache_saved": 3,
+            "ok": 3
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 6,
+            "extern_calls": 6,
+            "pattern_matcher_count": 17,
+            "pattern_matcher_nodes": 21,
+            "async_compile_cache_miss": 20,
+            "triton_bundler_save_kernel": 344,
+            "triton_bundler_save_static_autotuner": 4,
+            "benchmarking.InductorBenchmarker.benchmark": 38,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 38
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "mode": "feature",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 3.0994415283203125e-06,
+            "relative": 1.597459799995704e-07
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 2.9673631729565386e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.470286458195915e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.708627596831775e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.6557245291769505e-10,
+            "relative": 3.664047483198374e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7474015951156616e-07,
+            "relative": 1.5234485317705548e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.6298145055770874e-09,
+            "relative": 6.829368999206054e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.6033913630717507e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.6117301621961815e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_feature/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_feature/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 31136,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 23360
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 31104,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 23328
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "projected_feature/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        "first_call_seconds": 26.75793718919158,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.3245811462402344e-06,
+            "relative": 1.877511266457077e-07
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 3.182087482400675e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.470286458195915e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.708627596831775e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.6557245291769505e-10,
+            "relative": 3.664047483198374e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7474015951156616e-07,
+            "relative": 1.5234485317705548e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.6298145055770874e-09,
+            "relative": 6.829368999206054e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.6033913630717507e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.6117301621961815e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_feature/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_feature/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 31136,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 23360
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 31104,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 23328
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "projected_feature/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        "first_call_seconds": 26.77987053617835,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.649162292480469e-06,
+            "relative": 2.566637533618632e-07
+          },
+          "dx": {
+            "max_abs": 4.0745362639427185e-10,
+            "relative": 3.6289873150963103e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.470286458195915e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.708627596831775e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.6557245291769505e-10,
+            "relative": 3.664047483198374e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7474015951156616e-07,
+            "relative": 1.5234485317705548e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.6298145055770874e-09,
+            "relative": 6.829368999206054e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.6033913630717507e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.6117301621961815e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_feature/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_feature/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 31136,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 23360
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 31104,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 23328
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "projected_feature/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        "first_call_seconds": 26.77972511947155,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.589557647705078e-06,
+            "relative": 1.9758461178298603e-07
+          },
+          "dx": {
+            "max_abs": 2.473825588822365e-10,
+            "relative": 3.1619410378880275e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.470286458195915e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.708627596831775e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.6557245291769505e-10,
+            "relative": 3.664047483198374e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7474015951156616e-07,
+            "relative": 1.5234485317705548e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.6298145055770874e-09,
+            "relative": 6.829368999206054e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.6033913630717507e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.6117301621961815e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_feature/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_feature/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 31136,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 23328
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 31232,
+            "count": [
+              244,
+              244,
+              244,
+              244
+            ],
+            "remote_send_bytes": 23424
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "projected_feature/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 244
+        },
+        "first_call_seconds": 26.77846869826317,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 130,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 33,
+            "pattern_matcher_nodes": 40,
+            "async_compile_cache_miss": 40,
+            "triton_bundler_save_kernel": 640,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 66,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 66
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "mode": "flat",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 3.039836883544922e-06,
+            "relative": 1.5923396290418168e-07
+          },
+          "dx": {
+            "max_abs": 3.4924596548080444e-10,
+            "relative": 2.89965299771211e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 6.610769105463987e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.1105162889843996e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.748114577068918e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7776,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500736,
+            "count": [
+              972,
+              6,
+              0,
+              0
+            ],
+            "remote_send_bytes": 3072
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 497664,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.009074121713638306,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.3245811462402344e-06,
+            "relative": 1.873956136932975e-07
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 3.1095183317120245e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 6.610769105463987e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.1105162889843996e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.748114577068918e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7808,
+            "count": [
+              6,
+              970,
+              0,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500736,
+            "count": [
+              0,
+              970,
+              8,
+              0
+            ],
+            "remote_send_bytes": 4096
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 499712,
+            "count": [
+              6,
+              970,
+              0,
+              0
+            ],
+            "remote_send_bytes": 3072
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.015019740909337997,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.649162292480469e-06,
+            "relative": 2.570321555595001e-07
+          },
+          "dx": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 3.5907305573346093e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 6.610769105463987e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.1105162889843996e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.748114577068918e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7808,
+            "count": [
+              0,
+              8,
+              968,
+              0
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500224,
+            "count": [
+              0,
+              0,
+              968,
+              9
+            ],
+            "remote_send_bytes": 4608
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 499712,
+            "count": [
+              0,
+              8,
+              968,
+              0
+            ],
+            "remote_send_bytes": 4096
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.014283817261457443,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.708766937255859e-06,
+            "relative": 1.975070063053863e-07
+          },
+          "dx": {
+            "max_abs": 2.6193447411060333e-10,
+            "relative": 3.03673630241974e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.4042454899463337e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.528392937354965e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384428737263079e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887548995697216e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 6.610769105463987e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.1105162889843996e-09
+          },
+          "grad/norm": {
+            "max_abs": 5.960464477539063e-08,
+            "relative": 4.748114577068918e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7840,
+            "count": [
+              0,
+              0,
+              9,
+              971
+            ],
+            "remote_send_bytes": 72
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 497152,
+            "count": [
+              0,
+              0,
+              0,
+              971
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 501760,
+            "count": [
+              0,
+              0,
+              9,
+              971
+            ],
+            "remote_send_bytes": 4608
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 980,
+          "blocks": 244,
+          "feature_columns": 32,
+          "output_rows": 244
+        },
+        "first_call_seconds": 0.01401887834072113,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 130,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 33,
+            "pattern_matcher_nodes": 40,
+            "async_compile_cache_miss": 40,
+            "triton_bundler_save_kernel": 640,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 66,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 66
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "mode": "segment",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 3.039836883544922e-06,
+            "relative": 1.5923396290418168e-07
+          },
+          "dx": {
+            "max_abs": 3.4924596548080444e-10,
+            "relative": 2.89965299771211e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.404862525258068e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.174111444323671e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384005253792566e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887599444231455e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.64985407183849e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.5244407392553967e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.720428421478573e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7776,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500736,
+            "count": [
+              972,
+              6,
+              0,
+              0
+            ],
+            "remote_send_bytes": 3072
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 31104,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 31104,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 497664,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.007989298552274704,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.3245811462402344e-06,
+            "relative": 1.873956136932975e-07
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 3.1095183317120245e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.404862525258068e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.174111444323671e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384005253792566e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887599444231455e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.64985407183849e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.5244407392553967e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.720428421478573e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7840,
+            "count": [
+              6,
+              974,
+              0,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500736,
+            "count": [
+              0,
+              974,
+              4,
+              0
+            ],
+            "remote_send_bytes": 2048
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              243,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 31232,
+            "count": [
+              0,
+              243,
+              1,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 31104,
+            "count": [
+              0,
+              243,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 501760,
+            "count": [
+              6,
+              974,
+              0,
+              0
+            ],
+            "remote_send_bytes": 3072
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 980,
+          "blocks": 244,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.01363355666399002,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.649162292480469e-06,
+            "relative": 2.570321555595001e-07
+          },
+          "dx": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 3.5899537920158764e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.404862525258068e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.174111444323671e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384005253792566e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887599444231455e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.64985407183849e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.5244407392553967e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.720428421478573e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7808,
+            "count": [
+              0,
+              4,
+              972,
+              0
+            ],
+            "remote_send_bytes": 32
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 500224,
+            "count": [
+              0,
+              0,
+              972,
+              5
+            ],
+            "remote_send_bytes": 2560
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              1,
+              242,
+              0
+            ],
+            "remote_send_bytes": 8
+          },
+          {
+            "name": "output/payload",
+            "bytes": 31104,
+            "count": [
+              0,
+              0,
+              242,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 31104,
+            "count": [
+              0,
+              1,
+              242,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 499712,
+            "count": [
+              0,
+              4,
+              972,
+              0
+            ],
+            "remote_send_bytes": 2048
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        "first_call_seconds": 0.013052619993686676,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 101,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 28,
+            "pattern_matcher_nodes": 35,
+            "async_compile_cache_miss": 39,
+            "triton_bundler_save_kernel": 608,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 62,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 62
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.708766937255859e-06,
+            "relative": 1.9752415880702756e-07
+          },
+          "dx": {
+            "max_abs": 2.6193447411060333e-10,
+            "relative": 3.03673630241974e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1175870895385742e-08,
+            "relative": 3.404862525258068e-07
+          },
+          "update/kv": {
+            "max_abs": 4.190951585769653e-09,
+            "relative": 6.174111444323671e-09
+          },
+          "grad/gate": {
+            "max_abs": 2.764863893389702e-10,
+            "relative": 3.384005253792566e-07
+          },
+          "update/gate": {
+            "max_abs": 1.955777406692505e-07,
+            "relative": 1.0887599444231455e-07
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 6.64985407183849e-07
+          },
+          "update/bias": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 3.5244407392553967e-09
+          },
+          "grad/norm": {
+            "max_abs": 6.705522537231445e-08,
+            "relative": 4.720428421478573e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "projected_source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "projected_source/ids",
+            "bytes": 7808,
+            "count": [
+              0,
+              0,
+              5,
+              971
+            ],
+            "remote_send_bytes": 40
+          },
+          {
+            "name": "projected_source/payload",
+            "bytes": 497152,
+            "count": [
+              0,
+              0,
+              0,
+              971
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1952,
+            "count": [
+              0,
+              0,
+              1,
+              243
+            ],
+            "remote_send_bytes": 8
+          },
+          {
+            "name": "output/payload",
+            "bytes": 31104,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 31232,
+            "count": [
+              0,
+              0,
+              1,
+              243
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "projected_source/inverse",
+            "bytes": 499712,
+            "count": [
+              0,
+              0,
+              5,
+              971
+            ],
+            "remote_send_bytes": 2560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 66688,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 244
+        },
+        "first_call_seconds": 0.012870632112026215,
+        "counters": {
+          "frames": {
+            "total": 6,
+            "ok": 6
+          },
+          "stats": {
+            "calls_captured": 130,
+            "unique_graphs": 6
+          },
+          "aot_autograd": {
+            "total": 6,
+            "autograd_cache_miss": 6,
+            "autograd_cache_saved": 6,
+            "ok": 6
+          },
+          "inductor": {
+            "fxgraph_cache_miss": 12,
+            "extern_calls": 6,
+            "pattern_matcher_count": 33,
+            "pattern_matcher_nodes": 40,
+            "async_compile_cache_miss": 40,
+            "triton_bundler_save_kernel": 640,
+            "triton_bundler_save_static_autotuner": 10,
+            "benchmarking.InductorBenchmarker.benchmark": 66,
+            "benchmarking.InductorBenchmarker.benchmark_gpu": 66
+          },
+          "graph_break": {},
+          "aten_mm_info": {
+            "aten.mm_s77_64_128": 2,
+            "aten.mm_128_64_s77": 2,
+            "aten.mm_s77_128_64": 1,
+            "aten.addmm_s77_128_64": 1
+          }
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "rectangular.py": "862c4f3d3d627a8966bfed1e64ba27f25137055e67ae33f0fcb1cbf0716af9a4",
+  "rectangular_job.sbatch": "2385fda418fa428978227caf51495b06c26899171dfc996c419680907e02ebb8",
+  "native_cp_contiguous.py": "98dc4595d8700c4cce892fd149c4d7cf5f7b751591165ee1c18df30460f6b154",
+  "UPSTREAM_LICENSE": "9d70d3ebc699d4c78ebe3f78dfb94b6dbae3529aea3dbc912e65e34a9f17667e",
+  "load_snapshot.py": "8597554a48189461dc41f78aee52817dd0a4111b12ae7977029ddb91881a73ed",
+  "settings_snapshot.json": "b6500d8153e30b9421dec840ca5c438135dcf086aacc0e80ba8ee26a6ad39889"
+}

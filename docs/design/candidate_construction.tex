@@ -1,0 +1,92 @@
+\section{Constructing the Extended Computation Graph}
+\label{sec:element-relations}
+
+\sysname{} constructs the extended computation graph before runtime.
+Although concrete group memberships vary from batch to batch, the access constraints imposed by index-producing and index-consuming code hold across all valid inputs.
+Section~\ref{sec:construct-coords} exploits these invariants to insert \texttt{Regroup} at indexed entry points and derive legal grouping rules.
+Section~\ref{sec:extend-strategies} propagates the resulting group dimensions through compatible downstream computation, augments operator sharding strategies, and attaches optional \texttt{Ungroup} conversions so that Section~\ref{sec:joint-planning} can optimize grouping, device sharding, and conversions jointly.
+
+\subsection{Inserting \texttt{Regroup} and Deriving Grouping Strategies}
+\label{sec:construct-coords}
+
+To avoid materializing a flat intermediate tensor and shuffling it afterward, grouping must enter before an indexed operator scatters its reads across devices.
+For each supported indexed or selection operator, \sysname{} inspects the operator's semantics to identify the input to group ($T$ in Figure~\ref{fig:cfp-overview}) and inserts a \texttt{Regroup} node on the edge between the producer of $T$ and the consuming operator.
+It then analyzes how the consumer accesses source data $X$ to populate that \texttt{Regroup} node with legal grouping choices.
+
+Each inserted \texttt{Regroup} always retains a flat strategy that preserves the original tensor organization, ensuring that existing parallelization plans remain available.
+Each additional grouped strategy is specified by a \emph{grouping rule} that maps every position $r$ along the grouped dimension of $T$ to a discrete group identifier $g(r)$.
+The rule itself is fixed at compile time, while its evaluation uses runtime indexing metadata to assign positions with the same identifier to a group and record their correspondence to original positions in $T$.
+Because the rule stays fixed while concrete group members and lengths vary across batches, the collection of groups forms a persistent logical group dimension $g$.
+
+\sysname{} derives grouping rules by symbolically tracing index-producing expressions and consumer validity conditions over supported affine, slicing, prefix-count, and metadata-lookup operations.
+Whenever an invariant holds across the declared input domain, \sysname{} emits the corresponding grouping rule, and otherwise leaves the \texttt{Regroup} node with only its flat strategy.
+Two static access relationships cover our target hierarchical sequence models, illustrated in Figure~\ref{fig:grouping-guarantees}.
+
+\begin{figure}[t]
+\centering
+\IfFileExists{figures/methods/grouping_guarantees_20261206/fig.final.pdf}{
+  \includegraphics[width=\columnwidth]{figures/methods/grouping_guarantees_20261206/fig.final.pdf}
+}{
+  \includegraphics[width=\columnwidth]{images/codex-5828a6ed119761436f576efc3252684e097579ef4de876b6ba122e6337428fb4.png}
+}
+\caption{Grouping input positions (A--D) and their source reads. Arrows show illustrative reads for one batch. (a) Each read lies within one position of its input's anchor $a(r)$, with $q(s)=s$. Grouping anchors into intervals of width 4 gives the shown source bounds, clipped to positions 0--7. The next batch uses the same rule with different members. (b) Input and source tags agree for every read, so equal-tag inputs share a source subset. Dashed boxes enclose possible sources, and filled source cells identify positions actually read in this batch. Colors distinguish groups.}
+\label{fig:grouping-guarantees}
+\end{figure}
+
+\textbf{Bounded-offset relationship.}
+When spatial locality bounds how far an indexed read reaches, grouping nearby outputs confines each group's source reads to a contiguous interval and bounded boundary halo.
+Suppose input position $r$ has a reference coordinate $a(r)$ and source position $s$ has coordinate $q(s)$ in the same coordinate space.
+If symbolic analysis proves compile-time constants $\ell$ and $u$ such that every valid read from $r$ to $s$ satisfies
+\[
+\ell \le q(s)-a(r) \le u,
+\]
+then partitioning coordinates into intervals of width $L$ defines the grouping rule
+\[
+g(r)=\left\lfloor \frac{a(r)}{L} \right\rfloor.
+\]
+Every member assigned to group $j$ satisfies $jL \le a(r) < (j+1)L$, which guarantees that all source positions read by group $j$ fall within
+\[
+jL+\ell \le q(s) < (j+1)L+u.
+\]
+Rather than choosing interval widths arbitrarily, \sysname{} derives candidate widths $L$ from the proved offset bounds and the candidate sharding boundaries of source tensor $X$, ensuring that group intervals can align cleanly with device partitions of $X$ (and instantiate against the batch's actual partition boundaries when input lengths vary).
+Each candidate width $L$ enters the \texttt{Regroup} node as a distinct grouping strategy for Section~\ref{sec:joint-planning} to weigh alongside the corresponding source sharding.
+
+\textbf{Shared-identity relationship.}
+When program semantics partitions elements into discrete domains such as packed documents, grouping by that shared tag eliminates cross-group source reads altogether.
+Let $k_{\mathrm{out}}(r)$ denote a discrete tag associated with input position $r$, and let $k_X(s)$ denote the matching tag of source position $s$.
+Whenever validity conditions prove that every possible read satisfies
+\[
+k_{\mathrm{out}}(r)=k_X(s),
+\]
+\sysname{} adds the grouping rule $g(r)=k_{\mathrm{out}}(r)$, guaranteeing that each group reads only source elements carrying its own tag.
+\sysname{} attaches this rule only to source tensors for which tag equality is proved, analyzing any remaining inputs independently.
+
+\subsection{Connecting Grouped Computation for Joint Planning}
+\label{sec:extend-strategies}
+
+\textbf{Carrying the grouped organization through computation.}
+Entering a grouped organization amortizes reorganization cost only when downstream operators can continue computing along $g$ without immediately reverting to flat tensors.
+When a grouped strategy is selected at \texttt{Regroup}, the consuming indexed operator executes directly by group and emits grouped results, preserving each position's original source reads, masks, and full reduction or normalization domains.
+\sysname{} propagates $g$ forward through downstream operators whose semantics remain invariant under grouping.
+Pointwise operators and intra-position reductions preserve group membership directly.
+Filtering and expansion operators preserve group identifiers while updating per-group member counts and correspondences to original positions.
+Ordered scans continue along $g$ when intra-group element order matches the original sequence and state resets align with group boundaries.
+Propagation stops at operations that reduce or interact globally across groups, which consume $g$ and emit flat outputs.
+
+\textbf{Operator strategies on new grouping dimensions.}
+For every operator that admits a grouped organization, \sysname{} augments its existing sharding strategies with strategies that partition work along $g$, assigning one or more complete groups to each device.
+Given a group-to-device partition and the sharding of each source tensor, the access relationships from Section~\ref{sec:construct-coords} specify which source elements each device requires and what communication supplies nonlocal data.
+Each added candidate is a standard operator sharding strategy in the sense of Section~\ref{sec:spmd-background}, specifying work partition, input and output shardings, and required communication, and composing with orthogonal tensor dimensions where supported.
+
+\phantomsection\label{sec:construct-convert}
+\textbf{Connecting consumers with \texttt{Ungroup}.}
+Different consumers of the same grouped tensor may either continue along $g$ or require the original flat organization.
+To support both without premature conversion, \sysname{} records an optional \texttt{Ungroup} conversion on edges leading to flat consumers.
+\texttt{Ungroup} uses the producer's output membership and original-position correspondence to restore flat layout, executing only when the planner selects incompatible producer and consumer interfaces.
+Device-sharding mismatches continue to use the resharding operation from Section~\ref{sec:spmd-background}, and implementations may fuse \texttt{Ungroup} with resharding when both organization and device ownership change.
+Consumers requiring the same target flat organization and sharding can share a single converted tensor.
+
+\textbf{The extended graph for joint planning.}
+After construction, each \texttt{Regroup} node holds its flat strategy and proved grouping rules, each compatible compute operator holds both its original flat shardings and expanded grouped shardings, and each edge records legal direct or converted interface transitions.
+By representing grouping and sharding choices in one unified graph without altering the underlying SPMD planning abstraction, \sysname{} enables Section~\ref{sec:joint-planning} to jointly decide where grouping begins, how far it continues, and how work and conversions are distributed across devices.
+

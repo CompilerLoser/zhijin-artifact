@@ -1,0 +1,56 @@
+H-Net selected-row latent subgraph PASS, job1785234 COMPLETED21s,4A100/16CPU.
+No active handles. No full-LM/planner integration or speed claim.
+
+New reusable module models/hnet_latent_sharded.py:
+  y,record = forward(model, local_x, selected_lengths, 'row'|'document')
+  dx = paired_backward(record, local_output_cotangent)
+  parameter_sum(model); optimizer.step()
+Caller zeroes gradients each step and supplies globally normalized cotangent.
+row_ids(total,device) defines ceil-block contiguous source/output row ownership.
+Parameters replicated, one FP32 SUM bucket(2,656,768 elements/10,627,072bytes).
+Both strategies expose the same row-selected128 -> row-selected128 boundary.
+No hidden distributed autograd hooks: fetch adjoints called in fixed reverse order.
+
+Frozen LatentStack/LatentAttention from runs/hnet-multidoc-source-v1 are reused
+unchanged via class-only AST extraction; no imports/execution of Mamba/Router/EMA.
+Minimal frozen reference plus compatible BLT transport copy are in
+runs/hnet-latent-sharded-source-v1/reference/; licenses retained in source.
+128 -> learned64-column pad ->192;6 independent layers;4heads,head48,RoPE24
+NeoX split-half/base10000/selected-position reset per doc;FFN512 SwiGLU;
+only stack-final RMSNorm eps1e-5 then crop128. No BLT block substitution.
+
+row: each layer fetches deduplicated192-wide layer INPUT source values from
+complete per-doc causal prefixes through local last query. Q projection,
+attention output/residual/MLP computed only for local queries. Prefix norm/K/V
+can repeat across consumers; not an optimized K/V cache. Fetch is recomputed
+from that layer's actual updated hidden state; no cross-layer stale KV reuse.
+Backward order5,4,3,2,1,0: local VJP then source fetch adjoint, finally pad VJP.
+6 counts->IDs->value exchanges forward,6 value adjoints reverse per rank.
+
+document: owner=doc_index%world, fetch complete128-wide selected documents;
+original six-layer stack locally, indexed conversion back to row output.
+Reverse output conversion then whole local graph VJP then source adjoint.
+2 counts->IDs->values conversions forward,2 paired value adjoints reverse.
+All ranks participate even with no owned docs. Counts/IDs/payloads are real.
+Per-rank send/recv splits,width and remote rows retained in rank JSON;
+self rows locally copied, no claim that tensor payload equals NCCL wire bytes.
+
+Validation:FP32,common eager SDPA MATH backend,TF32 off,dropout0;
+AdamWlr.001/eps1e-8/wd.01. torch elementwise abs<=2e-5+5e-4*abs(reference)
+for outputs,dX,all38 parameter gradients and updates (pad,36 layer tensors,final norm).
+Two requested consecutive updates: [1642,1392,1575,1709] then [1303,1297,1513,667].
+Third consecutive small[7,5]case:rank2/3 own no docs but each supplies3 source rows.
+Every rank/strategy/case PASS; same seed and fresh optimizer per strategy.
+Input activations fixed random, cotangent random/(global N*128); these are selected
+count fixtures, NOT real whole-model activations or performance workloads.
+Max errors across allcases/ranks:
+row output1.701713e-5,dX1.182780e-7,paramgrad3.175810e-7,update9.834766e-6.
+document output2.359971e-6,dX1.490116e-8,paramgrad1.909211e-8,update5.513430e-7.
+Observed peak~1.78GB includes serial oracle; not standalone candidate memory estimate.
+
+Reproduce: cd remote experment; sbatch scripts/check_hnet_latent_sharded.sbatch
+Entry runs frozen own source snapshot; source hashes in each rank JSON.
+No torch.compile/Triton/cache cloning; existing shared/common/planner/vendor untouched.
+Next: C may integrate this candidate into whole-H-Net selected-row boundary,
+retain global loss/parameter SUM semantics and perform end-to-end checks there.
+This subgraph alone does not add an executable whole-LM planner candidate.

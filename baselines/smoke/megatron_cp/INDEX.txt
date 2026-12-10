@@ -1,0 +1,16 @@
+Megatron CP能力入口索引（固定现有A100环境，2026-12-10）
+
+1. 原样native CP：1785111失败，1785129定位只有dK错。
+   非连续_dk_i直接reduce-scatter；原始证据保留。见LAYOUT_STATUS.txt。
+2. 独占两行contiguous修正：1785129标准CP2 output/dQ/dK/dV通过。
+   可复用native_cp_contiguous.py，必须标明修改版，不是共享原生未经修改通过。
+3. TE packed THD CP2：1785142 NoBackend，A100 fused要求sm90+，FA未安装，unfused不支持CP。
+   未得到attention/VJP能力。见TE_PACKED_STATUS.txt；不继续安装/重复探测。
+4. 带文档mask和均分通信补齐的native CP参照：1785150通过。
+   两个真实文档布局、Q/KV不同长度、HCA128 block-end可见性、无可见KV零输出定义；
+   output/dQ/dK/dV与padding零梯度通过。见RECTANGULAR_STATUS.txt、rectangular.py。
+   不称TE packed、不称无padding varlen、不称完整DSK/训练参数能力。
+
+共同限制：没有正式性能结论；CSA window/sink/indexer、HCA真实压缩参数与完整decoder尚未接入。
+后续应消费以上已固定事实，将新增检查集中在实际新增数学/接口；无需为同一CP事实反复跑。
+当前无活跃job/后台句柄。全部版本/命令/原始结果可由对应STATUS和result-JOBID/追溯。

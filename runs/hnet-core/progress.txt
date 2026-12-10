@@ -1,0 +1,73 @@
+2026-12-10 H-Net shared-document-identity core package
+Remote root /opt/cfp-workspace/src/cfp_next/experment
+Source version runs/hnet-core/source.sha256. Each raw result also records source SHA256.
+Implementation: models/hnet_distributed.py; cfp/hnet_analysis.py,hnet_planner.py;
+scripts/check_hnet_distributed.py,hnet_profile.py. Frozen models/hnet_reference.py reused
+unchanged (official-derived dynamic core, latent RoPE/FP32 math); not a complete H-Net LM.
+No edits to transport.py, BLT, baselines, workloads, materials, paper or COMPASS.
+
+Mechanism:
+Trusted thin operator semantics propagate document identity through Router/Select,
+causal latent attention, EMA and Restore. The adapter derives the common document key
+and checks reset/access identity agreement. It is not arbitrary Python graph capture.
+Runtime Router actually evaluates q/k and derives changing mask/IDs/counts. Only this
+small metadata is exchanged globally. Group owners request selected X and probabilities
+DIRECTLY from original row shards, producing grouped Select output without prior flat
+activation replication. Select probabilities and activations both have paired gradients.
+Router fetches predecessor token across rank boundaries; only true document starts reset.
+EMA and latent RoPE reset per document. Restore uniques requested EMA rows, records inverse,
+and accumulates repeat-use gradients before indexed reverse communication. Empty owners
+still serve source rows. Aux uses global f and global-token-normalized local p contributions.
+Parameters all-reduced once after fixed local VJP and paired reverse steps.
+
+Uniform row input/output; replicated parameters. Latent layout and EMA layout independently
+choose grouped or replicated. A grouped->replicated intermediate has explicit indexed
+fetch/reverse; replicated->grouped is local indexed selection. Source probability supply
+follows EMA layout, X follows latent layout. Each invocation holds its own correspondence.
+
+Planner: 4 node x variables + 4 local pair z + 3 conversion y = 11 binary variables.
+The shared Router membership conversion is charged once for X Select/probability Select/
+Restore consumers. Whole 4-layout enumeration is post-solve CPU oracle only. Actual profiles
+measure local latent/EMA forward+backward and FP32 widths16/1 row protocols; access costs
+use actual calibration Router memberships. Memory conservative whole-core bound includes
+worst one-document all-selected score matrix, activations, parameters/optimizer and2GiB
+reserve; domain max5000 tokens/max16 documents/budget4GiB. Current cost fits are approximate;
+common Router/residual/parameter sync omitted from ranking, not an end-to-end prediction.
+
+Jobs, all completed, no active owned GPU job/PID:
+1784834: 2 GPUs, replicated and grouped core paths PASS.
+1784835: 4 GPUs, all four latent/EMA layout pairs PASS.
+1784840: 4 GPUs, fresh calibration and factor MILP -> grouped/grouped, then independent
+  measurement input through selected Plan, two calls + persistent AdamW, PASS.
+Worst gradient relativeL2: 2GPU2.332e-6; 4GPU7.952e-6 across ranks/layouts/calls.
+Largest absolute comparison difference2.384e-7. Full output, Router probabilities/mask,
+global aux, input gradient, all router/latent/residual parameter gradients and AdamW checked.
+q/k gradient norms changed from [0.00338558,0.00338168] to [0.00136079,0.00137462].
+
+Real measurement bytes: original existing WikiText-derived measurement document indices
+94 and62, complete lengths1396+2880=4276 bytes. Explicit controlled short subset: two
+shortest full docs within8..4096 among first128, NOT default distribution. Byte SHA256
+f61614db26f3ee212947b34a08a0026936c70e44b2d6a7e95f68df860f0159b6.
+Deterministic byte-derived hidden states, no pretrained encoder claim. Two invocations use
+different feature phases and persistent parameters; selected counts [736,1516]->[702,1378],
+total2252->2080; membership checksum changes under the SAME Plan.
+4GPU grouped: ranks2/3 own no documents but supply558/564 selected X rows (and probability
+rows) in first call; rank1 also supplies183. Restore includes repeated reads and remote
+supply. Metadata correspondence and per-rank actual request counts retained in raw JSON.
+Automatic calibration uses separate calibration_4096 documents, 2524+190 bytes, two Router
+membership samples. Chosen group's estimated differing-work cost424.96ms; this is NOT
+measured end-to-end speed or a speedup claim. No timing matrix/Triton/BF16/Mamba work.
+
+Reproduce from remote root:
+CFP_NPROC=2 CFP_ENTRY=scripts/check_hnet_distributed.py sbatch --gres=gpu:2 scripts/check_dsk.sbatch
+CFP_NPROC=4 CFP_ENTRY=scripts/check_hnet_distributed.py sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+CFP_NPROC=4 CFP_ENTRY=scripts/check_hnet_distributed.py CFP_AUTO_HNET=1 sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+Current manual entry checks all4 pairs (2GPU first version checked2 paths; old core source
+saved runs/hnet-core-1784834/distributed-source.py). Results runs/hnet-core-JOB/result.json,
+rank*.json; auto request.json/plan.json. Logs huwf/logs/cfp-dsk-JOB.log.
+
+Next bounded step: measure selected vs manual grouped/replicated on a small independent
+input; inspect Python EMA cost before considering local scan optimization. If expanding
+scope, keep outer Mamba/LM separate and preserve document/reset semantics. No full-LM
+training or large-scale throughput claim. Storage only small source/results, no new env,
+weights, activation dump, or recursive storage scan.

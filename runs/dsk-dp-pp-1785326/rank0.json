@@ -1,0 +1,1968 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "s0-m0-boundary-grad",
+      "max_abs": 3.383320290595293e-10,
+      "relative_l2": 1.1604074894759655e-06,
+      "reference_norm": 0.01904449053108692,
+      "passed": true
+    },
+    {
+      "name": "s0-m0-output",
+      "max_abs": 3.166496753692627e-08,
+      "relative_l2": 1.230759732990082e-07,
+      "reference_norm": 13.048711776733398,
+      "passed": true
+    },
+    {
+      "name": "s0-m1-boundary-grad",
+      "max_abs": 9.149516699835658e-10,
+      "relative_l2": 2.2964266018668548e-06,
+      "reference_norm": 0.02274458110332489,
+      "passed": true
+    },
+    {
+      "name": "s0-m1-output",
+      "max_abs": 4.470348358154297e-08,
+      "relative_l2": 2.6877095611325393e-07,
+      "reference_norm": 17.175548553466797,
+      "passed": true
+    },
+    {
+      "name": "s0-global-loss",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 11.810525894165039,
+      "passed": true
+    },
+    {
+      "name": "s0-embedding.weight-grad",
+      "max_abs": 1.0477378964424133e-08,
+      "relative_l2": 4.4524142763319834e-07,
+      "reference_norm": 0.4352797269821167,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__bias-grad",
+      "max_abs": 2.473825588822365e-10,
+      "relative_l2": 8.565118100655044e-07,
+      "reference_norm": 0.0014993943041190505,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__gate-grad",
+      "max_abs": 9.313225746154785e-10,
+      "relative_l2": 4.187776398702323e-07,
+      "reference_norm": 0.031077736988663673,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__kv-grad",
+      "max_abs": 3.725290298461914e-09,
+      "relative_l2": 4.976013862935204e-07,
+      "reference_norm": 0.12359095364809036,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__norm-grad",
+      "max_abs": 5.602487362921238e-10,
+      "relative_l2": 5.817151722526042e-07,
+      "reference_norm": 0.0020707438234239817,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__bias-grad",
+      "max_abs": 7.73070496506989e-12,
+      "relative_l2": 6.595495779910006e-07,
+      "reference_norm": 4.385922147776e-05,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__gate-grad",
+      "max_abs": 1.3869794202037156e-11,
+      "relative_l2": 3.270087593163074e-07,
+      "reference_norm": 0.0005446222494356334,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__kv-grad",
+      "max_abs": 7.275957614183426e-11,
+      "relative_l2": 2.974278099632897e-07,
+      "reference_norm": 0.0028293803334236145,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__norm-grad",
+      "max_abs": 7.73070496506989e-12,
+      "relative_l2": 2.859030095980248e-07,
+      "reference_norm": 5.5006883485475555e-05,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__q_up-grad",
+      "max_abs": 4.3655745685100555e-11,
+      "relative_l2": 2.6856166228615924e-07,
+      "reference_norm": 0.002432231791317463,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__weights-grad",
+      "max_abs": 6.184563972055912e-11,
+      "relative_l2": 3.1519210794426044e-07,
+      "reference_norm": 0.002041102619841695,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__out_a-grad",
+      "max_abs": 3.3527612686157227e-08,
+      "relative_l2": 9.309040294139639e-07,
+      "reference_norm": 0.294063001871109,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__out_b-grad",
+      "max_abs": 4.6566128730773926e-09,
+      "relative_l2": 3.699892916579798e-07,
+      "reference_norm": 0.31200990080833435,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_down-grad",
+      "max_abs": 4.045432433485985e-09,
+      "relative_l2": 6.018341271337975e-07,
+      "reference_norm": 0.148365318775177,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_norm-grad",
+      "max_abs": 5.093170329928398e-10,
+      "relative_l2": 5.183876210214972e-07,
+      "reference_norm": 0.002960887737572193,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_up-grad",
+      "max_abs": 2.9103830456733704e-09,
+      "relative_l2": 5.881296210312966e-07,
+      "reference_norm": 0.150004580616951,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__sink-grad",
+      "max_abs": 5.820766091346741e-11,
+      "relative_l2": 2.4275695407244196e-07,
+      "reference_norm": 0.00041645439341664314,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__window_kv-grad",
+      "max_abs": 9.313225746154785e-09,
+      "relative_l2": 4.1682582190819486e-07,
+      "reference_norm": 0.30706673860549927,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__window_norm-grad",
+      "max_abs": 1.8044374883174896e-09,
+      "relative_l2": 4.195305104069043e-07,
+      "reference_norm": 0.007115727290511131,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attn_norm-grad",
+      "max_abs": 9.313225746154785e-10,
+      "relative_l2": 4.5439038672625823e-07,
+      "reference_norm": 0.006755093578249216,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.ffn_norm-grad",
+      "max_abs": 3.4924596548080444e-10,
+      "relative_l2": 4.201787320484022e-07,
+      "reference_norm": 0.00348305213265121,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__base-grad",
+      "max_abs": 3.7834979593753815e-10,
+      "relative_l2": 2.2868173530536244e-06,
+      "reference_norm": 0.00030311045702546835,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__fn-grad",
+      "max_abs": 6.139089236967266e-12,
+      "relative_l2": 4.863027314149056e-07,
+      "reference_norm": 0.0002005874994210899,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__scale-grad",
+      "max_abs": 8.731149137020111e-11,
+      "relative_l2": 3.9034494216212986e-07,
+      "reference_norm": 0.0002237392181996256,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__base-grad",
+      "max_abs": 1.1641532182693481e-10,
+      "relative_l2": 1.879506801474097e-07,
+      "reference_norm": 0.0008121241698972881,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__fn-grad",
+      "max_abs": 3.865352482534945e-12,
+      "relative_l2": 6.487892215863883e-07,
+      "reference_norm": 8.560517017031088e-05,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__scale-grad",
+      "max_abs": 8.242295734817162e-12,
+      "relative_l2": 2.583537253416608e-07,
+      "reference_norm": 3.1916893931338564e-05,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__down-grad",
+      "max_abs": 7.930793799459934e-10,
+      "relative_l2": 5.009469119865374e-07,
+      "reference_norm": 0.07310029864311218,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__gate-grad",
+      "max_abs": 5.966285243630409e-10,
+      "relative_l2": 5.023742043890608e-07,
+      "reference_norm": 0.07440651953220367,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__up-grad",
+      "max_abs": 6.111804395914078e-10,
+      "relative_l2": 5.044866140276787e-07,
+      "reference_norm": 0.07289733737707138,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__gate-grad",
+      "max_abs": 2.4374458007514477e-10,
+      "relative_l2": 6.997136742624087e-07,
+      "reference_norm": 0.00311539089307189,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__down-grad",
+      "max_abs": 1.2223608791828156e-09,
+      "relative_l2": 4.1927518058454455e-07,
+      "reference_norm": 0.08857186138629913,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__gate-grad",
+      "max_abs": 1.0477378964424133e-09,
+      "relative_l2": 4.3820041874471907e-07,
+      "reference_norm": 0.08471380919218063,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__up-grad",
+      "max_abs": 1.280568540096283e-09,
+      "relative_l2": 4.2462353078741993e-07,
+      "reference_norm": 0.08764339238405228,
+      "passed": true
+    },
+    {
+      "name": "s0-embedding.weight-update",
+      "max_abs": 5.5711716413497925e-06,
+      "relative_l2": 7.945661386534634e-08,
+      "reference_norm": 81.37165832519531,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__bias-update",
+      "max_abs": 1.4551915228366852e-10,
+      "relative_l2": 1.1714717070416933e-07,
+      "reference_norm": 0.00159924547187984,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__gate-update",
+      "max_abs": 8.25151801109314e-07,
+      "relative_l2": 4.577295447805109e-07,
+      "reference_norm": 1.8077512979507446,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__kv-update",
+      "max_abs": 1.601874828338623e-07,
+      "relative_l2": 8.91166254899094e-08,
+      "reference_norm": 1.8008437156677246,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__compress__norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 5.656707286834717,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__bias-update",
+      "max_abs": 1.6007106751203537e-09,
+      "relative_l2": 1.719118493141124e-06,
+      "reference_norm": 0.0011144500458613038,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__gate-update",
+      "max_abs": 1.7695128917694092e-08,
+      "relative_l2": 1.91451025970674e-08,
+      "reference_norm": 1.2512166500091553,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__kv-update",
+      "max_abs": 5.4016709327697754e-08,
+      "relative_l2": 4.621108393714904e-08,
+      "reference_norm": 1.262655258178711,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__compress__norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 3.9999964237213135,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__q_up-update",
+      "max_abs": 8.149072527885437e-08,
+      "relative_l2": 4.955076737446015e-08,
+      "reference_norm": 1.7958462238311768,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__indexer__weights-update",
+      "max_abs": 1.862645149230957e-09,
+      "relative_l2": 4.206487333897114e-09,
+      "reference_norm": 0.6082975268363953,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__out_a-update",
+      "max_abs": 3.1478703022003174e-07,
+      "relative_l2": 1.2457599132567325e-07,
+      "reference_norm": 2.5779027938842773,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__out_b-update",
+      "max_abs": 9.313225746154785e-09,
+      "relative_l2": 6.43549885683886e-09,
+      "reference_norm": 2.5487215518951416,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_down-update",
+      "max_abs": 1.825392246246338e-07,
+      "relative_l2": 1.1711485755406943e-07,
+      "reference_norm": 1.8013801574707031,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 8.000016212463379,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__q_up-update",
+      "max_abs": 1.016072928905487e-06,
+      "relative_l2": 4.006705596843985e-07,
+      "reference_norm": 2.5366506576538086,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__sink-update",
+      "max_abs": 1.4551915228366852e-11,
+      "relative_l2": 6.808589711910549e-08,
+      "reference_norm": 0.00028273658244870603,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__window_kv-update",
+      "max_abs": 2.2351741790771484e-08,
+      "relative_l2": 2.104479477808362e-08,
+      "reference_norm": 1.2622736692428589,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attention__window_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 5.656848430633545,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.attn_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 11.313678741455078,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.ffn_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 11.313572883605957,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__base-update",
+      "max_abs": 2.1674350136891007e-07,
+      "relative_l2": 5.418190501901387e-08,
+      "reference_norm": 7.9999918937683105,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__fn-update",
+      "max_abs": 1.4901161193847656e-08,
+      "relative_l2": 9.686540647779553e-08,
+      "reference_norm": 2.1923277378082275,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_attn__scale-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 0.017431769520044327,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__base-update",
+      "max_abs": 1.1053543857997283e-08,
+      "relative_l2": 2.5079999835778166e-09,
+      "reference_norm": 7.999990940093994,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__fn-update",
+      "max_abs": 1.3969838619232178e-08,
+      "relative_l2": 6.070050678850622e-08,
+      "reference_norm": 2.2232673168182373,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.hc_ffn__scale-update",
+      "max_abs": 3.725290298461914e-09,
+      "relative_l2": 2.2129340489379526e-07,
+      "reference_norm": 0.017352262511849403,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__down-update",
+      "max_abs": 8.23289155960083e-07,
+      "relative_l2": 1.5315425890020693e-07,
+      "reference_norm": 10.254950523376465,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__gate-update",
+      "max_abs": 9.55536961555481e-07,
+      "relative_l2": 1.7875209139907912e-07,
+      "reference_norm": 10.219198226928711,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__experts__up-update",
+      "max_abs": 4.760804586112499e-07,
+      "relative_l2": 1.2072722258937593e-07,
+      "reference_norm": 10.254660606384277,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__gate-update",
+      "max_abs": 2.3283064365386963e-09,
+      "relative_l2": 7.017767301588798e-09,
+      "reference_norm": 0.6580095887184143,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__down-update",
+      "max_abs": 8.307397365570068e-07,
+      "relative_l2": 3.209514773896383e-07,
+      "reference_norm": 3.621734619140625,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__gate-update",
+      "max_abs": 1.1920928955078125e-07,
+      "relative_l2": 4.1365434536392137e-08,
+      "reference_norm": 3.612251043319702,
+      "passed": true
+    },
+    {
+      "name": "s0-layers.0.p.moe__shared__up-update",
+      "max_abs": 3.6135315895080566e-07,
+      "relative_l2": 1.423178753577712e-07,
+      "reference_norm": 3.604830026626587,
+      "passed": true
+    },
+    {
+      "name": "s1-m0-boundary-grad",
+      "max_abs": 4.485627869144082e-09,
+      "relative_l2": 6.391336786704257e-06,
+      "reference_norm": 0.02253161370754242,
+      "passed": true
+    },
+    {
+      "name": "s1-m0-output",
+      "max_abs": 5.088746547698975e-06,
+      "relative_l2": 3.444334144425692e-06,
+      "reference_norm": 17.1961612701416,
+      "passed": true
+    },
+    {
+      "name": "s1-m1-boundary-grad",
+      "max_abs": 6.198206392582506e-10,
+      "relative_l2": 1.8997788332247187e-06,
+      "reference_norm": 0.01868814416229725,
+      "passed": true
+    },
+    {
+      "name": "s1-m1-output",
+      "max_abs": 5.42961061000824e-07,
+      "relative_l2": 5.682633967377136e-07,
+      "reference_norm": 13.068020820617676,
+      "passed": true
+    },
+    {
+      "name": "s1-global-loss",
+      "max_abs": 9.5367431640625e-07,
+      "relative_l2": 8.110866460342446e-08,
+      "reference_norm": 11.757983207702637,
+      "passed": true
+    },
+    {
+      "name": "s1-embedding.weight-grad",
+      "max_abs": 4.810863174498081e-08,
+      "relative_l2": 1.3288203451231794e-06,
+      "reference_norm": 0.3814273178577423,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__bias-grad",
+      "max_abs": 8.440110832452774e-10,
+      "relative_l2": 2.1271012302214372e-06,
+      "reference_norm": 0.0014089455362409353,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__gate-grad",
+      "max_abs": 4.954927135258913e-09,
+      "relative_l2": 1.4417132687611812e-06,
+      "reference_norm": 0.02527533285319805,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__kv-grad",
+      "max_abs": 1.3242242857813835e-08,
+      "relative_l2": 1.5859972674495433e-06,
+      "reference_norm": 0.10253732651472092,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__norm-grad",
+      "max_abs": 1.5425030142068863e-09,
+      "relative_l2": 1.8012012413438036e-06,
+      "reference_norm": 0.002157272305339575,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__bias-grad",
+      "max_abs": 4.388311936054379e-11,
+      "relative_l2": 2.795192532540464e-06,
+      "reference_norm": 3.84301929443609e-05,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__gate-grad",
+      "max_abs": 1.659827830735594e-10,
+      "relative_l2": 2.5268170223872523e-06,
+      "reference_norm": 0.0005025093560107052,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__kv-grad",
+      "max_abs": 5.893525667488575e-10,
+      "relative_l2": 2.0374360955124345e-06,
+      "reference_norm": 0.0026074338238686323,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__norm-grad",
+      "max_abs": 6.59383658785373e-11,
+      "relative_l2": 2.1991622379693337e-06,
+      "reference_norm": 4.601168620865792e-05,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__q_up-grad",
+      "max_abs": 2.6921043172478676e-10,
+      "relative_l2": 1.9745276625472994e-06,
+      "reference_norm": 0.002317203441634774,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__weights-grad",
+      "max_abs": 9.49512468650937e-10,
+      "relative_l2": 2.1189415236212878e-06,
+      "reference_norm": 0.001864439807832241,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__out_a-grad",
+      "max_abs": 2.1420419216156006e-08,
+      "relative_l2": 1.4946249128010096e-06,
+      "reference_norm": 0.2518500089645386,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__out_b-grad",
+      "max_abs": 2.3050233721733093e-08,
+      "relative_l2": 1.1946043131331718e-06,
+      "reference_norm": 0.2662578523159027,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_down-grad",
+      "max_abs": 2.514570951461792e-08,
+      "relative_l2": 1.974817604175396e-06,
+      "reference_norm": 0.13469450175762177,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_norm-grad",
+      "max_abs": 1.6880221664905548e-09,
+      "relative_l2": 1.6836572631003806e-06,
+      "reference_norm": 0.0025375664699822664,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_up-grad",
+      "max_abs": 1.0506482794880867e-08,
+      "relative_l2": 1.878356627281463e-06,
+      "reference_norm": 0.13569128513336182,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__sink-grad",
+      "max_abs": 2.0372681319713593e-10,
+      "relative_l2": 6.110871979420176e-07,
+      "reference_norm": 0.0004841235640924424,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__window_kv-grad",
+      "max_abs": 5.0873495638370514e-08,
+      "relative_l2": 1.361071751430384e-06,
+      "reference_norm": 0.25761574506759644,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__window_norm-grad",
+      "max_abs": 2.6193447411060333e-09,
+      "relative_l2": 1.1513226256800026e-06,
+      "reference_norm": 0.006377038545906544,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attn_norm-grad",
+      "max_abs": 2.3283064365386963e-09,
+      "relative_l2": 1.3362792306265114e-06,
+      "reference_norm": 0.006302598863840103,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.ffn_norm-grad",
+      "max_abs": 1.3787939678877592e-09,
+      "relative_l2": 1.4947908753960024e-06,
+      "reference_norm": 0.003039388218894601,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__base-grad",
+      "max_abs": 2.3283064365386963e-10,
+      "relative_l2": 8.35583099159685e-08,
+      "reference_norm": 0.0031447168439626694,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__fn-grad",
+      "max_abs": 1.6370904631912708e-11,
+      "relative_l2": 9.606923061055969e-07,
+      "reference_norm": 0.0002493852807674557,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__scale-grad",
+      "max_abs": 4.3655745685100555e-10,
+      "relative_l2": 8.954868427240621e-07,
+      "reference_norm": 0.00048756247269921005,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__base-grad",
+      "max_abs": 5.820766091346741e-10,
+      "relative_l2": 1.1844940169983672e-06,
+      "reference_norm": 0.000912535295356065,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__fn-grad",
+      "max_abs": 9.777068044058979e-12,
+      "relative_l2": 1.80130266514307e-06,
+      "reference_norm": 8.20494387880899e-05,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__scale-grad",
+      "max_abs": 4.001776687800884e-10,
+      "relative_l2": 4.024803282478865e-06,
+      "reference_norm": 9.9685370514635e-05,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__down-grad",
+      "max_abs": 4.401954356580973e-09,
+      "relative_l2": 1.5743802636287479e-06,
+      "reference_norm": 0.06673643738031387,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__gate-grad",
+      "max_abs": 3.878085408359766e-09,
+      "relative_l2": 1.5597299866908682e-06,
+      "reference_norm": 0.06874316185712814,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__up-grad",
+      "max_abs": 4.831235855817795e-09,
+      "relative_l2": 1.5758279454668791e-06,
+      "reference_norm": 0.06671545654535294,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__gate-grad",
+      "max_abs": 1.1204974725842476e-09,
+      "relative_l2": 2.1016517998426808e-06,
+      "reference_norm": 0.0032340458128601313,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__down-grad",
+      "max_abs": 6.693881005048752e-09,
+      "relative_l2": 1.3518758879192906e-06,
+      "reference_norm": 0.07608899474143982,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__gate-grad",
+      "max_abs": 5.73345459997654e-09,
+      "relative_l2": 1.4513995610644522e-06,
+      "reference_norm": 0.07350079715251923,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__up-grad",
+      "max_abs": 8.440110832452774e-09,
+      "relative_l2": 1.4325305860544518e-06,
+      "reference_norm": 0.07697649300098419,
+      "passed": true
+    },
+    {
+      "name": "s1-embedding.weight-update",
+      "max_abs": 5.5730342864990234e-06,
+      "relative_l2": 7.96810881694339e-08,
+      "reference_norm": 81.37161254882812,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__bias-update",
+      "max_abs": 4.2782630771398544e-09,
+      "relative_l2": 2.1174987957375425e-06,
+      "reference_norm": 0.0030278090853244066,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__gate-update",
+      "max_abs": 8.25151801109314e-07,
+      "relative_l2": 4.587031302257765e-07,
+      "reference_norm": 1.8078618049621582,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__kv-update",
+      "max_abs": 1.601874828338623e-07,
+      "relative_l2": 9.529108117551391e-08,
+      "reference_norm": 1.8008123636245728,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__compress__norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 5.656543254852295,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__bias-update",
+      "max_abs": 1.9354047253727913e-09,
+      "relative_l2": 1.6846762219028058e-06,
+      "reference_norm": 0.0021011412609368563,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__gate-update",
+      "max_abs": 1.7695128917694092e-08,
+      "relative_l2": 3.148372702258178e-08,
+      "reference_norm": 1.2513741254806519,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__kv-update",
+      "max_abs": 5.4016709327697754e-08,
+      "relative_l2": 5.081574272326231e-08,
+      "reference_norm": 1.2626385688781738,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__compress__norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 4.000046730041504,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__q_up-update",
+      "max_abs": 8.16071406006813e-08,
+      "relative_l2": 5.448601393642964e-08,
+      "reference_norm": 1.7958093881607056,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__indexer__weights-update",
+      "max_abs": 5.587935447692871e-09,
+      "relative_l2": 1.6755457607709946e-08,
+      "reference_norm": 0.6082949042320251,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__out_a-update",
+      "max_abs": 3.1478703022003174e-07,
+      "relative_l2": 1.2636645674021862e-07,
+      "reference_norm": 2.5777852535247803,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__out_b-update",
+      "max_abs": 5.21540641784668e-08,
+      "relative_l2": 2.783007025072048e-08,
+      "reference_norm": 2.5486056804656982,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_down-update",
+      "max_abs": 1.825392246246338e-07,
+      "relative_l2": 1.2062112836581608e-07,
+      "reference_norm": 1.8013509511947632,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 8.000022888183594,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__q_up-update",
+      "max_abs": 1.0170042514801025e-06,
+      "relative_l2": 4.0172341561449855e-07,
+      "reference_norm": 2.536738395690918,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__sink-update",
+      "max_abs": 4.3655745685100555e-11,
+      "relative_l2": 1.5469225363269548e-07,
+      "reference_norm": 0.00047575784265063703,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__window_kv-update",
+      "max_abs": 2.2351741790771484e-08,
+      "relative_l2": 2.7699796219319287e-08,
+      "reference_norm": 1.2623035907745361,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attention__window_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 5.656785011291504,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.attn_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 11.313639640808105,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.ffn_norm-update",
+      "max_abs": 0.0,
+      "relative_l2": 0.0,
+      "reference_norm": 11.313652038574219,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__base-update",
+      "max_abs": 3.0297087505459785e-07,
+      "relative_l2": 7.573761423406698e-08,
+      "reference_norm": 7.999983787536621,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__fn-update",
+      "max_abs": 2.2351741790771484e-08,
+      "relative_l2": 1.5062430010454548e-07,
+      "reference_norm": 2.192335844039917,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_attn__scale-update",
+      "max_abs": 1.862645149230957e-09,
+      "relative_l2": 1.1905016248203522e-07,
+      "reference_norm": 0.01749263145029545,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__base-update",
+      "max_abs": 1.8184437067247927e-08,
+      "relative_l2": 4.311180718083256e-09,
+      "reference_norm": 7.999985218048096,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__fn-update",
+      "max_abs": 1.4901161193847656e-08,
+      "relative_l2": 8.982863170362944e-08,
+      "reference_norm": 2.223257303237915,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.hc_ffn__scale-update",
+      "max_abs": 1.210719347000122e-08,
+      "relative_l2": 6.990941903805136e-07,
+      "reference_norm": 0.01736956275999546,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__down-update",
+      "max_abs": 8.23289155960083e-07,
+      "relative_l2": 1.5684668448070157e-07,
+      "reference_norm": 10.255277633666992,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__gate-update",
+      "max_abs": 9.55536961555481e-07,
+      "relative_l2": 1.8136273777226273e-07,
+      "reference_norm": 10.219557762145996,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__experts__up-update",
+      "max_abs": 4.771864041686058e-07,
+      "relative_l2": 1.2431805765423531e-07,
+      "reference_norm": 10.25497817993164,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__gate-update",
+      "max_abs": 1.4435499906539917e-08,
+      "relative_l2": 3.3943801476121947e-08,
+      "reference_norm": 0.6580780148506165,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__down-update",
+      "max_abs": 8.316710591316223e-07,
+      "relative_l2": 3.223162838965021e-07,
+      "reference_norm": 3.62172269821167,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__gate-update",
+      "max_abs": 1.1920928955078125e-07,
+      "relative_l2": 4.67447459899439e-08,
+      "reference_norm": 3.612321615219116,
+      "passed": true
+    },
+    {
+      "name": "s1-layers.0.p.moe__shared__up-update",
+      "max_abs": 3.6135315895080566e-07,
+      "relative_l2": 1.4397049394556048e-07,
+      "reference_norm": 3.604938268661499,
+      "passed": true
+    }
+  ],
+  "steps": [
+    {
+      "step": 0,
+      "loss": 11.810525894165039,
+      "serial_loss": 11.810525953769684,
+      "global_targets": 9555,
+      "global_tokens": 9565,
+      "communication": {
+        "spmd": {
+          "parameter_SUM_calls": 1,
+          "payload_bytes": 70217016,
+          "group_ranks": [
+            0,
+            1
+          ]
+        },
+        "dp": {
+          "group_ranks": [
+            0,
+            4
+          ],
+          "parameter_SUM_calls": 1,
+          "payload_bytes": 70217016
+        },
+        "order": [
+          "SPMD SUM",
+          "DP lane SUM"
+        ],
+        "averaging": false
+      },
+      "lifecycle": {
+        "trace": [
+          [
+            "F",
+            0,
+            [
+              0
+            ]
+          ],
+          [
+            "F",
+            1,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "B",
+            0,
+            [
+              1
+            ]
+          ],
+          [
+            "B",
+            1,
+            []
+          ]
+        ],
+        "peak_live": 2,
+        "unpaired_records": 0,
+        "pending_packets": 0
+      },
+      "routes": [
+        {
+          "micro": 0,
+          "KV_mismatch": 0,
+          "moe_mismatch": 0
+        },
+        {
+          "micro": 1,
+          "KV_mismatch": 0,
+          "moe_mismatch": 0
+        }
+      ],
+      "microbatches": [
+        {
+          "identity": [
+            0,
+            0
+          ],
+          "lengths": [
+            582,
+            58
+          ],
+          "shape": [
+            320,
+            4,
+            128
+          ],
+          "communication": {
+            "query": "row",
+            "input_rows": 320,
+            "output_rows": 320,
+            "window": {
+              "incoming_value_rows": 0,
+              "outgoing_value_rows": 7,
+              "row_width": 32,
+              "request_ids_sent": 0,
+              "request_ids_received": 7,
+              "count_vector_elements": 2,
+              "forward_values_tx_rx_bytes": 896,
+              "reverse_values_tx_rx_bytes": 896
+            },
+            "compression": [
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 320,
+                "projection_columns": 128,
+                "local_pool_columns": 16,
+                "local_pool_rows": 159,
+                "valid_KV": 159,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 159,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  320,
+                  320
+                ]
+              },
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 320,
+                "projection_columns": 64,
+                "local_pool_columns": 8,
+                "local_pool_rows": 159,
+                "valid_KV": 159,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 159,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  320,
+                  320
+                ]
+              }
+            ],
+            "parameter_allreduce_elements": 0,
+            "parameter_allreduce_tensors": 0,
+            "ratio": 4,
+            "SPMD_group_ranks": [
+              0,
+              1
+            ],
+            "parameter_allreduce_calls": 0
+          }
+        },
+        {
+          "identity": [
+            0,
+            1
+          ],
+          "lengths": [
+            475,
+            607
+          ],
+          "shape": [
+            541,
+            4,
+            128
+          ],
+          "communication": {
+            "query": "row",
+            "input_rows": 541,
+            "output_rows": 541,
+            "window": {
+              "incoming_value_rows": 0,
+              "outgoing_value_rows": 7,
+              "row_width": 32,
+              "request_ids_sent": 0,
+              "request_ids_received": 7,
+              "count_vector_elements": 2,
+              "forward_values_tx_rx_bytes": 896,
+              "reverse_values_tx_rx_bytes": 896
+            },
+            "compression": [
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 541,
+                "projection_columns": 128,
+                "local_pool_columns": 16,
+                "local_pool_rows": 269,
+                "valid_KV": 269,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 269,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  541,
+                  541
+                ]
+              },
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 541,
+                "projection_columns": 64,
+                "local_pool_columns": 8,
+                "local_pool_rows": 269,
+                "valid_KV": 269,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 269,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  541,
+                  541
+                ]
+              }
+            ],
+            "parameter_allreduce_elements": 0,
+            "parameter_allreduce_tensors": 0,
+            "ratio": 4,
+            "SPMD_group_ranks": [
+              0,
+              1
+            ],
+            "parameter_allreduce_calls": 0
+          }
+        }
+      ],
+      "peak_allocated_with_oracle": 9056480256
+    },
+    {
+      "step": 1,
+      "loss": 11.75798225402832,
+      "serial_loss": 11.757983267307281,
+      "global_targets": 9555,
+      "global_tokens": 9565,
+      "communication": {
+        "spmd": {
+          "parameter_SUM_calls": 1,
+          "payload_bytes": 70217016,
+          "group_ranks": [
+            0,
+            1
+          ]
+        },
+        "dp": {
+          "group_ranks": [
+            0,
+            4
+          ],
+          "parameter_SUM_calls": 1,
+          "payload_bytes": 70217016
+        },
+        "order": [
+          "SPMD SUM",
+          "DP lane SUM"
+        ],
+        "averaging": false
+      },
+      "lifecycle": {
+        "trace": [
+          [
+            "F",
+            0,
+            [
+              0
+            ]
+          ],
+          [
+            "F",
+            1,
+            [
+              0,
+              1
+            ]
+          ],
+          [
+            "B",
+            0,
+            [
+              1
+            ]
+          ],
+          [
+            "B",
+            1,
+            []
+          ]
+        ],
+        "peak_live": 2,
+        "unpaired_records": 0,
+        "pending_packets": 0
+      },
+      "routes": [
+        {
+          "micro": 0,
+          "KV_mismatch": 0,
+          "moe_mismatch": 0
+        },
+        {
+          "micro": 1,
+          "KV_mismatch": 0,
+          "moe_mismatch": 0
+        }
+      ],
+      "microbatches": [
+        {
+          "identity": [
+            1,
+            0
+          ],
+          "lengths": [
+            475,
+            607
+          ],
+          "shape": [
+            541,
+            4,
+            128
+          ],
+          "communication": {
+            "query": "row",
+            "input_rows": 541,
+            "output_rows": 541,
+            "window": {
+              "incoming_value_rows": 0,
+              "outgoing_value_rows": 7,
+              "row_width": 32,
+              "request_ids_sent": 0,
+              "request_ids_received": 7,
+              "count_vector_elements": 2,
+              "forward_values_tx_rx_bytes": 896,
+              "reverse_values_tx_rx_bytes": 896
+            },
+            "compression": [
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 541,
+                "projection_columns": 128,
+                "local_pool_columns": 16,
+                "local_pool_rows": 269,
+                "valid_KV": 269,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 269,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  541,
+                  541
+                ]
+              },
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 541,
+                "projection_columns": 64,
+                "local_pool_columns": 8,
+                "local_pool_rows": 269,
+                "valid_KV": 269,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 269,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  541,
+                  541
+                ]
+              }
+            ],
+            "parameter_allreduce_elements": 0,
+            "parameter_allreduce_tensors": 0,
+            "ratio": 4,
+            "SPMD_group_ranks": [
+              0,
+              1
+            ],
+            "parameter_allreduce_calls": 0
+          }
+        },
+        {
+          "identity": [
+            1,
+            1
+          ],
+          "lengths": [
+            582,
+            58
+          ],
+          "shape": [
+            320,
+            4,
+            128
+          ],
+          "communication": {
+            "query": "row",
+            "input_rows": 320,
+            "output_rows": 320,
+            "window": {
+              "incoming_value_rows": 0,
+              "outgoing_value_rows": 7,
+              "row_width": 32,
+              "request_ids_sent": 0,
+              "request_ids_received": 7,
+              "count_vector_elements": 2,
+              "forward_values_tx_rx_bytes": 896,
+              "reverse_values_tx_rx_bytes": 896
+            },
+            "compression": [
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 320,
+                "projection_columns": 128,
+                "local_pool_columns": 16,
+                "local_pool_rows": 159,
+                "valid_KV": 159,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 159,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  320,
+                  320
+                ]
+              },
+              {
+                "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+                "strategy": "feature",
+                "source_rows": 320,
+                "projection_columns": 64,
+                "local_pool_columns": 8,
+                "local_pool_rows": 159,
+                "valid_KV": 159,
+                "bank": "feature all-gather / reduce-scatter",
+                "source_protocol": "row->feature all-to-all + inverse",
+                "feature_norm_scalar_elements": 159,
+                "feature_norm_collectives": 2,
+                "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+                "source_counts": [
+                  320,
+                  320
+                ]
+              }
+            ],
+            "parameter_allreduce_elements": 0,
+            "parameter_allreduce_tensors": 0,
+            "ratio": 4,
+            "SPMD_group_ranks": [
+              0,
+              1
+            ],
+            "parameter_allreduce_calls": 0
+          }
+        }
+      ],
+      "peak_allocated_with_oracle": 9479775744
+    }
+  ],
+  "mapping": [
+    {
+      "rank": 0,
+      "dp": 0,
+      "stage": 0,
+      "spmd": 0,
+      "peer": 2,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 1,
+      "dp": 0,
+      "stage": 0,
+      "spmd": 1,
+      "peer": 3,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 2,
+      "dp": 0,
+      "stage": 1,
+      "spmd": 0,
+      "peer": 0,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 3,
+      "dp": 0,
+      "stage": 1,
+      "spmd": 1,
+      "peer": 1,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 4,
+      "dp": 1,
+      "stage": 0,
+      "spmd": 0,
+      "peer": 6,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 5,
+      "dp": 1,
+      "stage": 0,
+      "spmd": 1,
+      "peer": 7,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 6,
+      "dp": 1,
+      "stage": 1,
+      "spmd": 0,
+      "peer": 4,
+      "host": "cluster-node"
+    },
+    {
+      "rank": 7,
+      "dp": 1,
+      "stage": 1,
+      "spmd": 1,
+      "peer": 5,
+      "host": "cluster-node"
+    }
+  ],
+  "plan": {
+    "selected": {
+      "query": "row",
+      "attention_compression": "feature",
+      "indexer_compression": "feature",
+      "world": 2
+    },
+    "backend": "projected",
+    "ratio": 4,
+    "parameter_elements": 1006414,
+    "parameter_shapes": {
+      "p.attention__compress__bias": [
+        4,
+        64
+      ],
+      "p.attention__compress__gate": [
+        128,
+        64
+      ],
+      "p.attention__compress__kv": [
+        128,
+        64
+      ],
+      "p.attention__compress__norm": [
+        32
+      ],
+      "p.attention__indexer__compress__bias": [
+        4,
+        32
+      ],
+      "p.attention__indexer__compress__gate": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__kv": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__norm": [
+        16
+      ],
+      "p.attention__indexer__q_up": [
+        64,
+        128
+      ],
+      "p.attention__indexer__weights": [
+        128,
+        8
+      ],
+      "p.attention__out_a": [
+        2,
+        128,
+        64
+      ],
+      "p.attention__out_b": [
+        128,
+        128
+      ],
+      "p.attention__q_down": [
+        128,
+        64
+      ],
+      "p.attention__q_norm": [
+        64
+      ],
+      "p.attention__q_up": [
+        64,
+        256
+      ],
+      "p.attention__sink": [
+        8
+      ],
+      "p.attention__window_kv": [
+        128,
+        32
+      ],
+      "p.attention__window_norm": [
+        32
+      ],
+      "p.attn_norm": [
+        128
+      ],
+      "p.ffn_norm": [
+        128
+      ],
+      "p.hc_attn__base": [
+        24
+      ],
+      "p.hc_attn__fn": [
+        512,
+        24
+      ],
+      "p.hc_attn__scale": [
+        3
+      ],
+      "p.hc_ffn__base": [
+        24
+      ],
+      "p.hc_ffn__fn": [
+        512,
+        24
+      ],
+      "p.hc_ffn__scale": [
+        3
+      ],
+      "p.moe__experts__down": [
+        8,
+        256,
+        128
+      ],
+      "p.moe__experts__gate": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__experts__up": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__gate": [
+        128,
+        8
+      ],
+      "p.moe__shared__down": [
+        256,
+        128
+      ],
+      "p.moe__shared__gate": [
+        128,
+        256
+      ],
+      "p.moe__shared__up": [
+        128,
+        256
+      ]
+    },
+    "identity": {
+      "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+      "world": 2,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+      "kernel": "FP32 eager full-layer YaRN"
+    },
+    "flat_only": false,
+    "allowed": {
+      "attention": [
+        "flat",
+        "grouped",
+        "feature"
+      ],
+      "indexer": [
+        "flat",
+        "grouped",
+        "feature"
+      ]
+    },
+    "analysis": {
+      "relation": {
+        "kind": "bounded_offset",
+        "anchor": "ends",
+        "offset": [
+          -7,
+          0
+        ],
+        "expression": "ends[:, None, None] - (branches[None, :, None] + 1) * 4 + 1 + torch.arange(4, device=device)[None, None]",
+        "validity": "(pos[ends, None] >= (branches[None] + 1) * 4 - 1).expand(-1, -1)",
+        "assumptions": [
+          "anchor is a nonnegative token index",
+          "original validity mask retained",
+          "source clipping min=0"
+        ],
+        "propagation": "Compressor softmax/reduction only over window positions; no cross-output-row interaction",
+        "grouping_rule": "interval(anchor, ceil(total_source_rows/world_size))",
+        "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-dp-pp-source-v2-send-order/models/dsk_compress.py",
+        "supported_scope": "this affine indexed compressor; unsupported expressions reject grouping"
+      },
+      "projection": "pointwise kv/gate projection preserves source token/document identity; placed once on original row owner for every candidate",
+      "candidates": {
+        "attention": [
+          "flat",
+          "grouped",
+          "feature"
+        ],
+        "indexer": [
+          "flat",
+          "grouped",
+          "feature"
+        ]
+      },
+      "feature_obligations": [
+        "dimension divides stage SPMD width",
+        "each rotary pair local",
+        "use actual layer YaRN frequency and end_position-3",
+        "cross-feature RMS statistic and adjoint SUM"
+      ],
+      "query_domain": [
+        "row"
+      ],
+      "output": "replicated valid KV bank shared by all local consumers",
+      "indexer_source": "input detached; projection parameters remain differentiable"
+    },
+    "variables": [
+      "x_query_row",
+      "y_shared_metadata",
+      "y_parameter_update",
+      "x_attention_flat",
+      "z_attention_row_flat",
+      "y_attention_flat_bank",
+      "x_attention_grouped",
+      "z_attention_row_grouped",
+      "y_attention_grouped_bank",
+      "x_attention_feature",
+      "z_attention_row_feature",
+      "y_attention_feature_bank",
+      "x_indexer_flat",
+      "z_indexer_row_flat",
+      "y_indexer_flat_bank",
+      "x_indexer_grouped",
+      "z_indexer_row_grouped",
+      "y_indexer_grouped_bank",
+      "x_indexer_feature",
+      "z_indexer_row_feature",
+      "y_indexer_feature_bank"
+    ],
+    "selected_variables": [
+      "x_attention_feature",
+      "x_indexer_feature",
+      "x_query_row",
+      "y_attention_feature_bank",
+      "y_indexer_feature_bank",
+      "y_parameter_update",
+      "y_shared_metadata",
+      "z_attention_row_feature",
+      "z_indexer_row_feature"
+    ],
+    "costs": {
+      "x_query_row": 0.0,
+      "y_shared_metadata": 0.9683221578598022,
+      "y_parameter_update": 1.9188635349273682,
+      "x_attention_flat": 5.609169840812683,
+      "z_attention_row_flat": 0.0,
+      "y_attention_flat_bank": 0.9426213502883911,
+      "x_attention_grouped": 4.769213676452637,
+      "z_attention_row_grouped": 0.0,
+      "y_attention_grouped_bank": 0.946622371673584,
+      "x_attention_feature": 5.212045967578888,
+      "z_attention_row_feature": 0.0,
+      "y_attention_feature_bank": 0.3827139735221863,
+      "x_indexer_flat": 4.811856925487518,
+      "z_indexer_row_flat": 0.0,
+      "y_indexer_flat_bank": 0.9424164891242981,
+      "x_indexer_grouped": 4.667010188102722,
+      "z_indexer_row_grouped": 0.0,
+      "y_indexer_grouped_bank": 0.9436570405960083,
+      "x_indexer_feature": 4.972804486751556,
+      "z_indexer_row_feature": 0.0,
+      "y_indexer_feature_bank": 0.40731579065322876
+    },
+    "estimated_selected_scope_ms": 13.86206591129303,
+    "oracle": [
+      {
+        "attention": "flat",
+        "indexer": "flat",
+        "ms": 15.193250298500061
+      },
+      {
+        "attention": "flat",
+        "indexer": "grouped",
+        "ms": 15.049644112586975
+      },
+      {
+        "attention": "flat",
+        "indexer": "feature",
+        "ms": 14.81909716129303
+      },
+      {
+        "attention": "grouped",
+        "indexer": "flat",
+        "ms": 14.357295155525208
+      },
+      {
+        "attention": "grouped",
+        "indexer": "grouped",
+        "ms": 14.213688969612122
+      },
+      {
+        "attention": "grouped",
+        "indexer": "feature",
+        "ms": 13.983142018318176
+      },
+      {
+        "attention": "feature",
+        "indexer": "flat",
+        "ms": 14.236219048500061
+      },
+      {
+        "attention": "feature",
+        "indexer": "grouped",
+        "ms": 14.092612862586975
+      },
+      {
+        "attention": "feature",
+        "indexer": "feature",
+        "ms": 13.86206591129303
+      }
+    ],
+    "memory_bound_bytes": 5669349824,
+    "scope": "row-query projected compression choices; both chains choose jointly with fixed local query factors and shared banks/metadata. Noncompression decoder compute is candidate-invariant and excluded from cost; not whole-layer latency prediction.",
+    "limitations": "short empirical real-length calibration; bank cost subtracted from total and clamped nonnegative when noisy; no ranking guarantee. Old source backend profile incompatible."
+  },
+  "configuration": {
+    "vocab_size": 129280,
+    "width": 128,
+    "ratios": [
+      0,
+      0,
+      4,
+      128
+    ],
+    "heads": 8,
+    "head_dim": 32,
+    "query_rank": 64,
+    "index_heads": 8,
+    "index_dim": 16,
+    "rope_dim": 16,
+    "output_groups": 2,
+    "output_rank": 64,
+    "window": 8,
+    "top_k": 2,
+    "expert_width": 256,
+    "experts": 8,
+    "active_experts": 2,
+    "hash_layers": 3,
+    "hash_seed": 917031,
+    "hash_table_path": null,
+    "route_scale": 1.5,
+    "swiglu_limit": 10.0,
+    "hc_mult": 4,
+    "hc_sinkhorn_iters": 20,
+    "hc_eps": 1e-06,
+    "norm_eps": 1e-06,
+    "rope_theta": 10000,
+    "compress_rope_theta": 160000,
+    "original_seq_len": 65536,
+    "rope_factor": 16,
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "compute_dtype": "float32",
+    "kv_accumulation": "float32"
+  },
+  "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-dp-pp-source-v2-send-order",
+  "inputs": [
+    [
+      {
+        "lengths": [
+          582,
+          58
+        ],
+        "ids": [
+          "train:00006",
+          "train:00124"
+        ],
+        "sha256": "5183b7f63597c4d0214b9768e0e8d691f3126e787a5ea79641c2575d11996ad2"
+      },
+      {
+        "lengths": [
+          475,
+          607
+        ],
+        "ids": [
+          "train:00115",
+          "train:00129"
+        ],
+        "sha256": "d8d86a1e3c8461d3d95c8dde26f084589b8b7c663f52baca34e34e76660fd590"
+      }
+    ],
+    [
+      {
+        "lengths": [
+          836,
+          1593,
+          1114,
+          353
+        ],
+        "ids": [
+          "train:00003",
+          "train:00004",
+          "train:00008",
+          "train:00116"
+        ],
+        "sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+      },
+      {
+        "lengths": [
+          3889,
+          58
+        ],
+        "ids": [
+          "train:00002",
+          "train:00124"
+        ],
+        "sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+      }
+    ]
+  ],
+  "scope": "fixed DP2 PP2 SPMD2, independent two-step AdamW, per-stage world2 calibration on DP0 reused by corresponding DP1 stage"
+}

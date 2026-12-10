@@ -1,0 +1,65 @@
+{
+  "commit": "a6a1dae6efbf804c9944a0c2282b437deb4886d8",
+  "files": {
+    "COMMIT": {
+      "bytes": 41,
+      "sha256": "87a10ecb2cca9628157aa8deb31dd651bfeb4deeff67389f969a0b406cadb95d"
+    },
+    "LICENSE": {
+      "bytes": 11348,
+      "sha256": "760939b000194d04548ede6a857bbe735d1695d8422ec85955c8e2bd7f4b95c5"
+    },
+    "mamba_ssm/distributed/tensor_parallel.py": {
+      "bytes": 12008,
+      "sha256": "e4569c4fda74a801f4ad560cc9a8b5c046cd3273a5855267ed6eccf38109d8e0"
+    },
+    "mamba_ssm/distributed/distributed_utils.py": {
+      "bytes": 5825,
+      "sha256": "aa17326d15edb25b2cb95f4b61a432dfb85a3da3ed925338614303c7d52f9e74"
+    },
+    "mamba_ssm/utils/torch.py": {
+      "bytes": 676,
+      "sha256": "1c3132a1a747e914874e84b5f300ea80d0297faba6eb9256cb5ac4b3d6413c06"
+    },
+    "mamba_ssm/modules/mamba2.py": {
+      "bytes": 17479,
+      "sha256": "605e4439ff0baec8d8acaf4a191d9f0570eea9900065a065909124c472b08707"
+    },
+    "mamba_ssm/ops/triton/ssd_chunk_scan.py": {
+      "bytes": 105730,
+      "sha256": "7682388cedb83e62baaaf1fe7ec2295777b2a72ede2a384952650de08ddccd08"
+    },
+    "mamba_ssm/ops/triton/ssd_chunk_state.py": {
+      "bytes": 56873,
+      "sha256": "099d174e2125d8aedef648d81664118bbfbb6bfc701d4ac82dc908dd3dda4612"
+    },
+    "mamba_ssm/ops/triton/selective_state_update.py": {
+      "bytes": 11445,
+      "sha256": "b5162cb0c204e7226157839c16405f69a94620d4447f83fe8c58496285de2c69"
+    },
+    "mamba_ssm/ops/triton/k_activations.py": {
+      "bytes": 5169,
+      "sha256": "855725e832deac34fb5f1646d252fbb2d038e2d8fad14120f89092931b26147e"
+    },
+    "mamba_ssm/ops/triton/ssd_state_passing.py": {
+      "bytes": 16377,
+      "sha256": "615dc8c5a781db2b0fa34aa1fb848cc7c4355bbeed32fc39ec3361490e11e975"
+    },
+    "mamba_ssm/ops/triton/ssd_combined.py": {
+      "bytes": 54621,
+      "sha256": "0d7e7bc70682261a4914b842fdf56d9f3ea81f1abd919f9a8a65af83ab407a40"
+    },
+    "mamba_ssm/ops/triton/layernorm_gated.py": {
+      "bytes": 17763,
+      "sha256": "eb6252e247b90f1c8a75946efbc1a221e0c4da701b6757ddae49f3495cf7a42f"
+    },
+    "mamba_ssm/ops/triton/softplus.py": {
+      "bytes": 328,
+      "sha256": "addcf96f306dd2c9bf1c9ef9feda42381a6e55ad906dd92e220598fcfec7b508"
+    },
+    "mamba_ssm/ops/triton/ssd_bmm.py": {
+      "bytes": 13637,
+      "sha256": "2db3c55dd50ac8be8945c5ae3a283e6d1234eb239caa4d96d1dff3fbca86a367"
+    }
+  }
+}

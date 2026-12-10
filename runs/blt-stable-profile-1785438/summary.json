@@ -1,0 +1,302 @@
+{
+  "packs": [
+    {
+      "input": {
+        "path": "workloads/blt/manual_profile_holdout.json#new_measurement_1",
+        "lengths": [
+          2989
+        ],
+        "patch_counts": [
+          749
+        ],
+        "document_token_sha256": [
+          "01efbd9a6f653eb6d7f246ed118a19685513f055f96c9796332b764df4f4ebfe"
+        ],
+        "scope": "New heldout complete WikiText documents; fixed4 MANUAL patch semantic fixture; no entropy model/checkpoint/inference"
+      },
+      "results": [
+        {
+          "id": "flat-row-flat",
+          "aliases": [
+            "full",
+            "flat-only"
+          ],
+          "median_ms": 67.38076782226562,
+          "windows_ms": [
+            72.32105255126953,
+            67.19845581054688,
+            67.38076782226562
+          ],
+          "predicted_variable_ms": 46.41333315521479
+        },
+        {
+          "id": "flat-replicated-flat",
+          "aliases": [],
+          "median_ms": 55.611873626708984,
+          "windows_ms": [
+            54.49786376953125,
+            55.91621017456055,
+            55.611873626708984
+          ],
+          "predicted_variable_ms": 54.599963361397386
+        }
+      ],
+      "auto_slower_percent": 21.162556533438458
+    },
+    {
+      "input": {
+        "path": "workloads/blt/manual_profile_holdout.json#new_measurement_2",
+        "lengths": [
+          3899
+        ],
+        "patch_counts": [
+          976
+        ],
+        "document_token_sha256": [
+          "fc2fdc73909bedd4dd59976b97750228b5261d1fc81d984e94f961c998d551f2"
+        ],
+        "scope": "New heldout complete WikiText documents; fixed4 MANUAL patch semantic fixture; no entropy model/checkpoint/inference"
+      },
+      "results": [
+        {
+          "id": "flat-row-flat",
+          "aliases": [
+            "full",
+            "flat-only"
+          ],
+          "median_ms": 69.54203033447266,
+          "windows_ms": [
+            69.54203033447266,
+            68.42745971679688,
+            70.39246368408203
+          ],
+          "predicted_variable_ms": 46.41333315521479
+        },
+        {
+          "id": "flat-replicated-flat",
+          "aliases": [],
+          "median_ms": 54.770973205566406,
+          "windows_ms": [
+            59.109439849853516,
+            53.5825309753418,
+            54.770973205566406
+          ],
+          "predicted_variable_ms": 54.599963361397386
+        }
+      ],
+      "auto_slower_percent": 26.96876879194299
+    }
+  ],
+  "calibration_contexts": [
+    {
+      "choice": [
+        "flat",
+        "row",
+        "flat"
+      ],
+      "warm_full_ms": [
+        1185.6013452634215,
+        68.91479901969433,
+        70.41365513578057,
+        69.40648099407554
+      ],
+      "profile_full_ms": [
+        70.88698679581285,
+        71.64402538910508,
+        69.74550895392895,
+        70.5833388492465,
+        70.37660526111722
+      ],
+      "phase_samples": [
+        {
+          "encoder_cross": 5.573116708546877,
+          "global": 34.68057978898287,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.433076690882444
+        },
+        {
+          "encoder_cross": 5.550025962293148,
+          "global": 35.28601489961147,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.971260998398066
+        },
+        {
+          "encoder_cross": 5.457363091409206,
+          "global": 34.515755251049995,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.144040729850531
+        },
+        {
+          "encoder_cross": 5.639968439936638,
+          "global": 35.13262094929814,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.152881309390068
+        },
+        {
+          "encoder_cross": 5.388620775192976,
+          "global": 35.091159865260124,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.167361978441477
+        }
+      ]
+    },
+    {
+      "choice": [
+        "grouped",
+        "row",
+        "grouped"
+      ],
+      "warm_full_ms": [
+        336.4847060292959,
+        69.67670796439052,
+        70.14513900503516,
+        69.53843403607607
+      ],
+      "profile_full_ms": [
+        70.85599610581994,
+        70.3240530565381,
+        70.2676516957581,
+        73.01901979371905,
+        71.76375901326537
+      ],
+      "phase_samples": [
+        {
+          "encoder_cross": 6.347104907035828,
+          "global": 34.62712839245796,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.442648358643055
+        },
+        {
+          "encoder_cross": 5.939335096627474,
+          "global": 34.50844623148441,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.378827150911093
+        },
+        {
+          "encoder_cross": 5.932115949690342,
+          "global": 34.613149240612984,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.504468619823456
+        },
+        {
+          "encoder_cross": 7.256538141518831,
+          "global": 34.68112042173743,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.985110696405172
+        },
+        {
+          "encoder_cross": 5.880973767489195,
+          "global": 35.903699696063995,
+          "global_materialize": 0.0,
+          "decoder_cross": 6.524141412228346
+        }
+      ]
+    },
+    {
+      "choice": [
+        "flat",
+        "replicated",
+        "grouped"
+      ],
+      "warm_full_ms": [
+        85.70290030911565,
+        76.93753577768803,
+        76.65307866409421,
+        78.02716176956892
+      ],
+      "profile_full_ms": [
+        77.90553895756602,
+        79.97562037780881,
+        77.57038110867143,
+        78.3065790310502,
+        79.16053989902139
+      ],
+      "phase_samples": [
+        {
+          "encoder_cross": 5.492953583598137,
+          "global": 41.857486590743065,
+          "global_materialize": 1.8944158218801022,
+          "decoder_cross": 5.850083660334349
+        },
+        {
+          "encoder_cross": 5.755040794610977,
+          "global": 42.632353492081165,
+          "global_materialize": 1.9269981421530247,
+          "decoder_cross": 5.413421895354986
+        },
+        {
+          "encoder_cross": 5.557125434279442,
+          "global": 42.10383212193847,
+          "global_materialize": 1.476787030696869,
+          "decoder_cross": 5.241599399596453
+        },
+        {
+          "encoder_cross": 6.2578534707427025,
+          "global": 41.98184981942177,
+          "global_materialize": 1.2594112195074558,
+          "decoder_cross": 5.5539957247674465
+        },
+        {
+          "encoder_cross": 6.549482233822346,
+          "global": 42.376498226076365,
+          "global_materialize": 1.3406435027718544,
+          "decoder_cross": 5.918504670262337
+        }
+      ]
+    },
+    {
+      "choice": [
+        "grouped",
+        "replicated",
+        "flat"
+      ],
+      "warm_full_ms": [
+        82.74727780371904,
+        79.76289466023445,
+        78.02084228023887,
+        77.27219397202134
+      ],
+      "profile_full_ms": [
+        78.11800390481949,
+        82.33911776915193,
+        77.72540533915162,
+        78.45951290801167,
+        77.78722606599331
+      ],
+      "phase_samples": [
+        {
+          "encoder_cross": 6.207472179085016,
+          "global": 41.839304845780134,
+          "global_materialize": 1.8703262321650982,
+          "decoder_cross": 5.320331081748009
+        },
+        {
+          "encoder_cross": 7.329028565436602,
+          "global": 43.85340493172407,
+          "global_materialize": 4.155811853706837,
+          "decoder_cross": 5.127125885337591
+        },
+        {
+          "encoder_cross": 5.873234011232853,
+          "global": 42.035669554024935,
+          "global_materialize": 1.7008227296173573,
+          "decoder_cross": 5.179516971111298
+        },
+        {
+          "encoder_cross": 5.959236063063145,
+          "global": 42.258035857230425,
+          "global_materialize": 1.9034058786928654,
+          "decoder_cross": 5.15729608014226
+        },
+        {
+          "encoder_cross": 5.699269939213991,
+          "global": 41.979610454291105,
+          "global_materialize": 1.2721908278763294,
+          "decoder_cross": 5.3399913012981415
+        }
+      ]
+    }
+  ],
+  "scope": "No feedback/refit or additional GPU; manual fixed4 fixtures",
+  "recheck_order_limitation": "Two-candidate rotate/reverse formula cancels into fixed row-then-replicated order in recorded windows; calibration four-context orders do rotate. No rerun."
+}

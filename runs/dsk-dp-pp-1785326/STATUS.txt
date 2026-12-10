@@ -1,0 +1,14 @@
+FAIL retained: fixed DP2 x PP2 x SPMD2 mixed CSA4/HCA128.
+First job1785309 failed with unbatched PP opposing SEND cycle on long DP1 microbatches. Source v1 and original log retained.
+One authorized harness fix: stage0 computes/retains both F0/F1 records, but defers F1 transmission until B0 received/completed. Compute order F0,F1,B0,B1 remains; no overlap claim. No shared PP primitive/network change.
+Retry1785326 FAILED33s solely due to final numerical assertion after BOTH independent AdamW steps completed. No IB error/repeated network experiment.
+Actual mapping DP0 agent23 ranks0..3, DP1 agent33 ranks4..7. Stage groups[0,1],[2,3],[4,5],[6,7]; PP pairs[0,2],[1,3],[4,6],[5,7]; DP lanes[0,4],[1,5],[2,6],[3,7].
+Fresh world2 per-stage calibration on DP0, same config checked by DP1; CSA Feature/Feature, HCA Feature. No world4 costs relabeled.
+Each step four complete packs640/1082/3896/3947, step1 reverses each replica order. CE denominator9555, CSA KL denominator9565. HCA no Indexer/KL. Stage-local SPMD SUM then matching DP lane SUM, no averaging/global parameter SUM. AdamW once perstage/step, original eps1e-8 atol2e-5 rtol1e-3.
+Exact failed check rank2 s1-m0-output(logits): max_abs2.8938055e-5, relativeL2 4.12333e-6. Other output checks, all boundary gradients, all stage parameter gradients/updates and global losses pass. KV/top-k/MoE mismatch0. Do not label overall correctness PASS or infer cause as rounding without further evidence.
+Stage0 peak live records2 on both replicas, completed invocation core records cleared, pending packets0. Lifecycle/microbatch shapes and source group mappings recorded perrank.
+No same-state alignment or tolerance change. No-oracle continuation gated on all-rank PASS and therefore NOT EXECUTED. Prepared continuation cleanup not validated.
+Frozen retry source runs/dsk-dp-pp-source-v2-send-order/manifest.json; entry scripts/check_dsk_dp_pp.py.
+Reproduction command(record only, no additional rerun in this package):
+DSK_SNAPSHOT=$PWD/runs/dsk-dp-pp-source-v2-send-order sbatch runs/dsk-dp-pp-source-v2-send-order/scripts/check_dsk_dp_pp.sbatch
+All raw rank results, calibration requests/plans, summary and logs retained. Prior PP-only/DP-only and shared runtime unchanged. No active owned jobs/processes. One harness retry exhausted; stop here pending next scoped task.

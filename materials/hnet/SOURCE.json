@@ -1,0 +1,156 @@
+{
+  "repository": "goombalab/hnet",
+  "commit": "3673fe1217ebeb0d1438c7c71d58d32bdd190ec2",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/LICENSE",
+      "bytes": 1070,
+      "sha256": "78d0d86467c3d5e5844807b306611bbc0c8292c2c23cd1a95d6fd2e4c92e36f8"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/README.md",
+      "bytes": 3160,
+      "sha256": "dc2d3802a343cd1ae1f91b7440c29c1931e54a17d9d6eb29206f2096a5e1cd1e"
+    },
+    {
+      "path": "configs/hnet_1stage_L.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_1stage_L.json",
+      "bytes": 400,
+      "sha256": "f5c242cecc1c7eff0b0ff20e3c61c919830c6a997f18d9f04f6993bda462b7df"
+    },
+    {
+      "path": "configs/hnet_1stage_XL.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_1stage_XL.json",
+      "bytes": 400,
+      "sha256": "092d3913bb5d2525c5aabcb427493c30cc1dbb47d5842c9eaeec8e79f799d3f7"
+    },
+    {
+      "path": "configs/hnet_2stage_L.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_2stage_L.json",
+      "bytes": 444,
+      "sha256": "32f88f05b776470ccc41cc633689ac1e98bbd52493193fc2c053514d61c200be"
+    },
+    {
+      "path": "configs/hnet_2stage_XL.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_2stage_XL.json",
+      "bytes": 444,
+      "sha256": "65a73ca8bd67ff69725941cc807968002b767cfb0a7d30f296264999d91cd756"
+    },
+    {
+      "path": "configs/hnet_2stage_XL_chinese.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_2stage_XL_chinese.json",
+      "bytes": 444,
+      "sha256": "5de02be24c053843444f68b66e111df952d86462928ac918c24c22defdbace8a"
+    },
+    {
+      "path": "configs/hnet_2stage_XL_code.json",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/configs/hnet_2stage_XL_code.json",
+      "bytes": 444,
+      "sha256": "e5e132c4914e5d84131c2b31f91518980727fb1143149c581f9b1cb24272edb4"
+    },
+    {
+      "path": "hnet/__init__.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/__init__.py",
+      "bytes": 110,
+      "sha256": "751299a3b3031ff6798c9cc8907d7668506e6f97214550b1a4140bce7218bb58"
+    },
+    {
+      "path": "hnet/models/__init__.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/models/__init__.py",
+      "bytes": 138,
+      "sha256": "a1c440b60b78417b6eba187e76fc8eba38858a1924d57a54f919c976b44feae2"
+    },
+    {
+      "path": "hnet/models/config_hnet.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/models/config_hnet.py",
+      "bytes": 836,
+      "sha256": "9a330106a3011d13efcb98f50bb22ff4338855d07e317ce470220973d4ef3822"
+    },
+    {
+      "path": "hnet/models/hnet.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/models/hnet.py",
+      "bytes": 12965,
+      "sha256": "237b0295cf8270e1902aba5761f6ffe7ba137a5770f2d63a9f04209816f10433"
+    },
+    {
+      "path": "hnet/models/mixer_seq.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/models/mixer_seq.py",
+      "bytes": 5313,
+      "sha256": "0bc826c44945bca068cda527ad96b1a974fd834befc670fcddf261eb29f492d0"
+    },
+    {
+      "path": "hnet/modules/__init__.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/__init__.py",
+      "bytes": 107,
+      "sha256": "9fa36b91251f128dc6dad1d141c69925d79ce65b27186312e784f6016995e275"
+    },
+    {
+      "path": "hnet/modules/block.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/block.py",
+      "bytes": 4623,
+      "sha256": "1d86ab09763f5da358b9df5ff22d1afb5182c6cd7ac8ad76c452c84e83a24a4c"
+    },
+    {
+      "path": "hnet/modules/dc.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/dc.py",
+      "bytes": 11927,
+      "sha256": "b0a30a75245a0f6911a92a56e6be80a3725fc27aa859bd0e9905c239fe87bb38"
+    },
+    {
+      "path": "hnet/modules/isotropic.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/isotropic.py",
+      "bytes": 7000,
+      "sha256": "6a152c20cdd75df7397461543ca2203cb89d6ec1ee2751335acf1425b45dd4ff"
+    },
+    {
+      "path": "hnet/modules/mha.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/mha.py",
+      "bytes": 15506,
+      "sha256": "81b0b175797810388f35df969ddd7252b71a6e2ca8cada941149811daac37ed0"
+    },
+    {
+      "path": "hnet/modules/mlp.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/mlp.py",
+      "bytes": 988,
+      "sha256": "e53d752dea8318a326f3acb56ac15bbc4095b98d89fbf9b00ba76ee5678b16ab"
+    },
+    {
+      "path": "hnet/modules/rotary.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/rotary.py",
+      "bytes": 25636,
+      "sha256": "0e35cbfbe75a8991a9b6c238e474920e50b2e960ac6e36957be8233d84005c9a"
+    },
+    {
+      "path": "hnet/modules/utils.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/modules/utils.py",
+      "bytes": 777,
+      "sha256": "a87f57bc2f85d5e78749a20b3800cac802864021f95db9ed6b292c94a02f3f8c"
+    },
+    {
+      "path": "hnet/utils/__init__.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/utils/__init__.py",
+      "bytes": 91,
+      "sha256": "2abb2b91d0dcbbef8c27044f2975169e39bfc50c9d1078ae792864d5f3024c1c"
+    },
+    {
+      "path": "hnet/utils/tokenizers.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/utils/tokenizers.py",
+      "bytes": 995,
+      "sha256": "54cab079f23c0b8206b547768b05a9359e75b491b5be2ca83af278edcadcc471"
+    },
+    {
+      "path": "hnet/utils/train.py",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/hnet/utils/train.py",
+      "bytes": 3044,
+      "sha256": "83534fe9ddf769f78bac331fbb7aacd8a9412a30e2f5cdf180f4d25434c3d27e"
+    },
+    {
+      "path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/goombalab/hnet/3673fe1217ebeb0d1438c7c71d58d32bdd190ec2/pyproject.toml",
+      "bytes": 1012,
+      "sha256": "04e585b0590ae27fc023669a522e185b37728f30ba960856d7fbcb3b0d743532"
+    }
+  ]
+}

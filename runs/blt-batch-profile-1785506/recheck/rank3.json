@@ -1,0 +1,2054 @@
+{
+  "status": "PASS",
+  "rank": 3,
+  "world": 4,
+  "device": "NVIDIA A100-PCIE-40GB",
+  "binding": {
+    "profile_sha256": "900558ec9810ab1273a500caa3e6456d67bc092dd266a33619d1869a908dd9c4",
+    "configuration_sha256": "33bda9cc223cb36f66fddb2c41e06fc6cbe7f406d7a91d4dfca257bbe2ef1ef8",
+    "world": 4,
+    "precision": "float32",
+    "recipe": "blt-global6-eager-row-halo-or-replica-cross-v1-bucket-sum:block_queries-fullgraph-dynamic-v1",
+    "profile_job": 1785506
+  },
+  "source_provenance": {
+    "entry_sha256": "ad5ae94c45081a1abd87983505a37ac99f40b087ce1178d230da47172e7b63d9",
+    "runtime_sha256": "920cd641b1cbe222efcdd08d5725d82d09dad5af437ea0882b8f61cd51811deb"
+  },
+  "reports": [
+    {
+      "candidate": {
+        "id": "flat-replicated-flat",
+        "encoder": "flat",
+        "global_strategy": "replicated",
+        "decoder": "flat",
+        "predicted_ms": 26.824999367818236,
+        "factors": {
+          "encoder_x": 5.68786240182817,
+          "global_x": 13.564523658715189,
+          "global_decoder_z": 5.348135717213154,
+          "replica_y": 2.224477590061724
+        },
+        "shared_global_replica_materializations": 1,
+        "global_layer_source_fetches": 0,
+        "decoder_source_fetches": 0,
+        "decoder_reuses_global_replica": true,
+        "cross_output_to_row_conversions": 2,
+        "decoder_query_regroup_conversions": 1,
+        "memory_estimate_bytes": 6363500544
+      },
+      "aliases": [
+        "full",
+        "flat-only"
+      ],
+      "optimizer_steps": [
+        10
+      ],
+      "steps": [
+        {
+          "phase": "warmup",
+          "cycle": 0,
+          "pack": 0,
+          "local_ms": 9559.34388563037,
+          "max_rank_ms": 9562.24609375,
+          "loss": 5.639585018157959,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 284160,
+              "row_ids_bytes": 4440,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 383488
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 0,
+          "pack": 1,
+          "local_ms": 49.52418152242899,
+          "max_rank_ms": 49.52791976928711,
+          "loss": 5.269975662231445,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 374784,
+              "row_ids_bytes": 5856,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 499712
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 1,
+          "pack": 0,
+          "local_ms": 65.83697535097599,
+          "max_rank_ms": 65.83697509765625,
+          "loss": 4.923708438873291,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 284160,
+              "row_ids_bytes": 4440,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 383488
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 1,
+          "pack": 1,
+          "local_ms": 47.6612551137805,
+          "max_rank_ms": 47.6612548828125,
+          "loss": 4.681481838226318,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 374784,
+              "row_ids_bytes": 5856,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 499712
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 2,
+          "pack": 0,
+          "local_ms": 45.15035729855299,
+          "max_rank_ms": 45.17074966430664,
+          "loss": 4.396760940551758,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 284160,
+              "row_ids_bytes": 4440,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 383488
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 2,
+          "pack": 1,
+          "local_ms": 46.00076470524073,
+          "max_rank_ms": 46.2399787902832,
+          "loss": 4.213560104370117,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 374784,
+              "row_ids_bytes": 5856,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 499712
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 3,
+          "pack": 0,
+          "local_ms": 45.26428133249283,
+          "max_rank_ms": 45.2642822265625,
+          "loss": 4.007969856262207,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 284160,
+              "row_ids_bytes": 4440,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 383488
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 3,
+          "pack": 1,
+          "local_ms": 46.278501860797405,
+          "max_rank_ms": 46.313011169433594,
+          "loss": 3.8726444244384766,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 374784,
+              "row_ids_bytes": 5856,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 499712
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 4,
+          "pack": 0,
+          "local_ms": 45.242611318826675,
+          "max_rank_ms": 45.242610931396484,
+          "loss": 3.710359573364258,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 284160,
+              "row_ids_bytes": 4440,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 383488
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 4,
+          "pack": 1,
+          "local_ms": 46.721785329282284,
+          "max_rank_ms": 46.75356674194336,
+          "loss": 3.6019983291625977,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "global_strategy": "replicated",
+            "global_patch_gather": {
+              "forward_payload_bytes": 374784,
+              "row_ids_bytes": 5856,
+              "counts_bytes": 24,
+              "reverse_allreduce_tensor_bytes": 499712
+            },
+            "global_halo": null,
+            "global_layers": 6,
+            "global_halo_by_layer": null,
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "existing replicated latent, local read only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        }
+      ]
+    },
+    {
+      "candidate": {
+        "id": "flat-row-flat",
+        "encoder": "flat",
+        "global_strategy": "row",
+        "decoder": "flat",
+        "predicted_ms": 39.892362896353006,
+        "factors": {
+          "encoder_x": 5.68786240182817,
+          "global_x": 27.65441802330315,
+          "global_decoder_z": 6.550082471221685,
+          "replica_y": 0.0
+        },
+        "shared_global_replica_materializations": 0,
+        "global_layer_source_fetches": 6,
+        "decoder_source_fetches": 1,
+        "decoder_reuses_global_replica": false,
+        "cross_output_to_row_conversions": 2,
+        "decoder_query_regroup_conversions": 1,
+        "memory_estimate_bytes": 6363500544
+      },
+      "aliases": [],
+      "optimizer_steps": [
+        10
+      ],
+      "steps": [
+        {
+          "phase": "warmup",
+          "cycle": 0,
+          "pack": 0,
+          "local_ms": 63.46343271434307,
+          "max_rank_ms": 64.2975845336914,
+          "loss": 5.639585018157959,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 3384,
+              "forward_payload_bytes": 1732608,
+              "reverse_payload_bytes": 1732608,
+              "request_ids_bytes": 27072,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 0,
+          "pack": 1,
+          "local_ms": 62.24806606769562,
+          "max_rank_ms": 62.35392761230469,
+          "loss": 5.269975662231445,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 2,
+              "forward_payload_bytes": 1024,
+              "reverse_payload_bytes": 1024,
+              "request_ids_bytes": 16,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 4392,
+              "forward_payload_bytes": 2248704,
+              "reverse_payload_bytes": 2248704,
+              "request_ids_bytes": 35136,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 1,
+          "pack": 0,
+          "local_ms": 60.52151508629322,
+          "max_rank_ms": 60.60730743408203,
+          "loss": 4.923708438873291,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 3384,
+              "forward_payload_bytes": 1732608,
+              "reverse_payload_bytes": 1732608,
+              "request_ids_bytes": 27072,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "warmup",
+          "cycle": 1,
+          "pack": 1,
+          "local_ms": 60.34165807068348,
+          "max_rank_ms": 61.204586029052734,
+          "loss": 4.681481838226318,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 2,
+              "forward_payload_bytes": 1024,
+              "reverse_payload_bytes": 1024,
+              "request_ids_bytes": 16,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 4392,
+              "forward_payload_bytes": 2248704,
+              "reverse_payload_bytes": 2248704,
+              "request_ids_bytes": 35136,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 2,
+          "pack": 0,
+          "local_ms": 59.894065372645855,
+          "max_rank_ms": 60.01688003540039,
+          "loss": 4.396760940551758,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 3384,
+              "forward_payload_bytes": 1732608,
+              "reverse_payload_bytes": 1732608,
+              "request_ids_bytes": 27072,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 2,
+          "pack": 1,
+          "local_ms": 61.22496444731951,
+          "max_rank_ms": 61.28239822387695,
+          "loss": 4.213560104370117,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 2,
+              "forward_payload_bytes": 1024,
+              "reverse_payload_bytes": 1024,
+              "request_ids_bytes": 16,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 4392,
+              "forward_payload_bytes": 2248704,
+              "reverse_payload_bytes": 2248704,
+              "request_ids_bytes": 35136,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 3,
+          "pack": 0,
+          "local_ms": 59.58022549748421,
+          "max_rank_ms": 59.752220153808594,
+          "loss": 4.007969856262207,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 3384,
+              "forward_payload_bytes": 1732608,
+              "reverse_payload_bytes": 1732608,
+              "request_ids_bytes": 27072,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 3,
+          "pack": 1,
+          "local_ms": 61.57643627375364,
+          "max_rank_ms": 61.70098114013672,
+          "loss": 3.8726444244384766,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 2,
+              "forward_payload_bytes": 1024,
+              "reverse_payload_bytes": 1024,
+              "request_ids_bytes": 16,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 4392,
+              "forward_payload_bytes": 2248704,
+              "reverse_payload_bytes": 2248704,
+              "request_ids_bytes": 35136,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 4,
+          "pack": 0,
+          "local_ms": 59.502022340893745,
+          "max_rank_ms": 60.032588958740234,
+          "loss": 3.710359573364258,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 3384,
+              "forward_payload_bytes": 1732608,
+              "reverse_payload_bytes": 1732608,
+              "request_ids_bytes": 27072,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 564,
+                "forward_payload_bytes": 288768,
+                "reverse_payload_bytes": 288768,
+                "request_ids_bytes": 4512,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        },
+        {
+          "phase": "window",
+          "cycle": 4,
+          "pack": 1,
+          "local_ms": 60.422370210289955,
+          "max_rank_ms": 60.52736282348633,
+          "loss": 3.6019983291625977,
+          "stats": {
+            "encoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "decoder_halo": {
+              "remote_rows_requested": 63,
+              "forward_payload_bytes": 32256,
+              "reverse_payload_bytes": 32256,
+              "request_ids_bytes": 504,
+              "counts_bytes": 24
+            },
+            "next_label": {
+              "remote_rows_requested": 0,
+              "forward_payload_bytes": 0,
+              "reverse_payload_bytes": 0,
+              "request_ids_bytes": 0,
+              "counts_bytes": 24
+            },
+            "encoder_cross": {
+              "remote_rows_requested": 4,
+              "forward_payload_bytes": 2048,
+              "reverse_payload_bytes": 2048,
+              "request_ids_bytes": 32,
+              "counts_bytes": 48
+            },
+            "decoder_cross": {
+              "remote_rows_requested": 2,
+              "forward_payload_bytes": 1024,
+              "reverse_payload_bytes": 1024,
+              "request_ids_bytes": 16,
+              "counts_bytes": 72
+            },
+            "global_strategy": "row",
+            "global_patch_gather": null,
+            "global_halo": {
+              "remote_rows_requested": 4392,
+              "forward_payload_bytes": 2248704,
+              "reverse_payload_bytes": 2248704,
+              "request_ids_bytes": 35136,
+              "counts_bytes": 144
+            },
+            "global_layers": 6,
+            "global_halo_by_layer": [
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              },
+              {
+                "remote_rows_requested": 732,
+                "forward_payload_bytes": 374784,
+                "reverse_payload_bytes": 374784,
+                "request_ids_bytes": 5856,
+                "counts_bytes": 24
+              }
+            ],
+            "global_vjp_order": [
+              5,
+              4,
+              3,
+              2,
+              1,
+              0
+            ],
+            "decoder_source_policy": "deduplicated requested source only",
+            "final_parameter_allreduce_tensor_bytes": 7191040,
+            "parameter_sum_calls": 1,
+            "loss_allreduce_tensor_bytes": 4,
+            "token_allgather_bytes": 0,
+            "byte_activation_gather_bytes": 0
+          },
+          "compile_stats": {
+            "calls_captured": 120,
+            "unique_graphs": 1
+          }
+        }
+      ]
+    }
+  ],
+  "orders": [
+    {
+      "phase": "warmup",
+      "cycle": 0,
+      "ids": [
+        "flat-replicated-flat",
+        "flat-row-flat"
+      ]
+    },
+    {
+      "phase": "warmup",
+      "cycle": 1,
+      "ids": [
+        "flat-replicated-flat",
+        "flat-row-flat"
+      ]
+    },
+    {
+      "phase": "window",
+      "cycle": 2,
+      "ids": [
+        "flat-replicated-flat",
+        "flat-row-flat"
+      ]
+    },
+    {
+      "phase": "window",
+      "cycle": 3,
+      "ids": [
+        "flat-row-flat",
+        "flat-replicated-flat"
+      ]
+    },
+    {
+      "phase": "window",
+      "cycle": 4,
+      "ids": [
+        "flat-replicated-flat",
+        "flat-row-flat"
+      ]
+    }
+  ],
+  "seed": 991,
+  "warmup_cycles": 2,
+  "windows": 3,
+  "all_candidates_resident_peak_allocated_bytes": 220971520,
+  "packs": [
+    {
+      "path": "workloads/blt/manual_profile_holdout.json#new_measurement_1",
+      "lengths": [
+        2989
+      ],
+      "patch_counts": [
+        749
+      ],
+      "document_token_sha256": [
+        "01efbd9a6f653eb6d7f246ed118a19685513f055f96c9796332b764df4f4ebfe"
+      ],
+      "scope": "New heldout complete WikiText documents; fixed4 MANUAL patch semantic fixture; no entropy model/checkpoint/inference"
+    },
+    {
+      "path": "workloads/blt/manual_profile_holdout.json#new_measurement_2",
+      "lengths": [
+        3899
+      ],
+      "patch_counts": [
+        976
+      ],
+      "document_token_sha256": [
+        "fc2fdc73909bedd4dd59976b97750228b5261d1fc81d984e94f961c998d551f2"
+      ],
+      "scope": "New heldout complete WikiText documents; fixed4 MANUAL patch semantic fixture; no entropy model/checkpoint/inference"
+    }
+  ],
+  "scope": "Manual fixed4 semantic fixtures; unknown entropy checkpoint. Independent resident model/AdamW states, same seed and continuous update sequence. Metadata/comm/FB/SUM/AdamW timed; no oracle or phase profiler; no measurement feedback to calibration. Peak covers all resident states, not one candidate."
+}

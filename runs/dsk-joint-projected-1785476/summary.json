@@ -1,0 +1,20 @@
+{
+  "row": {
+    "calibration_profiled_full_feature_samples_ms": [
+      69.45913983508945,
+      69.64382994920015,
+      69.15329000912607
+    ],
+    "median_ms": 69.45913983508945,
+    "additive_factor_estimate_ms": 72.72632955573499
+  },
+  "replicated": {
+    "calibration_profiled_full_feature_samples_ms": [
+      117.3961900640279,
+      118.03290992975235,
+      118.02097014151514
+    ],
+    "median_ms": 118.02097014151514,
+    "additive_factor_estimate_ms": 125.3005601465702
+  }
+}

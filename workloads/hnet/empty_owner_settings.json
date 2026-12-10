@@ -1,0 +1,39 @@
+{
+  "source_root": "/opt/cfp-workspace/data/intro_motivation_20261027",
+  "encoding": "raw UTF-8 uint8; no BOS/EOS; document resets via offsets",
+  "selection": "Concatenate existing measurement_2048 and measurement_4096 complete docs in that declared order; no new data selection",
+  "settings": [
+    {
+      "name": "measurement_two_doc_empty_owner",
+      "split": "measurement",
+      "budget_bytes": 16384,
+      "bytes": 5065,
+      "document_indices": [
+        94,
+        2
+      ],
+      "document_ids": [
+        "train:00116",
+        "train:00003"
+      ],
+      "byte_lengths": [
+        1396,
+        3669
+      ],
+      "text_sha256": [
+        "5d2ee7c98d109ff625c4a9bcbc7bd11e25ac3e6448fded8defeb87572cd7ed53",
+        "cfe0a4d90fd5147b59a7a6d85134fbd1eff1605923b760b085ada568b92ce7a3"
+      ],
+      "source_rows": [
+        [
+          7132,
+          7149
+        ],
+        [
+          271,
+          287
+        ]
+      ]
+    }
+  ]
+}

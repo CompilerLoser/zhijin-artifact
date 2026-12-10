@@ -1,0 +1,583 @@
+2026-12-10 外部基线存活检查（非性能或 DSK 资格验证）
+远端根 R=/opt/cfp-workspace
+源码：R/src/cfp_next/experment/baselines/smoke/check.py、job.sh
+日志：R/logs/cfp-next-baselines-20261210/（本目录保留副本）
+运行：sbatch --output=$R/logs/cfp-next-baselines-20261210/job-%j.log $R/src/cfp_next/experment/baselines/smoke/job.sh
+脚本顺序 source env/activate_{alpa,autoparallel,megatron}.sh；
+Alpa: timeout 150 python check.py alpa
+其余: timeout 150 python -m torch.distributed.run --standalone --nproc-per-node=2 check.py FRAMEWORK
+每次运行应使用新的日志目录，避免覆盖此次证据。
+
+job 1784569: COMPLETED 0:0；三个子命令 exit=0。
+单节点 cluster-node，两卡，10分钟上限。
+Slurm原始时间 Submit 04:17:21、Start 04:17:22、End 04:18:52（服务器时间，未转换北京时间）。
+排队1秒，运行90秒。无活跃作业或后台句柄；未启动Ray。
+有效准备/检查约数分钟，远低于30分钟预算。
+共享df可用70G；未整目录du。此次隔离缓存88K，无下载/安装/升级。
+
+Alpa：
+envs/cfp-alpa，实际 import site-packages/alpa，1.0.0.dev0，jax/jaxlib 0.3.22。
+登记源码 src/upstream/alpa-06cb62f69b84e6607aa79d3692d5352c65ec8620；
+该源码副本无.git，commit依据目录及 env/alpa-native-ready.json，而非本轮git验证。
+两张GPU被JAX识别；sum(x*x)梯度全部2；
+真实 alpa.parallelize + ShardParallel + alpa.grad 成功，输出全部2。
+并未证明优化器选择了非复制策略，未检查DSK、完整训练或性能。
+
+AutoParallel：
+envs/cfp-autoparallel，torch 2.14.1+cu126，autoparallel 0.0.1。
+登记源码 src/upstream/autoparallel-d344afbd49fc877de0dc8bc1d6521b8b6e3e76ea（无.git）。
+真实NCCL两卡；AutoParallel.optimize_placement/apply_placement执行成功；
+输入/输出Shard(0)、权重Replicate；8x8线性层局部输出全1，权重梯度全8，两rank一致。
+运行产生CompiledFunctionBackward。没有用fake process group。
+成本模型警告默认8卡/节点与本平台不符；正式性能规划必须显式提供拓扑。
+未验证DSK动态索引、复杂层或正式性能。
+
+Megatron：
+env/activate_megatron.sh -> envs/cfp-nnscaler-a100，Torch 2.14.1+cu126；
+PYTHONPATH含 envs/cfp-megatron-c4220af3-site 与 src/upstream/megatron-lm-c4220af3。
+实际import来自上述源码；目录版本c4220af3（副本无.git，未声称核验完整commit）。
+initialize_model_parallel(TP=2)及copy_to_tensor_model_parallel_region实际前反向成功；
+先累积本地梯度2，再TP归约贡献2，断言最终梯度全4通过。
+缺absl.logging只是回退警告。CP attention、完整Megatron模型、DSK端口尚未验证。
+
+旧DSK材料位置（只定位，未审定当前论文语义）：
+R/src/cfp_next/prototype/experiments/layer_bench_20261028/
+  deepseek_autoparallel.py、deepseek_autoparallel_smoke.py
+  deepseek_jax_legacy.py、deepseek_jax_legacy_smoke.py、alpa_runtime.py
+  deepseek_layer_spec.py、deepseek_port_reference.py、deepseek_torch.py
+定点搜索该prototype及旧intro artifact未找到文件名含megatron的端口。
+下一步：按当前DSK参考链审查既有端口；Megatron需单独实现/验证CP接口。
+此次只证明框架小路径存活，不可作为Fig.1数据或DSK训练成功证据。
+
+第二包：DSK AutoParallel 压缩链准备
+代码 dsk_auto.py、dsk_snapshot.py、dsk_job.sh（远端同目录）。
+快照复制自主实现 models/dsk_compress.py，不修改主代码。
+语义：ratio=4；当前/前块两投影分支；每特征8位置softmax；
+4x2xD bias；RMSNorm eps=1e-6；末8维RoPE、theta=10000、位置end-3；
+每文档重置，仅完整块输出，无padding。
+Native先投影全token再按窗口gather，保留重复读取反向累加。
+串行oracle为快照reference的逐文档逐块循环（与native共享finish，因此不是独立验证RMS/RoPE公式）。
+输入是已有真实token文档通过固定sin映射得到的小宽度特征，不是预训练embedding。
+AutoParallel真实 optimize_placement/apply_placement；边界约束Replicate，
+内部选择待运行写入placement.txt；不声称已取得分片或性能结果。
+设计检查输出、输入梯度和kv/gate/bias/norm全部参数梯度。
+
+job 1784635 FAILED：运行31秒；原始时间04:22:49–04:23:20。
+失败点为筛选<=128 token后不足2篇完整文档，assert len(chosen)==2；
+尚未执行规划或前反向。dsk-1784635.log保留原始失败证据。
+仅修具体筛选限制为主实现采用的<=1024，保留真实完整文档边界。
+修改后未重提作业，遵守本包最多一个短作业。无后台句柄。
+下一步运行dsk_job.sh验证修正入口；后续遇框架API失败按实际trace处理。
+尚无DSK对齐结果，不开展grouped或性能比较。
+
+其他框架复用：
+Alpa旧deepseek_jax_legacy.py compress已有相同两分支/softmax/bias/RMS/RoPE；
+旧输出按n//4预留，必须明确过滤无效行才能对齐当前仅完整块口径。
+旧deepseek_port_reference.py是全层JAX oracle且写固定qualification目录，不宜直接运行，
+应仅复用数学定义并将新产物定向本包。
+AutoParallel旧deepseek_autoparallel.py主要替换MoE，压缩继承deepseek_torch.py。
+Megatron真实CP入口位于megatron/core/transformer/dot_product_attention.py，
+调用dot_product_attention_context_parallel模块和get_context_parallel_group；
+此包仅定位，未验证CP，也未假定CP可直接承接DSK压缩动态索引。
+
+第二包续跑完成（取代上文“待运行”状态）
+资源限制已澄清为同时最多一个短两卡作业，已顺序重试，无并发重复提交。
+1784640：31秒，规划/放置/前反向及输出比较完成，输入梯度为空。
+1784643：25秒，修复时在FakeTensor上下文操作真实输入触发assert。
+最终修复：input_fn在捕获上下文创建同形状requires_grad=True输入；
+实际运行使用真实文档token映射特征。未修改框架或环境。
+1784649 native 成功，38秒；1784655 index-packed准备版本成功，42秒。
+均已结束，无活跃作业/后台进程。
+文档indices=[1,13]、lengths=[582,882]，完整保留边界；
+token SHA256=c88c18e2ef499caf5590b3d516034780834ae93a8456e57eb8b22b6d2e86877c。
+两rank分别与串行oracle对齐，输出max_abs=5.44e-7，输入梯度4.77e-7；
+kv梯度max_abs=6.10e-5、relative=2.90e-7；
+gate/bias/norm均通过atol=3e-5、rtol=3e-4混合容差。
+注意kv绝对误差超过atol但相对项满足断言，并非统一绝对阈值通过。
+
+真实AutoParallel优化与apply发生，native placement全部Replicate。
+这是复制布局的框架端口语义证据，不是有效分片/通信性能证据。
+GROUPED=1版本仅准备“先按窗口访问索引去重打包，再投影与逆映射”的
+同数学同FP32内核政策路径。它仍为全局打包，尚无按文档组设备划分，
+不等同于论文完整Segment-shard，也不用于性能对比。输出/梯度与native同误差。
+索引与文档边界在捕获前固定；动态批次重新规划尚未验证。
+
+结果：
+R/cache/cfp-next-baselines-20261210/dsk-1784649/{result.json,placement.txt}
+R/cache/cfp-next-baselines-20261210/dsk-1784655/{result.json,placement.txt}
+本地native-1784649/与grouped-1784655/保留副本，所有失败日志均保留。
+重跑：sbatch --output=$R/logs/cfp-next-baselines-20261210/dsk-%j.log dsk_job.sh；
+打包版本加 --export=ALL,GROUPED=1。缓存目录自动带SLURM_JOB_ID。
+下一步：若接Fig.1，加入文档group轴及实际分片约束，核查对应通信与梯度；
+另以独立finish实现核验RMS/RoPE，避免当前oracle共享finish的验证盲点。
+本包无正式性能结果，无环境升级，无主目录改动。
+
+第三包：实际source分片边界与segment接口（2026-12-10）
+原GROUPED=1已重命名INDEX_PACKED=1 / index_packed；旧日志不改。
+论文group key是owner(block end)，不是文档。之前建议文档组不再沿用。
+
+AutoParallel native:
+1784667 两卡成功(34秒)；1784687 四卡成功。
+入口 SOURCE_SHARD=1；四卡 sbatch --gres=gpu:4 --export=ALL,SOURCE_SHARD=1,NPROC=4。
+输入连续Shard(0)，有效KV Replicate；所有rank局部输入梯度和全部参数梯度通过。
+真实规划/放置发生。两卡placement除source及相关边界外主要为Replicate；
+四卡记录两个all_gather_into_tensor调用（profiler不同层名称是同一通信，不能累加）。
+执行前删除用于oracle的完整x/xr，仅将本rank source切片传给框架；
+oracle仍先在每rank执行，不将oracle时间作为端口性能。
+没有通过预持全source替代框架通信；框架可选择gather到复制布局。
+结果native-shard-1784667/、native4-1784687/，原日志同目录。
+
+AutoParallel segment窄适配：
+SEGMENT=1,SOURCE_SHARD=1；分组键owner(block end)，显式segment轴，
+每段预留7行左halo，局部有效KV数pad到各段最大值，最后筛除padding。
+local_map约束segment轴Shard(0)，参数Replicate；使用原FP32投影/softmax/RMS/RoPE。
+1784669缓存文件竞态失败，改为rank独立编译缓存；
+1784672输出及输入梯度通过，参数只有局部贡献；
+1784679显式Partial梯度声明被框架拒绝：
+AssertionError: local_map in_grad_placements are not yet supported.
+1784683 加4个参数的显式all_reduce后两卡全部对齐。
+注意这4个all_reduce是手工窄适配，不是AutoParallel自动生成。
+输出max_abs=1.31e-6，输入梯度<=9.54e-7，参数relative<=4.98e-7。
+实际还有3个all_gather_into_tensor；尚未实现仅halo边界交换。
+索引打包仍走框架全局index lowering，不能声称通信优化已实现。
+1784683 result.json中的padding字段是旧通用文本，实际存在上述中间padding；
+当前源码已修正字段，保留原结果不篡改。
+实际collectives.json包含框架和NCCL重复层级，计数不能跨层相加。
+本包不做性能计时；profiler仅采通信种类，当前脚本有一次预调用供编译，
+正式性能入口需要单独处理warmup、预处理与运行范围。
+
+转Alpa同一小压缩链：
+dsk_alpa.py / alpa_dsk_job.sh；真实ShardParallel+ManualShardingOption，
+输入source行分片，KV复制，dX行分片，参数/梯度复制；自动搜索关闭。
+1784702 一维logical mesh触发旧Alpa shape[1] IndexError；改(2,1)。
+1784709 默认matmul精度数值未过；显式jax_default_matmul_precision=highest。
+1784712 两卡成功(14秒)；loss误差0，output max_abs=7.45e-7，
+四参数grad max_abs=[1.30e-4,1.14e-5,2.86e-6,3.81e-6]，dX=9.54e-7，
+所有叶通过rtol=3e-4/atol=3e-5。
+oracle是未分片的同一JAX图，验证分片前后等价，不宣称独立数学oracle；
+初始化与Torch不同，不将跨框架结果直接混比。
+alpa-1784712/{hlo.txt,result.json}保存实际分片HLO和结果。
+仅验证native手工边界，Alpa segment halo优化尚未实现。
+
+当前无活跃作业或后台句柄，所有作业顺序执行；未修改框架、主实现或环境。
+真实材料位于R/cache/cfp-next-baselines-20261210/dsk-JOB及alpa-dsk-JOB，
+日志位于R/logs/cfp-next-baselines-20261210；本地同目录保存必要副本。
+下一步：解决segment索引取数全量gather，优先研究框架显式halo通信lowering，
+保持owner(block end)与参数梯度归约口径；再验证4卡segment。
+当前证据支持框架端口正确性和具体API限制，不支持Fig.1速度/通信收益结论。
+
+第四包：真实halo端口与Alpa自动搜索（取代第三包相关缺口）
+AutoParallel HALO=1:
+1784726 两卡、1784730 四卡成功；均无source全量gather。
+原source按连续ceil(N/world)行切片；Halo autograd薄适配每rank向下一个rank
+发送最后7行、从上一个rank接收7行；rank0左halo零填，尾rank不足block零pad。
+反向反向发送halo梯度，源rank尾7行散加。只交换邻居，不调用CFP Runtime。
+逻辑输入[world,block+7,32]在segment轴Shard(0)，各rank只传本地[1,block+7,32]。
+AutoParallel/local_map执行相同FP32投影、mask softmax、RMSNorm/RoPE；
+group key=owner(block end)，KV行pad到max count，再过滤无效行并复制输出。
+框架生成KV汇聚；4个参数all_reduce和halo正反P2P由薄适配明确指定。
+halo、padding、框架执行、KV汇聚、反向、参数归约均在同一检查路径内。
+索引/长度静态元数据目前规划前构建；将来完整计时需明确计入批次预处理，
+当前不声称已提供完整性能测量入口。
+
+真实CPU/NCCL profiler:
+两卡KV payload [183,16]，四卡[92,16]；未出现source/halo packed的allgather。
+rank0记录1次NCCL KV allgather，函数层可能显示2次（编译/dispatch层事件），
+不能把不同层计数相加。halo每条邻接边每向7*32*4=896字节，
+正反各一次；四个参数归约大小为32x32、32x32、4x2x16、16个FP32。
+rank0记录send/recv与KV及参数通信，其他rank的正确性由各rank日志断言覆盖。
+两卡/四卡输出max_abs=1.31e-6；所有rank dX<=9.54e-7；
+四卡参数最大relative=5.33e-7，满足既定混合容差。
+这是框架内计算+允许的手工并行组织证据，不是自动发现grouping的证据。
+命令：
+sbatch --export=ALL,SOURCE_SHARD=1,SEGMENT=1,HALO=1 dsk_job.sh
+四卡增加 --gres=gpu:4，export再加NPROC=4，--output使用dsk-%j.log。
+目录halo2-1784726/、halo4-1784730/保留result/placement/collectives。
+
+Alpa native自动搜索：
+1784734 ManualShardingOption+auto被显式拒绝：
+NotImplementedError: hybrid auto sharding is unsupported。
+1784742 改force_batch_dim_to_mesh_dim=0且移除manual约束，
+旧XLA自动搜索对双轴Gather abort：
+auto_sharding.cc:883 operand_dim < rank (3 vs 3), Does not support this kind of Gather.
+未改框架，改为等价flat row-branch单轴Gather。
+1784743 自动搜索真实执行且全部输出/梯度对齐通过；最高FP32精度。
+实测input specs：4个参数Replicate，source Chunked(2)行分片；
+output specs：loss/KV Replicate，dX行分片；bias梯度特征分片，其余参数梯度复制。
+重组后全部梯度通过与未分片同图参考的对齐；不是Torch同初始化跨框架比较。
+重要限制：搜索器警告 Detect unexpected behaviors in the auto-sharding pass，
+源码auto_sharding.py:870触发条件objective > INFINITY_COST(1e13)。
+因此只能称“搜索执行并产出可运行同边界策略”，不能声称成本估计可靠、
+最优/正常可行策略或已获得强基线调优结果。需后续定位高惩罚项。
+虽然未能通过manual API强制KV复制，实际输出spec已确认为复制。
+alpa-auto-1784743/保存result.json、sharding.txt、hlo.txt。
+重跑：sbatch --export=ALL,ALPA_AUTO=1 --output=.../alpa-dsk-%j.log alpa_dsk_job.sh。
+仍无正式速度或完整decoder结论。
+
+已收到workloads/dsk/load.py的只读load_setting接口，
+后续measurement_default4096等设置可替换本包两文档fixture；
+本包为保留已通过证据未为接数据重跑。输入包来源和split声明以该目录为准。
+源码hash见source-current.sha256。无活跃作业或后台句柄；未升级环境。
+下一步：用统一setting接完整测量路径，计入批次元数据/重排；
+Alpa先排查自动搜索高惩罚项，Megatron CP仍待独立工作包。
+
+第五包完成：完整AutoParallel CSA层与不同消费者adjoint
+范围：ratio4、FP32、E8/top2、一层；mHC、window+compressed attention、
+Indexer/top-k/KL、hash-routed padded MoE均在完整层前反向。
+只读复用旧deepseek_autoparallel.DeepSeekAutoParallelLayer数学；
+无CFP Runtime导入。layer_auto.py / segment_layer.py / layer_job.sh为本包入口。
+完整层参数来自qualification/deepseek-port-reference配置，experts=8、
+active_experts=2、vocab_size=129280；随机初始化314，层入口随机激活seed71。
+使用原frequency/压缩RoPE配置，并非压缩小例的简化theta配置。
+
+必要消费者契约：
+1784766 halo、1784770 native，对各rank不同cotangent先显式all_reduce求和，
+再执行复制KV的框架反向；oracle使用各rank贡献总和。
+两个路径的输出、局部输入梯度、全部参数梯度均通过。
+该显式归约属于复制KV消费者接口成本，不可在未来测量中省略。
+此测试验证显式总和契约，不声称未归约的不同cotangent也自动正确。
+
+完整层小例：
+真实calibration文档1/13前31/37 token（短前缀，不冒称完整文档）。
+1784772 捕获失败(FakeTensor模式冲突)，将tokens/starts改显式输入后修复。
+1784774 native、1784781 segment：均36项输出/KL/dX/参数梯度检查通过。
+输入source Shard(0)，tokens/starts Replicate，output/KL/overflow Replicate。
+串行oracle为同初始化的eager padded完整层，沿用已核验数学，不是新独立数学实现。
+
+完整measurement：
+load_setting(.../workloads/dsk/settings.json,'measurement_default4096')；
+WikiText-2 measurement split完整文档，lengths=[836,1593,1114,353]，N=3896。
+1784786 native、1784790 segment全部36项通过，最大relative约9.98e-7；
+误差断言rtol=1e-3/atol=2e-5。此容差用于完整层而非旧压缩小例。
+1784786原result的document_indices=[1,13]为沿用旧元数据字段，不能当作
+measurement文档身份；实际由load_setting载入上述4篇。
+1784790 result已包含正确setting_identity(split/document_ids/hash)。
+两运行输入setting/长度/seed相同，真实身份以1784790及冻结settings为准。
+本地full-native-measurement-1784786/、full-segment-measurement-1784790/
+保存result与collectives；完整placement留在远端cache/layer-JOB/。
+
+segment实现边界：
+AutoParallel完整图内，用local_map固定压缩输入的行分片；
+注册薄custom_op halo及其伴随，实际只交换邻接7行，两个压缩分支均使用。
+local_map参数梯度需明确all_reduce：仅两压缩分支参数在全层backward后归约；
+其他参数梯度由AutoParallel放置/反向处理，检查未重复归约。
+KV padding/mask/有效行过滤均进入图，局部halo/P2P进入实际执行，
+无全source预复制替代压缩取数。
+完整层其余算子依然由规划器选择复制：trace存在source激活
+[1948,4,32]的allgather；不能声称整层没有source全量通信。
+压缩分支trace有局部halo输入[1948,32]、KV汇聚[487,16]和[487,8]。
+这是完整层可比较正确性端口，不是速度、通信收益或优化充分性结论。
+CPU profiler含编译/dispatch重复事件，正式计时尚未建设。
+
+重跑：
+sbatch --output=.../layer-%j.log layer_job.sh （小native）
+--export=ALL,LAYER_SEGMENT=1 （小segment）
+--export=ALL,SETTING=measurement_default4096 （measurement native）
+--export=ALL,SETTING=measurement_default4096,LAYER_SEGMENT=1 （measurement segment）
+每次独立cache/layer-JOB和rank编译缓存；最多一个作业。
+官方ratio4前块/当前块通道与旧参考当前/前块为参数置换约定差异；
+本包未加载官方checkpoint，不宣称布局逐项一致；未扩ratio128/HCA。
+
+Alpa有界诊断：
+1784794 ALPA_AUTO=1,ALPA_DIAG=1，真实执行仍通过。
+solver-diagnostic.json: objective=20000000008302.02，status=1；
+memory_budget=-1（未启用），high_nodes=[]；
+两条高惩罚转换边：edge1 14→16、edge68 39→41，各1e13。
+说明高目标来自边策略转换惩罚，而非显存预算或节点计算项。
+尚未把节点编号映射到确切HLO算子，不冒称已解释/修复根因。
+保留成本可靠性限制，不继续修改XLA或给Alpa性能结论。
+诊断只在本脚本包装solver回调读取已选成本，不修改环境文件。
+
+当前无活跃作业/后台句柄；source-current.sha256记录现源码。
+下一步可在同setting上建立完整训练step/计时入口并明确所有归约与预处理成本；
+若继续优化，先看完整层复制的非压缩路径，不先扩大测量矩阵。
+
+第六包完成：4卡行分片完整训练step、运行时成员与短计时
+入口train_step.py / train_job.sh / segment_dynamic.py（复用segment_layer.halo）。
+1784814因发现AutoParallel构造覆盖全局topology设置而主动取消；
+1784816显式cost_model=topo，完成全部检查与计时。无活跃作业/后台句柄。
+运行：sbatch --gres=gpu:4 --export=ALL,NPROC=4
+ --output=$R/logs/cfp-next-baselines-20261210/train-%j.log train_job.sh
+结果在R/cache/cfp-next-baselines-20261210/train-1784816/；
+本地train-1784816/保留result/topology/双方collectives，完整placement留远端。
+source-current.sha256覆盖当前入口版本。
+
+统一外部接口：
+x: Shard(0)，y/KL: Shard(0)，tokens/starts及overflow标量: Replicate。
+KL按local query行；loss=y.square().sum()/(N*hc*width)+KL.sum()/N。
+每rank只贡献局部loss，无重复平均或将局部均值当全局均值。
+AdamW lr=1e-4, betas=(.9,.999), eps=1e-8, weight_decay=.01, foreach=False。
+参数与输入梯度由真实布局处理；segment两压缩模块参数梯度显式求和。
+普通输入激活不作为优化器参数；核对的是局部输入梯度和AdamW参数更新。
+
+同一measurement_default4096、N=3896、4个完整文档：
+原lengths=[836,1593,1114,353]；
+反转lengths=[353,1114,1593,836]，对应tokens及层入口激活按文档一起重排。
+每路径连续两步更新，与相同初始状态、相同批次顺序的串行参考对照。
+每rank每批69项检查（输出/KL/dX、33个参数梯度及33个更新参数）全过，
+最大relative约9.98e-7，断言rtol=1e-3/atol=2e-5。
+真实文档身份/hash保留于result的setting_identity。
+
+运行时segment：
+位置由当前starts计算，owner(block end)、候选end、local ids、有效mask、
+pad及KV顺序均在图内计算；没有沿用捕获前固定成员数组。
+cap=ceil(source_block/4)+1；无效候选end=n+8，mask/attention排除无效KV。
+两次调用使用同一模型/计划、N及shape不变；
+native unique_graphs前后均1，加入segment后前后均2（累计计数）。
+反转没有新增编译图/重新规划；这只证明同shape文档顺序变化，
+不是任意变长shape无需重编译。容量按本包两排列共同token集合预定。
+
+拓扑：
+agent-34实际GPU0↔1、2↔3为PHB，其余GPU对SYS，无NVLink连接。
+通过AutoParallel(...,cost_model=NCCLTopoConfig(...))显式传入
+Ampere、num_nodes=1、gpus_per_node=4、无NVSwitch/CollNet；
+小4MiB allreduce探针3预热+5次，max-rank均时0.9763ms，
+观测bus bandwidth=6.444GB/s，双方采用同一配置。
+不再出现默认8卡警告。仍有明确模型限制：
+nccl_cost_model.py:488/1298硬编码NVLink intra latency，无法通过现有
+NCCLTopoConfig区分PHB/SYS的逐链路时延；单点带宽不构成PCIe全模型标定。
+因此不声称外部基线已充分调优或成本模型完全准确。
+
+短完整step计时（非正式论文结果）：
+每路径恢复同初态，2步预热，再3个交替顺序窗口、每窗2步（原/反序）。
+窗口外barrier/synchronize，窗末同步，汇报max-rank窗口平均step墙时。
+native(ms): 1604.001,1597.753,1609.021；median1604.001。
+segment(ms):1625.921,1631.770,1634.963；median1631.770。
+此配置segment约慢1.7%；native范围11.27ms、segment范围9.04ms；
+只有三个短窗口，不给置信区间或普遍速度结论。
+准备时间native84.22s、segment85.56s（捕获/求解/apply/初始化整体）；
+首次step分别2.193s/1.972s，反序调用1.626s/1.580s；
+首次step可能含剩余编译，未混入稳态窗口。
+
+计时包含：每步tokens/starts创建及H2D、局部输入clone、运行时分组元数据、
+halo/重排/pad、全层前反向、所有框架通信、显式压缩参数归约、AdamW及zero_grad。
+排除：磁盘加载、固定MoE容量统计、模型初始化、离线规划、编译和批次文档
+重排准备；文档反序batch事先构造，与通常数据管线相同。
+不是任意动态批次/数据加载全路径计时，不把上述排除项伪装成免费。
+
+通信实证在双方collectives.json：
+native仍有source大小[974,32]、[974,1,32]的allgather及参数归约；
+segment同样保留非压缩source通信，并增加/替换成KV[245,8]/[245,16]汇聚、
+两压缩分支halo发送、attention压缩halo反向和显式参数梯度归约。
+Indexer输入detach，故其halo没有source反向发送；其参数梯度仍参与归约。
+profiler另采一步，不混入计时；仅为通信种类/shape证据，不当互斥耗时分解。
+公共FP32数学、初始化、输入、内核选择政策、优化器和拓扑政策一致；
+两路径规划出的实际算子/通信布局允许不同，不能宣称compute时间完全相同。
+下一步若继续，以此可比较入口逐步统一较大配置；不扩大旧Alpa诊断或Megatron范围。
+
+第七包进行中（有界瓶颈定位，后续完成条目将覆盖活跃状态）
+1784829 单卡direct eager PyTorch，同数学/全局N3896/FP32/AdamW：
+三个窗口156.728、156.815、156.951ms/step。
+1784833 四卡CPU+CUDA profiler完成；原入口未调用最终torch.compile后端，
+native约7200 kernel launches、forward/backward CPU阶段892/852ms，
+optimizer约28ms；实际collective区间含等待，不能当纯传输或相加墙时。
+MoE容量1264，8E共10112槽位/7792实际路由，双方相同。
+发现明确入口差异：apply_placement默认_boxed_nop_preserve_node_meta，
+官方示例还调用torch.compile(...,backend=autoparallel_backend(...))。
+1784841补编译遭13.4GB Slurm host memory OOM；
+1784847以32CPU/约53.7GB和compile_threads=1重试，9分钟命令预算耗尽。
+缓存593MB，df共享空闲70GB，未扫整个huwf。
+作者已额外授权一次最长20分钟接续：
+当前job1784865运行中，复用cache/.../compiled-1784847的编译缓存，
+新结果目录cache/.../compiled-1784865，固定成本bw=6.580394667424912；
+日志logs/cfp-next-baselines-20261210/compiled-1784865.log。
+尚无通过检查的编译后step时间，不能把旧1.6秒当充分优化AP基线。
+
+第七包完成（覆盖上方“进行中”状态）：入口瓶颈已定位并修正
+1784865 COMPLETED，额外一次20分钟授权内完成；当前无GPU作业或训练后台句柄。
+所有失败/超时/旧性能证据保留，未改共享框架、内核、优化器或主实现。
+本包不接width128，不继续Alpa/Megatron。
+
+同数学/同全局工作量N=3896、FP32、E8/top2、相同padded MoE、
+AdamW foreach=False、相同原/反文档序列：
+1GPU direct eager PyTorch（1784829）：
+  156.728、156.815、156.951 ms/step；median156.815。
+4GPU原apply_placement直接执行（1784816/1784833）：
+  约1.6秒；1784833 native范围1532.882–1559.049ms，
+  segment1582.469–2247.392ms（保留明显离群，不挑最好窗口）。
+4GPU正式backend编译后（1784865）：
+  native66.211、66.878、66.416ms；median66.416；
+  segment71.471、70.031、69.940ms；median70.031。
+  segment约慢5.4%；只有3个2-step交替窗口，不作统计显著或普遍收益结论。
+单卡为eager而AP为compiled，不能把二者比值称为纯多卡扩展效率，
+更不与主线不同MoE/实现细节的数字计算speedup。
+
+主要发现：
+AutoParallel.apply_placement默认compiler_fn是_boxed_nop_preserve_node_meta；
+旧功能入口遗漏官方示例的torch.compile(parallel_mod,
+backend=autoparallel_backend(enable_ac=False))。
+因此此前CompiledFunction名称并不证明Inductor融合已启用。
+修正只在独占compiled_step.py加上述公共后端，native/segment同政策。
+旧1.6秒是未启用最终编译后端的功能执行结果，不可作充分优化外部基线。
+正式后端日志：框架native all_reduce14→1，segment15→1；
+segment额外压缩参数归约仍保留在完整step内。
+
+CPU+CUDA诊断（1784833，profiler另采一步，不混入timing）：
+rank0 native CPU阶段 forward892ms、backward852ms、optimizer28ms；
+约7232次cudaLaunchKernel（self CPU约100ms），
+CompiledFunction/Backward self CPU约740/590ms。
+segment约7212次launch，forward971ms、backward1065ms、optimizer27ms。
+这些区间跨autograd线程/嵌套范围，不可简单相加成独占墙时。
+真实NCCL kernel：native14次allreduce、5次allgather；
+segment23次allreduce、7次allgather、3次sendrecv（rank0）。
+NCCL设备区间native约214ms allreduce/202ms allgather，segment较长，
+其中可能包含rank等待和profiler扰动，不视为纯传输带宽或互斥耗时分解。
+少数普通CUDA大项：sgemm、reduction、逐元素、indexing backward；
+没有一个普通大算子解释1.6秒。单卡同样数学仅约157ms。
+MoE slot10112/实际route7792，约30%pad，双方共用，不单独解释差距。
+结论是未融合执行/CPU调度主导的明确入口问题；缺少最终编译已通过修正验证。
+profile.json里record_param_comms、step/*、Optimizer等是范围标记，
+不是独立CUDA kernel；不要与底层NCCL/kernel重复计费。
+
+修正后的正确性/复用：
+native和segment都通过原顺序、反转顺序的69项输出/KL/dX/梯度/AdamW参数检查。
+最大relative约5.06e-6，在原rtol=1e-3/atol=2e-5容差内。
+native unique_graphs两次均2；加入segment后两次均4（累计）；
+反序未新增编译图。无每步重复profile或重新编译。
+稳态scope仍包括动态成员/inputs、halo、通信、完整前反向、必要归约和AdamW，
+不包括磁盘加载/离线capacity/批次文档重排/编译；与第六包保持一致。
+
+准备代价/资源：
+1784841补编译host cgroup OOM(约13.4GB分配)，不是GPU显存OOM。
+1784847用32CPU/54976M、compile_threads=1，命令预算结束，保留593MB缓存。
+平台拒绝显式--mem请求；该失败提交没有job，随后用CPU配额获取内存。
+1784865仅一次额外接续，复用1784847编译缓存，固定同一成本bw=6.580394667424912。
+本次native planning82.82s、first step(含剩余编译)242.02s；
+segment planning79.84s、first step504.65s；这些不是从空缓存冷启动总时。
+编译后反序调用native128.7ms/segment82.3ms也不是稳态窗口统计。
+拓扑残留NVLink latency限制照旧，不宣称模型充分校准。
+
+复现修正入口：
+sbatch --gres=gpu:4 --cpus-per-task=32
+ --export=ALL,NPROC=4,TORCHINDUCTOR_COMPILE_THREADS=1,
+ FIXED_BW=6.580394667424912,
+ CACHE_BASE=$R/cache/cfp-next-baselines-20261210/compiled-1784847
+ --output=$R/logs/cfp-next-baselines-20261210/compiled-%j.log compiled_resume_job.sh
+上述export应写在同一参数内无空格；不因旧缓存存在就启动重复作业。
+compiled_resume_job.sh是作者本次明确授权的20分钟入口。
+本地compiled-1784865/保存result/progress/topology/collectives；
+direct-1784829/、profile-1784833/保存单卡及rank0诊断。
+远端profile-1784833/还有全部4rank的小summary JSON，无大型raw trace。
+下一步应从已修正compiled入口接续；本包到此交付，不追加优化或扫参。
+
+第七包结束存储核查：复用编译缓存compiled-1784847为1.9G，共享df空闲67G；只扫描本包该缓存，未扫整个huwf。1784865 COMPLETED 0:0，elapsed16m32s。无活跃句柄。
+
+第八包进行中：冻结配置、编译单卡与width128联动
+提交前快照：R/runs/cfp-next-baselines-20261210/package8-source-v1/，
+manifest.json记录必要入口/adapter/旧模型数学/配置与输入加载源文件hash。
+快照冻结后未编辑；作业从该路径执行。
+配置通过冻结的cfp/configuration.py research_wide生成，非手填少量维度。
+wide128配置hash=7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856。
+1784947：1GPU、16CPU、15分钟，当前运行到wide128首次编译。
+small32已完成编译后单卡更新检查，三窗口36.121、36.117、36.143ms/step；
+取代156.8ms eager作为更强单卡参照；原4卡AP66.4/70.0ms不支持相对这一
+强单卡参照的加速结论。保持不同系统/数学内核口径限制，不比较CFP speedup。
+
+第八包阶段更新：
+1784947在14:03结束(exit124命令预算)，small32编译单卡成功；wide128未完成首次编译。
+small32同3896全batch、1 A100、16CPU，69项*两顺序通过，最大relative4.65e-6。
+首次调用含编译522.11s，反序38.63ms，unique_graphs保持1。
+最终单卡窗口36.121/36.117/36.143ms；FP32、E8/top2、capacity1264。
+1784989 4A100/32CPU/54976M，18:13 FAILED1；native wide128通过两顺序69项，
+最大relative4.19e-6，unique_graphs保持2；planning83.43s，first含编译571.22s。
+native阶段窗口62.005/62.224ms，尚不是双方交替窗口结论。
+segment首次编译报Triton FileNotFoundError：
+compiled-1784847/triton/rank-0/DYKZQKRTXQ5U6ADUQLSY4UW4LEQ6QHIY5KNORZAMUJKHPGYKVEIQ/
+triton_per_fused_mul_relu_slice_sum_unsqueeze_268.ttir。
+结束后该文件及metadata引用全部存在；不能断定持久缓存损坏，未清缓存。
+1785027：使用同一冻结快照/four.sbatch、同一已有cache，sbatch --time=00:08:00，
+按授权warm后短作业范围接续一次。活跃句柄1785027，等待结果；不并发/不冷重建。
+日志package8-wide-warm-1785027.log；输出cache/.../package8-wide-1785027/。
+共享df可用63G，未扫描整个huwf。
+
+第八包有界交付（所有自身作业已结束）：
+1785027 TIMEOUT 8m22s（batch SIGTERM）；native再次通过，segment仍首次编译。
+native warm-cache规划84.65s、first调用184.46s，反序65.60ms；
+两阶段窗口61.998/62.295ms。已有缓存不意味着跨作业零编译/准备成本。
+本包未得到wide128 segment数值/稳态证据，也未得到wide128单卡compiled结果；
+不以small32单卡数值去算wide128加速，不把native阶段窗口当双方交替比较。
+初次1784989 segment读取失败的.ttir结束后已存在，具体原因未证实；
+没有删除/重建缓存，1785027用同一源码快照同一缓存8分钟短接续。
+原small32 native66.416/segment70.031ms负例仍保留，强单卡small32为36.121ms，
+因此该小配置AP不能声称相对compiled单卡加速；CFP/AP数学内核政策未齐，不比较CFP。
+
+可复现入口（R=/opt/cfp-workspace）：
+SNAP=$R/runs/cfp-next-baselines-20261210/package8-source-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/package8-single-%j.log $SNAP/single.sbatch $SNAP
+sbatch --output=$R/logs/cfp-next-baselines-20261210/package8-wide-%j.log $SNAP/four.sbatch $SNAP
+warm接续仅额外--time=00:08:00；当前不再提交。
+预提交manifest.json固定所有必要源码；local package8/保留相同源码与配置。
+small32配置SHA e9c965d18c9befae772fd8978f046acfd0e054a428a93a5c04842225581e6ce3；
+wide128配置SHA 7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856。
+旧DeepSeekAutoParallelLayer、torch2.14.1+cu126/AP0.0.1，FP32/TF32关闭；
+单卡直接torch.compile，AP torch.compile(autoparallel_backend(enable_ac=False))。
+全局batch3896（四文档836/1593/1114/353），4卡每卡974源行/输出行。
+FP32 E8/top2、padded MoE capacity1264，10112slots/7792routes，非CFP当前MoE实现。
+wide128使用冻结main research_wide完整配置，ratio4层；不声称HCA/完整LM已验证。
+AdamW foreach=False lr1e-4 betas(.9,.999) eps1e-8 wd.01；所有必要梯度求和计入。
+稳态计时包括动态tokens/starts、成员、halo/KV汇聚、前后向、AdamW；
+不包括磁盘加载、离线capacity/文档排列和编译。计时短窗口、仅诊断，不作正式性能图。
+缓存保留：cache/cfp-next-baselines-20261210/compiled-1784847（本次定点统计3.2G），
+package8-single-1784947（562M）；共享可用63G。未扫描整个huwf。
+原始证据local package8-single-1784947/、package8-wide-1784989/、package8-wide-1785027/。
+远端同名cache子目录保存结果/placement；日志在logs/cfp-next-baselines-20261210/。
+活跃job/PID/本地exec句柄：无。
+下一步若另行推进：只从保留缓存恢复wide128 segment和单卡wide128，避免重复native规划；
+先明确Triton缓存读取失败是否可重现，再补同配置两路径交替窗口。不得据本包缺口推导速度结论。
+
+Fig.4独立子图包完成：1785047 COMPLETED0:0；四策略、两个真实完整文档pack、
+空组供源检查全通过，最大relative1.87e-6。W32/D16/RoPE8 FP32同核，复制参数/AdamW。
+3896token中位ms Replicate7.126/Feature9.407/Flat7.135/Segment8.620；
+8013token 7.236/9.567/7.279/8.823。保留feature/segment更慢负例。
+独占fig4_compression/STATUS.txt有边界/真实feature计算、源码、通信账、口径限制和复现。
+源码提交前冻结runs/cfp-next-baselines-20261210/fig4-source-v1；无活跃句柄。
+
+Fig.4投影后版本完成：1785058 COMPLETED0:0，32cases四rank全通过，最大relative9.79e-7。
+独占fig4_compression/projected/；四策略共同row-owner投影/VJP，Feature真实row→feature
+all-to-all，参数SUM/AdamW一致；W32/D16及W128/D32、两真实4K/8K packs。
+Feature约8.05–8.27ms仍慢于Flat约7.03–7.17ms，保留负例；完整通信账和口径见该STATUS。
+原版本保留。无活跃句柄，不继续AP编译或宽度扫描。
+
+局部compile包结束：fig4_compression/local_compiled/STATUS.txt记录。
+1785068/1785075均4K通过、连续8K输出逐元素FAIL；禁FMA未修复，阈值不变。
+1785088诊断同状态eager仍4元素超阈值，同状态compiled serial全部输出/dX/梯度/更新通过。
+诊断不替代连续轨迹FAIL；eager默认，compile只留kernel入口与4K诊断时间。
+1785083诊断optimizer状态复用错误已标记并由1785088深拷贝修正；原证据保留。
+无活跃作业，不继续编译链。
+
+HCA128独立参考/分布式子图完成：1785096 COMPLETED0:0，24s，无活跃句柄。
+hca128/hca.py提供project/pool/reference/metadata；W128/D32/RoPE16，官方theta160000+YaRN，
+单块128、value/gate各D、ape128xD，绝非ratio4常数替换。
+Flat/Segment对两个既有完整pack、58-token短文档/尾部/空组供源的全部梯度及AdamW通过，
+最大relative3.91e-7。官方固定源码/许可、参数映射与原始结果见hca128/STATUS.txt。
+未接全LM/Indexer/AP，不修改主线。
+
+Megatron native CP核查收口：1785111 FAILED1/66s，原生DotProductAttention CP2
+真实前后向/collective已执行，但对独立因果参考数值assert失败，relative约1.33/1.58。
+不登记CP训练可用、不以此前TP smoke替代；原日志未携带首失败指标名，保留这一缺口。
+TE2.20.2/einops0.8.2存在、flash-attn缺；纯Torch原生CP不要求FA，TE fused/packed未测。
+megatron_cp/STATUS.txt记录源码接口/依赖/DSK适配缺口及未运行的下一诊断入口。
+仅指定fig4-local-compiled-1785068 cache统计218M；未扫根。无活跃句柄。
+
+Megatron CP布局诊断1785129 COMPLETED0:0/55s：pg=None局部数学全通过；原样CP2仅dK失败，
+实际_dk_i stride[1,512,512,32]非连续；隔离副本只在reduce-scatter输入加contiguous后全部通过，
+最大relative1.53e-7。每rank真实8all-gather/4reduce-scatter，原失败保留，上游未改。
+megatron_cp/LAYOUT_STATUS.txt与result-1785129/记录；这是明确修正版本的支持证据，
+不称未修改Megatron通过，不扩TE/DSK。无活跃句柄。
+
+TE packed CP2核查1785142收口：进程正常保存诊断exit0，能力passed=false。
+当前A100/TE2.20.2/cuDNN9.27对BF16 THD CP2选择NoBackend（fused要求sm90+、FA缺、unfused不支持CP）。
+没有TE attention/VJP通过证据，不安装/换布局绕过；megatron_cp/TE_PACKED_STATUS.txt含准确错误与契约。
+无活跃句柄。
+
+Megatron fallback1785150完成：带文档mask和均分通信补齐的native CP修正版，
+真实Q3896/KV28和Q8013/KV60，HCA128 block-end因果可见性，全部output/dQ/dK/dV通过，
+padding和无可见KV query零梯度/零输出通过。不是TE packed或完整DSK。
+megatron_cp/INDEX.txt统一原样失败、contiguous修正、TE阻塞和此fallback能力，避免重复核查。
+无活跃句柄。
+
+四策略通信账CPU整理完成，无新GPU job：fig4_compression/projected/communication_1785058/。
+W128/D32/N3896原1785058逐rank记录足够，恢复全部dtype/shape/send-recv splits并校验守恒。
+Flat→Segment源前反向净少8192B，但加4collectives/rank和额外counts主机取值；
+计入输出/metadata后A2A逻辑远端净省7632B。参数SUM相同，wire traffic保持unknown。
+保留负时间数据，不与主线replicated-KV边界混比；无活跃句柄。

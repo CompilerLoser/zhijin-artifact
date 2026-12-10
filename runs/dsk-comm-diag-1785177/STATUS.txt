@@ -1,0 +1,14 @@
+DIAGNOSTIC COMPLETE, not PP16 validation.
+Job1785177 COMPLETED allocation1m57s; 2nodes8GPU, 5min limit.
+Actual nodes agent49(ranks0..3) / agent149(ranks4..7), A100-PCIE-40GB.
+Original agent23/49 unavailable together at precheck; normal unpinned scheduling used. This is NOT reproduction on original stage0 topology.
+Default: exit0, all8 PASS. int64 counts All-to-All; tiny variable payload 7..9 float elements/rank including zero splits; exact paired inverse; all-reduced sum squares204 and RMS sqrt(25.5). Logs confirm network IB, mlx5_0..3 RoCE, OOB eth0. No model/data/optimizer.
+Socket: subprocess-only NCCL_IB_DISABLE=1, actual network Socket, auto-selected eth0 and enp194/enp226 interfaces. 0 PASS; connection attempts to29.27.186.183 and29.27.110.2 timed out. Outer100sec timeout exit124; process group50sec timeout did not terminate connection initialization first.
+After each srun only batch/extern remained, no next transport launched with previous step active; allocation terminal. No shared environment/system changes or installs.
+Conclusion: default IB is usable for these primitives on49/149 in this run. Original4node/multiple-group failure remains unresolved; no evidence of physical NIC damage. Socket auto-interface path is NOT a validated fallback. No training/performance or PP16 correctness claim, no additional allocation.
+Source: runs/dsk-comm-diag-source-v1/manifest.json.
+Command from remote experiment root:
+DIAG_SCRIPT=$PWD/runs/dsk-comm-diag-source-v1/dsk_comm_diag.py sbatch runs/dsk-comm-diag-source-v1/dsk_comm_diag.sbatch
+Evidence: default/rank*.json, socket/rank*-start.json, per-rank nccl logs, process.log, steps-after.txt, exits.txt, nodes.txt.
+Next only if authorized: isolate original topology or multi-group condition; no16GPU training resubmitted.
+Active owned jobs/processes: none.

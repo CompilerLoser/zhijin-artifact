@@ -1,0 +1,32 @@
+CPU-only domain revision PASS; no new GPU job. Original1785198 results/snapshot untouched.
+Active entry: scripts/train_blt_research.py; frozen runnable source-v2 and plans-v2.
+Removed token/membership hash whitelist. Importer still checks an optional supplied
+hash for file integrity; no comparison with a permitted-document list.
+Structure: complete BOS1/byte+4/EOS2 documents; positive integer patches, first1,
+sum N+1; encoder/decoder mapping and causal displacement; independent doc reset.
+Shape domain: total tokens<=176, per-doc<=96, total patches<=46, docs<=2.
+Any legal text/threshold/membership in this domain can run. Only over-domain
+shapes require matching budget/profile changes. Numerical evidence remains the
+original fixtures; same-domain acceptance does not mean each input was tested.
+Memory estimate:256MiB/rank (about5x observed53.6MB allocated),512MiB budget;
+conservative research allowance for membership-dependent gathers, not a proof.
+Original profile envelopes retained as provenance, profile costs unchanged.
+
+Plan binding: explicit recipe blt-global6-eager-row-halo-or-replica-cross-v1-bucket-sum,
+config/world/precision and original1785175 profile identity. Source hashes are
+recorded only; path/log-only edits do not require recalibration. Kernel/communication,
+layout conversion, VJP order or reduction changes require new recipe identity.
+Full/flat-only CPU enumeration still PASS with unchanged selections and objectives.
+
+CPU result: threshold1.5 variant accepted:81tokens/19patches versus default23.
+Variant retains official trace entropy and unknown checkpoint; label explicitly
+threshold-variant semantic fixture. Different valid byte content accepted structurally;
+invalid firstpatch and over-domain3doc pack rejected. No numerical GPU claim for variant.
+Files: threshold_variant.json, result.json, check.py.
+Reproduce CPU:
+  export BLT_SNAPSHOT="$PWD/runs/blt-training-source-v2"
+  export PYTHONPATH="$BLT_SNAPSHOT:$PWD" PYTHONDONTWRITEBYTECODE=1
+  /opt/cfp-workspace/envs/cfp-reference/bin/python scripts/train_blt_research.py --prepare
+  /opt/cfp-workspace/envs/cfp-reference/bin/python runs/blt-training-domain-cpu/check.py
+Future launcher scripts/train_blt_research.sbatch uses source-v2/plans-v2; not submitted
+in this package. No model/global6/AdamW eps or runtime math changes. No active handles.

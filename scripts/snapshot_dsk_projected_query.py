@@ -1,0 +1,15 @@
+from pathlib import Path
+import shutil,hashlib,sys,json
+root=Path(__file__).resolve().parents[1];dest=root/'runs'/('dsk-projected-query-source-'+sys.argv[1]);dest.mkdir()
+files=['cfp/runtime/dsk_ordered_bank.py','cfp/runtime/dsk_projected_replicated.py','scripts/check_dsk_projected_query.py','scripts/check_dsk_projected_query.sbatch','scripts/dsk_projected_query_profile.py','scripts/snapshot_dsk_projected_query.py','cfp/configuration.py','cfp/analysis.py','cfp/dsk_projected_analysis.py','cfp/dsk_projected_planner.py',
+ 'cfp/runtime/transport.py','cfp/runtime/executor.py','cfp/runtime/dsk_lm.py','cfp/runtime/dsk_projected.py',
+ 'scripts/check_dsk_projected.py','scripts/dsk_projected_profile.py','scripts/snapshot_dsk_projected.py','scripts/check_dsk_projected.sbatch',
+ 'scripts/bench_dsk_local.py','scripts/check_dsk_lm.py','workloads/dsk/load.py']
+files += [str(p.relative_to(root)) for p in (root/'models').glob('dsk_*.py')]
+for f in files:
+ p=dest/f;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(root/f,p)
+for d in ['models','cfp','cfp/runtime','scripts','workloads','workloads/dsk']:(dest/d/'__init__.py').touch()
+vendor=dest/'vendor'/'dsk';vendor.mkdir(parents=True)
+for name in ['deepseek_torch.py','deepseek_layer_spec.py','deepseek_grouped_mlp.py','SOURCE.json','README.txt']:shutil.copy2(root/'vendor'/'dsk'/name,vendor/name)
+manifest={str(p.relative_to(dest)):hashlib.sha256(p.read_bytes()).hexdigest() for p in dest.rglob('*') if p.is_file()};(dest/'manifest.json').write_text(json.dumps(manifest,indent=2));print(dest)
+

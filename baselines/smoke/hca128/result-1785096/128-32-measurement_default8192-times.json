@@ -1,0 +1,54 @@
+{
+  "width": 128,
+  "dim": 32,
+  "rope_dim": 16,
+  "n": 8013,
+  "lengths": [
+    4470,
+    836,
+    1593,
+    1114
+  ],
+  "setting_identity": {
+    "document_ids": [
+      "train:00000",
+      "train:00003",
+      "train:00004",
+      "train:00008"
+    ],
+    "split": "measurement",
+    "selected_tokens_sha256": "efa561a814dbe135132244b91d9951c910f7e8b38fc7c862df070dca8a483122"
+  },
+  "times": [
+    {
+      "window": 0,
+      "mode": "flat",
+      "max_rank_ms": 6.645134449005127
+    },
+    {
+      "window": 0,
+      "mode": "segment",
+      "max_rank_ms": 8.483999252319336
+    },
+    {
+      "window": 1,
+      "mode": "segment",
+      "max_rank_ms": 8.442737579345703
+    },
+    {
+      "window": 1,
+      "mode": "flat",
+      "max_rank_ms": 6.586750030517578
+    },
+    {
+      "window": 2,
+      "mode": "flat",
+      "max_rank_ms": 6.576222896575928
+    },
+    {
+      "window": 2,
+      "mode": "segment",
+      "max_rank_ms": 8.391183853149414
+    }
+  ]
+}

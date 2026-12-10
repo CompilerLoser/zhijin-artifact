@@ -1,0 +1,65 @@
+2026-12-10: configuration-linked DSK width128 package
+Remote root: /opt/cfp-workspace/src/cfp_next/experment
+Source: cfp/configuration.py; cfp/layer_factors.py,layer_planner.py; scripts/layer_profile.py;
+models/dsk_compress.py,dsk_layer.py,dsk_row.py; cfp/runtime/transport.py.
+Entry: scripts/check_wide_layer.py; two-step scripts/check_wide_training.py;
+diagnostics scripts/diagnose_wide_bf16.py and diagnose_wide_matched_state.py.
+Current source version: runs/layer-wide/source.sha256. Earlier exact launch manifests in
+runs/wide-layer-{1784803,1784806,1784813}/source.sha256. Final changes after tests only
+clarify docstrings and make numerical FAIL exit nonzero after saving raw results.
+
+Configuration: width128/head32/index16/heads8/index_heads8/query_rank64/rope16/
+output_groups2/output_rank64/expert_width256/E8/top2. Parameter and AdamW state FP32.
+No checkpoint or dependencies downloaded. Default real WikiText2 4K pack: measurement
+3896 tokens, four full documents; calibration independent 3947 tokens, two documents.
+Configuration SHA + world + precision bind each calibration. Symbolic input/source/window/
+attention/indexer profile roles replace hardcoded widths. Memory dimensions all derive
+from config, use conservative FP32 activation sizes even in BF16, include score matrix,
+window, both compressors, replicated boundary, optimizer/parameters and runtime reserve.
+Current domain max4096; no 16K claim. Planner remains 20 node/factor/shared-conversion
+binary variables; eight assignments are post-solve CPU oracle only.
+
+Actual BF16 policy: matrix operands BF16; existing norm/softmax/YaRN and mHC FP32 math;
+FP32 masters/AdamW. Source/window values BF16; reverse row accumulations FP32. Compressed
+KV banks hold FP32 representations of BF16 forward values, allowing repeated-read adjoints
+to sum FP32 before compressor cast. Serial reference uses identical policy. Compressed
+KV forward traffic is therefore 4 bytes/value, not 2; profile/gather and telemetry reflect
+this. Full-flat backward all_reduce remains the actual recipe. No fictitious reduce-scatter.
+
+Jobs (all 4 GPUs, one at a time, COMPLETED; numerical verdict separate from scheduler):
+1784803 FP32 PASS, all three tested layouts; max gradient relativeL2 1.4073e-6;
+  top-k and hash routes identical. Row flat 93.8/96.0ms, grouped94.8/94.8ms,
+  replicated193.1/193.5ms (two short four-step windows; no stable grouping advantage).
+1784806 initial BF16 DIAGNOSTIC: max gradient0.00571, bias AdamW update relative0.1034.
+1784811 targeted diagnostic: compressed output adjoint differences ~0.0038; one small
+  indexer bias gradient sign mismatch amplified by AdamW epsilon1e-8. No epsilon change.
+1784813 FP32-KV-accumulation BF16 DIAGNOSTIC: gradient max0.003504; bias update max0.009644;
+  all ranks/layouts same top-k/routes. Rowflat107.1/107.3ms, grouped108.1/108.7ms,
+  replicated225.7/226.0ms. BF16 is not faster on this small eager path; no speedup claim.
+1784815 independent two-step BF16 trajectory numerical FAIL (Slurm completed normally):
+  first step okay; second step31/3896 top-k sets differ (49 ordered), MoE route unchanged;
+  max gradient relative0.1131, update0.06227. Raw failure retained.
+1784818 matched-state-per-step BF16 PASS: before step2 copy current distributed parameters
+  and optimizer state to reference, then compare real forward/backward/AdamW. All ranks
+  both steps top-k/route exact; max gradient0.003504. This isolates single-step semantics;
+  it DOES NOT claim independent low-precision training trajectories coincide.
+BF16 check criteria: finite, per-tensor relativeL2<=2*BF16 epsilon (0.015625) for outputs/
+gradients; <=4*epsilon (0.03125) for parameter updates; exact effective top-k sets/MoE IDs.
+These remain explicit in raw checks; initial bias-update and independent trajectory fail.
+No absolute-tolerance relaxation. The independent-trajectory failure must not be labeled PASS.
+
+Launch from remote root:
+CFP_NPROC=4 CFP_ENTRY=scripts/check_wide_layer.py CFP_PRECISION=float32 sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+CFP_NPROC=4 CFP_ENTRY=scripts/check_wide_layer.py CFP_PRECISION=bfloat16 sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+CFP_NPROC=4 CFP_ENTRY=scripts/check_wide_training.py CFP_PRECISION=bfloat16 sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+CFP_NPROC=4 CFP_ENTRY=scripts/diagnose_wide_matched_state.py CFP_PRECISION=bfloat16 sbatch --gres=gpu:4 scripts/check_dsk.sbatch
+Last two deliberately reuse 1784813 plan/profile identity, no duplicate calibration.
+Results: runs/wide-layer-JOB/{result,rank0,rank1,rank2,rank3}.json; profile request and
+plan JSON in full runs. Logs huwf/logs/cfp-dsk-JOB.log. Real token IDs/boundaries with
+random layer-entry activations; no pretrained accuracy/convergence claim.
+
+No active owned GPU job or background PID. Shared free last checked70GiB; previous
+huwf scan69,872,312,320 bytes; no new recursive scan, large artifact, or environment.
+Next: hand off mixed-precision limits explicitly; retain FP32 for strict trajectory
+comparisons. H-Net shared-identity work awaits reference ownership handoff; did not edit
+models/hnet_reference.py, workloads/, materials/, baselines/, paper, or main COMPASS.

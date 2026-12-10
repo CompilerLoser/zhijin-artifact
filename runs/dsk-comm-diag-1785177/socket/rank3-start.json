@@ -1,0 +1,9 @@
+{
+  "rank": 3,
+  "host": "cluster-node",
+  "local_rank": 3,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "mode": "socket",
+  "ib_disable": "1",
+  "visible_devices": "0,1,2,3"
+}

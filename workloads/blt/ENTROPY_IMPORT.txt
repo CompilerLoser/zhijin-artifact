@@ -1,0 +1,44 @@
+BLT offline entropy import — CPU PASS, 2026-12-10
+
+From experment/ (existing environment with NumPy):
+  python -m workloads.blt.entropy_import workloads/blt/entropy_example/input_1doc.json workloads/blt/entropy_example/converted_cli.json
+Research loader:
+  from workloads.blt.entropy_import import load_entropy_pack
+  pack = load_entropy_pack('workloads/blt/entropy_example/input_2doc.json')
+  # pack['tokens'], pack['lengths'], pack['patches'] feed existing research math.
+  # offsets delimit documents; each patches entry is independent.
+Official CPU comparison (requires existing torch, no GPU):
+  python -m workloads.blt.check_entropy_import --materials materials/blt
+Remote environment: source /opt/cfp-workspace/env/activate_autoparallel.sh
+
+Supported policy only: official fixed entropy threshold, no top-k patch budget,
+monotonicity, threshold_add, or patch-size postprocessing. Fixed helper revision:
+bbc205c2b7feae2b66c3c76912432002285db559, data/patcher.py
+find_entropy_patch_start_ids and patch_lengths_from_start_ids; model/blt.py
+patch_ids_from_lengths and decoder_patch_ids_from_lengths.
+
+Each input document has tokens=[BOS=1, UTF-8 bytes+4, EOS=2], entropy of length N,
+threshold, optional token_sha256 (SHA256 of little-endian int32 IDs),
+entropy_source/model_revision (default unknown), and scope. entropy[i] is the
+next-token predictive entropy at input position i, controlling a start at i+1.
+Starts 0 and 1 are forced; entropy[0] is ignored for threshold decisions.
+Strict entropy[i]>threshold for i>=1 may include the next slot at N.
+Lengths sum N+1 (includes next-token slot, not an appended input token).
+First patch length is 1. Encoder IDs use cumulative lengths; decoder IDs use
+lengths[1:] so token t only reads a patch ending at or before position t.
+Position maps are document-local; pack offsets identify concatenated source rows.
+No patch crosses a document boundary. Input and converted JSON are both accepted
+by load_entropy_pack; metadata is re-derived, not blindly trusted.
+
+Top-level split may label calibration/measurement and each may use its own file.
+This label does not establish disjointness. Current examples are ONLY the same
+published trace once/twice: exact entropy checkpoint unknown; not independent
+measurement samples, locally reproduced entropy inference, or pretrained activations.
+CPU result.json: 81/23 and 162/46, exact official helper and published loader PASS.
+No GPU job, no active handle, no model/runtime changes.
+
+Future hookup: after authorized checkpoint/inference is available, export one
+complete document's token IDs and aligned next-token entropies per record, with
+actual source/revision/threshold and optional hash. Supply separate calibration
+and measurement JSONs to this same converter/loader. Validate provenance and
+split overlap then; this package neither fetches weights nor runs entropy inference.

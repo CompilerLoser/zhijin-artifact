@@ -1,0 +1,5109 @@
+{
+  "schema": 1,
+  "costing_sha256": "dd7dc037392581ab2ab1c40d10ce1ff08a72d7fe3aa0bee8d5280b77e9a2a67f",
+  "prepare_sha256": "61d3c13583e3be22c12cacdd4eb76b406f30ef1c2f92641feded15443da88db6",
+  "manifest_sha256": "affaf87f2593927b8d257717610513b9c3fb8a396bc44ac6ec5ef81317132452",
+  "settings": [
+    {
+      "name": "calibration_default4096",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 4096,
+      "filter_length_inclusive": [
+        4,
+        4096
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        23
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00124"
+      ],
+      "lengths": [
+        3889,
+        58
+      ],
+      "document_token_sha256": [
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa",
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a"
+      ],
+      "selected_tokens_sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784",
+      "tokens": 3947,
+      "effective_kv": 986,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              493,
+              493
+            ],
+            "source_unique": [
+              1972,
+              1976
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              493,
+              493
+            ],
+            "source_unique": [
+              1972,
+              1976
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              247,
+              247,
+              247,
+              245
+            ],
+            "source_unique": [
+              988,
+              992,
+              992,
+              984
+            ],
+            "source_send": [
+              3,
+              3,
+              3,
+              3
+            ],
+            "source_recv": [
+              1,
+              5,
+              5,
+              1
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              246,
+              247,
+              247,
+              246
+            ],
+            "source_unique": [
+              984,
+              992,
+              992,
+              988
+            ],
+            "source_send": [
+              7,
+              6,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              6,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              1
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              124,
+              124,
+              124,
+              124,
+              124,
+              124,
+              124,
+              118
+            ],
+            "source_unique": [
+              496,
+              500,
+              500,
+              500,
+              500,
+              500,
+              500,
+              476
+            ],
+            "source_send": [
+              2,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ],
+            "source_recv": [
+              2,
+              6,
+              6,
+              8,
+              10,
+              12,
+              14,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3947,
+            "outputs": 986,
+            "population": [
+              123,
+              124,
+              123,
+              124,
+              123,
+              124,
+              123,
+              122
+            ],
+            "source_unique": [
+              492,
+              500,
+              496,
+              500,
+              496,
+              500,
+              496,
+              492
+            ],
+            "source_send": [
+              6,
+              4,
+              6,
+              4,
+              6,
+              4,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              6,
+              4,
+              6,
+              4,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_default8192",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        4,
+        8192
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        1,
+        2,
+        12,
+        21
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00006",
+        "train:00007",
+        "train:00072",
+        "train:00115"
+      ],
+      "lengths": [
+        3889,
+        582,
+        1824,
+        1402,
+        475
+      ],
+      "document_token_sha256": [
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa",
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "47cada9513b0972a842261c59b4b9866e79fa417df7c2e9c6bb5c257e3829a6a",
+        "4e78eb318470cbc670e7011845de4c337c64ef7a681637348f922fc8ed3d72b0",
+        "fb593c006d72e6878b3b2bc51bfb2452215febea5d8eb971dacb12ddb55fc129"
+      ],
+      "selected_tokens_sha256": "0d815eff250a5935412a584a5e27ad28a5eb59792628c32a0f9bd042860f83df",
+      "tokens": 8172,
+      "effective_kv": 2041,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              1021,
+              1020
+            ],
+            "source_unique": [
+              4084,
+              4084
+            ],
+            "source_send": [
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              1021,
+              1020
+            ],
+            "source_unique": [
+              4084,
+              4084
+            ],
+            "source_send": [
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              511,
+              511,
+              511,
+              508
+            ],
+            "source_unique": [
+              2044,
+              2048,
+              2048,
+              2036
+            ],
+            "source_send": [
+              3,
+              2,
+              3,
+              6
+            ],
+            "source_recv": [
+              1,
+              6,
+              7,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              510,
+              511,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2048,
+              2044,
+              2044
+            ],
+            "source_send": [
+              7,
+              5,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              5,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              256,
+              256,
+              256,
+              256,
+              256,
+              256,
+              256,
+              249
+            ],
+            "source_unique": [
+              1024,
+              1028,
+              1028,
+              1028,
+              1028,
+              1028,
+              1028,
+              1000
+            ],
+            "source_send": [
+              2,
+              2,
+              4,
+              6,
+              9,
+              13,
+              15,
+              17
+            ],
+            "source_recv": [
+              2,
+              6,
+              6,
+              9,
+              13,
+              15,
+              17,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8172,
+            "outputs": 2041,
+            "population": [
+              255,
+              256,
+              255,
+              255,
+              255,
+              256,
+              255,
+              254
+            ],
+            "source_unique": [
+              1020,
+              1028,
+              1024,
+              1024,
+              1024,
+              1028,
+              1024,
+              1020
+            ],
+            "source_send": [
+              6,
+              4,
+              6,
+              7,
+              7,
+              5,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              6,
+              7,
+              7,
+              5,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2,
+              3,
+              4,
+              4,
+              5
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              3,
+              4,
+              4,
+              5,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_default16384",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        23
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00006",
+        "train:00007",
+        "train:00010",
+        "train:00011",
+        "train:00021",
+        "train:00124"
+      ],
+      "lengths": [
+        3889,
+        582,
+        1824,
+        3542,
+        3285,
+        3129,
+        58
+      ],
+      "document_token_sha256": [
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa",
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "47cada9513b0972a842261c59b4b9866e79fa417df7c2e9c6bb5c257e3829a6a",
+        "dbe468cf70b883e8c007183d044d68502e472703d0c982a97d167f9f4997b9d3",
+        "87670fe58eb968b0255459365c92be5518dd2c44d5ec266850bd84d5db252dc2",
+        "7c95591bd1056e00f75f2373dec05452cb449c2a338505a9514492c99ea43f36",
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a"
+      ],
+      "selected_tokens_sha256": "85471997eb8df672af91d2e457217d218c787b7a4923c915c2b1cd174e994fb6",
+      "tokens": 16309,
+      "effective_kv": 4075,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              5,
+              5,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              5,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              5,
+              5,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              5,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              505
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2024
+            ],
+            "source_send": [
+              3,
+              2,
+              3,
+              6,
+              7,
+              10,
+              11,
+              13
+            ],
+            "source_recv": [
+              1,
+              6,
+              7,
+              7,
+              10,
+              11,
+              13,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              509,
+              510,
+              509,
+              510,
+              509,
+              510,
+              509,
+              509
+            ],
+            "source_unique": [
+              2036,
+              2044,
+              2040,
+              2044,
+              2040,
+              2044,
+              2040,
+              2040
+            ],
+            "source_send": [
+              7,
+              5,
+              6,
+              5,
+              6,
+              5,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              5,
+              6,
+              5,
+              6,
+              5,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              4,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_controlled_short8192",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        4,
+        1024
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        1,
+        13,
+        21,
+        23,
+        25,
+        27,
+        37,
+        62,
+        75
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00073",
+        "train:00115",
+        "train:00124",
+        "train:00129",
+        "train:00163",
+        "train:00225",
+        "train:00387",
+        "train:00455"
+      ],
+      "lengths": [
+        582,
+        882,
+        475,
+        58,
+        607,
+        960,
+        855,
+        765,
+        933
+      ],
+      "document_token_sha256": [
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "334af472453b81247111f281473ea96ee2ba443fd3faf9df29e790044dfd4be0",
+        "fb593c006d72e6878b3b2bc51bfb2452215febea5d8eb971dacb12ddb55fc129",
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a",
+        "c3db07e081af383889b9ca0820fe7ac68f66a4768d4abe541d5e2576eaa940f9",
+        "20653868479ebfedde62ffe77d9b1d69966a32745b9a7affa750e1f3776d6105",
+        "58a7e45d5a01917767f65f28bd98b301b4fd3a4d6aca60aa8cde791c7a404f08",
+        "fdc6f4c8a6b6c2062b81f5bbbc77f0fa252908854c42dd92dbeb515f1275ff8d",
+        "bb1f441575eaece2e41afd9772cd959c31b8d4df6aef5c47926d7c66e762a33f"
+      ],
+      "selected_tokens_sha256": "e25060470438e529db198f68c63ec9f50a758c08f694f7cd6d812827451407b2",
+      "tokens": 6117,
+      "effective_kv": 1525,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              763,
+              762
+            ],
+            "source_unique": [
+              3052,
+              3052
+            ],
+            "source_send": [
+              0,
+              5
+            ],
+            "source_recv": [
+              5,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              761,
+              764
+            ],
+            "source_unique": [
+              3044,
+              3060
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              2
+            ],
+            "row_conversion_recv": [
+              2,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              382,
+              382,
+              382,
+              379
+            ],
+            "source_unique": [
+              1528,
+              1532,
+              1532,
+              1520
+            ],
+            "source_send": [
+              2,
+              2,
+              8,
+              9
+            ],
+            "source_recv": [
+              2,
+              10,
+              9,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              381,
+              381,
+              381,
+              382
+            ],
+            "source_unique": [
+              1524,
+              1528,
+              1528,
+              1532
+            ],
+            "source_send": [
+              6,
+              4,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "row_conversion_recv": [
+              1,
+              2,
+              3,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              191,
+              191,
+              191,
+              191,
+              191,
+              191,
+              191,
+              188
+            ],
+            "source_unique": [
+              764,
+              768,
+              768,
+              768,
+              768,
+              768,
+              768,
+              756
+            ],
+            "source_send": [
+              3,
+              3,
+              2,
+              6,
+              8,
+              7,
+              9,
+              9
+            ],
+            "source_recv": [
+              1,
+              5,
+              8,
+              8,
+              7,
+              9,
+              9,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 6117,
+            "outputs": 1525,
+            "population": [
+              190,
+              191,
+              190,
+              191,
+              191,
+              190,
+              191,
+              191
+            ],
+            "source_unique": [
+              760,
+              768,
+              764,
+              768,
+              768,
+              764,
+              768,
+              768
+            ],
+            "source_send": [
+              7,
+              6,
+              6,
+              4,
+              5,
+              7,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              6,
+              6,
+              4,
+              5,
+              7,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_controlled_long8192",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        2048,
+        8192
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        3
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00010"
+      ],
+      "lengths": [
+        3889,
+        3542
+      ],
+      "document_token_sha256": [
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa",
+        "dbe468cf70b883e8c007183d044d68502e472703d0c982a97d167f9f4997b9d3"
+      ],
+      "selected_tokens_sha256": "3da616a87b075c923240b291e0039600f25c85ea6e925485fda4888174c95194",
+      "tokens": 7431,
+      "effective_kv": 1857,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              929,
+              928
+            ],
+            "source_unique": [
+              3716,
+              3716
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              929,
+              928
+            ],
+            "source_unique": [
+              3716,
+              3716
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              465,
+              465,
+              465,
+              462
+            ],
+            "source_unique": [
+              1860,
+              1864,
+              1864,
+              1852
+            ],
+            "source_send": [
+              2,
+              2,
+              4,
+              7
+            ],
+            "source_recv": [
+              2,
+              6,
+              7,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              464,
+              465,
+              464,
+              464
+            ],
+            "source_unique": [
+              1856,
+              1864,
+              1860,
+              1860
+            ],
+            "source_send": [
+              6,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              233,
+              233,
+              233,
+              233,
+              233,
+              233,
+              233,
+              226
+            ],
+            "source_unique": [
+              932,
+              936,
+              936,
+              936,
+              936,
+              936,
+              936,
+              908
+            ],
+            "source_send": [
+              1,
+              3,
+              6,
+              9,
+              12,
+              16,
+              19,
+              22
+            ],
+            "source_recv": [
+              3,
+              7,
+              9,
+              12,
+              16,
+              19,
+              22,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7431,
+            "outputs": 1857,
+            "population": [
+              232,
+              232,
+              232,
+              233,
+              232,
+              232,
+              232,
+              232
+            ],
+            "source_unique": [
+              928,
+              932,
+              932,
+              936,
+              932,
+              932,
+              932,
+              932
+            ],
+            "source_send": [
+              5,
+              6,
+              7,
+              4,
+              4,
+              5,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              7,
+              4,
+              4,
+              5,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              2,
+              3,
+              3,
+              4,
+              5,
+              6
+            ],
+            "row_conversion_recv": [
+              1,
+              2,
+              3,
+              3,
+              4,
+              5,
+              6,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_permutation_reverse",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        23,
+        5,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "document_ids": [
+        "train:00124",
+        "train:00021",
+        "train:00011",
+        "train:00010",
+        "train:00007",
+        "train:00006",
+        "train:00002"
+      ],
+      "lengths": [
+        58,
+        3129,
+        3285,
+        3542,
+        1824,
+        582,
+        3889
+      ],
+      "document_token_sha256": [
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a",
+        "7c95591bd1056e00f75f2373dec05452cb449c2a338505a9514492c99ea43f36",
+        "87670fe58eb968b0255459365c92be5518dd2c44d5ec266850bd84d5db252dc2",
+        "dbe468cf70b883e8c007183d044d68502e472703d0c982a97d167f9f4997b9d3",
+        "47cada9513b0972a842261c59b4b9866e79fa417df7c2e9c6bb5c257e3829a6a",
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa"
+      ],
+      "selected_tokens_sha256": "1c1b92fa2bdb6591501d4c71507b27bdf75ff947c65e5ac550826fd7e77e25cd",
+      "tokens": 16309,
+      "effective_kv": 4075,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              3,
+              1
+            ],
+            "source_recv": [
+              1,
+              3
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2037,
+              2038
+            ],
+            "source_unique": [
+              8148,
+              8156
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1
+            ],
+            "row_conversion_recv": [
+              1,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              3,
+              5,
+              4,
+              0
+            ],
+            "source_recv": [
+              1,
+              3,
+              4,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1018,
+              1020,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4072,
+              4084,
+              4080,
+              4076
+            ],
+            "source_send": [
+              7,
+              4,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              4,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              1,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              505
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2024
+            ],
+            "source_send": [
+              1,
+              3,
+              5,
+              6,
+              8,
+              11,
+              12,
+              15
+            ],
+            "source_recv": [
+              3,
+              6,
+              6,
+              8,
+              11,
+              12,
+              15,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              509,
+              509,
+              510,
+              510,
+              509,
+              510,
+              509,
+              509
+            ],
+            "source_unique": [
+              2036,
+              2040,
+              2044,
+              2044,
+              2040,
+              2044,
+              2040,
+              2040
+            ],
+            "source_send": [
+              5,
+              7,
+              6,
+              4,
+              5,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              7,
+              6,
+              4,
+              5,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4
+            ],
+            "row_conversion_recv": [
+              1,
+              2,
+              2,
+              2,
+              3,
+              3,
+              4,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_permutation_ascending",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        23,
+        1,
+        2,
+        5,
+        4,
+        3,
+        0
+      ],
+      "document_ids": [
+        "train:00124",
+        "train:00006",
+        "train:00007",
+        "train:00021",
+        "train:00011",
+        "train:00010",
+        "train:00002"
+      ],
+      "lengths": [
+        58,
+        582,
+        1824,
+        3129,
+        3285,
+        3542,
+        3889
+      ],
+      "document_token_sha256": [
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a",
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "47cada9513b0972a842261c59b4b9866e79fa417df7c2e9c6bb5c257e3829a6a",
+        "7c95591bd1056e00f75f2373dec05452cb449c2a338505a9514492c99ea43f36",
+        "87670fe58eb968b0255459365c92be5518dd2c44d5ec266850bd84d5db252dc2",
+        "dbe468cf70b883e8c007183d044d68502e472703d0c982a97d167f9f4997b9d3",
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa"
+      ],
+      "selected_tokens_sha256": "628ea6b5eb5501562d9038eb8a6f4f4abbd485293e15c7ebbcadb6db3520d95a",
+      "tokens": 16309,
+      "effective_kv": 4075,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              2,
+              2
+            ],
+            "source_recv": [
+              2,
+              2
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2037,
+              2038
+            ],
+            "source_unique": [
+              8148,
+              8156
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              1
+            ],
+            "row_conversion_recv": [
+              1,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              2,
+              5,
+              5,
+              0
+            ],
+            "source_recv": [
+              2,
+              3,
+              3,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1018,
+              1019,
+              1020,
+              1018
+            ],
+            "source_unique": [
+              4072,
+              4080,
+              4084,
+              4076
+            ],
+            "source_send": [
+              6,
+              7,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              7,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              505
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2024
+            ],
+            "source_send": [
+              0,
+              5,
+              6,
+              8,
+              9,
+              11,
+              12,
+              15
+            ],
+            "source_recv": [
+              5,
+              6,
+              8,
+              9,
+              11,
+              12,
+              15,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              508,
+              510,
+              510,
+              509,
+              510,
+              510,
+              509,
+              509
+            ],
+            "source_unique": [
+              2032,
+              2044,
+              2044,
+              2040,
+              2044,
+              2044,
+              2040,
+              2040
+            ],
+            "source_send": [
+              7,
+              6,
+              4,
+              7,
+              5,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              6,
+              4,
+              7,
+              5,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4
+            ],
+            "row_conversion_recv": [
+              2,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "calibration_permutation_descending",
+      "split": "calibration",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        0,
+        3,
+        4,
+        5,
+        2,
+        1,
+        23
+      ],
+      "document_ids": [
+        "train:00002",
+        "train:00010",
+        "train:00011",
+        "train:00021",
+        "train:00007",
+        "train:00006",
+        "train:00124"
+      ],
+      "lengths": [
+        3889,
+        3542,
+        3285,
+        3129,
+        1824,
+        582,
+        58
+      ],
+      "document_token_sha256": [
+        "a23efa0ec27dde6332c0b6cbff3ef741af76449c2fe50c7e1f5638eeff84a0aa",
+        "dbe468cf70b883e8c007183d044d68502e472703d0c982a97d167f9f4997b9d3",
+        "87670fe58eb968b0255459365c92be5518dd2c44d5ec266850bd84d5db252dc2",
+        "7c95591bd1056e00f75f2373dec05452cb449c2a338505a9514492c99ea43f36",
+        "47cada9513b0972a842261c59b4b9866e79fa417df7c2e9c6bb5c257e3829a6a",
+        "d976108f857ce562fe9db29d9a20522a04f577f0d303d8ae889b3cdfb52aded9",
+        "7fe28989fa7f611b826a8c9a310effc8deb020cda91068b7c4d48e6d316ad33a"
+      ],
+      "selected_tokens_sha256": "5d69cc9f196ddd6ef860d0e4cd3647ae27343e6ac42759fd157e9cdb57fef36d",
+      "tokens": 16309,
+      "effective_kv": 4075,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              2038,
+              2037
+            ],
+            "source_unique": [
+              8152,
+              8152
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              5,
+              5,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              5,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              1019,
+              1019,
+              1019,
+              1018
+            ],
+            "source_unique": [
+              4076,
+              4080,
+              4080,
+              4076
+            ],
+            "source_send": [
+              5,
+              5,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              5,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              505
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2024
+            ],
+            "source_send": [
+              3,
+              2,
+              3,
+              4,
+              7,
+              8,
+              10,
+              12
+            ],
+            "source_recv": [
+              1,
+              6,
+              5,
+              7,
+              8,
+              10,
+              12,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16309,
+            "outputs": 4075,
+            "population": [
+              509,
+              510,
+              510,
+              509,
+              510,
+              509,
+              510,
+              508
+            ],
+            "source_unique": [
+              2036,
+              2044,
+              2044,
+              2040,
+              2044,
+              2040,
+              2044,
+              2036
+            ],
+            "source_send": [
+              7,
+              5,
+              4,
+              5,
+              4,
+              6,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              5,
+              4,
+              5,
+              4,
+              6,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              3,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_default4096",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 4096,
+      "filter_length_inclusive": [
+        4,
+        4096
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        2,
+        3,
+        5,
+        94
+      ],
+      "document_ids": [
+        "train:00003",
+        "train:00004",
+        "train:00008",
+        "train:00116"
+      ],
+      "lengths": [
+        836,
+        1593,
+        1114,
+        353
+      ],
+      "document_token_sha256": [
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "ebda500dafbf0d92f06ea9b6fd2d4c2e2d4deeb452c008bb79c2acc20c13165b",
+        "eafde6cb3eba814db0506280c897180a88f41e1b2e5ec574d17a9c59d252e18c"
+      ],
+      "selected_tokens_sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9",
+      "tokens": 3896,
+      "effective_kv": 973,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              487,
+              486
+            ],
+            "source_unique": [
+              1948,
+              1948
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              487,
+              486
+            ],
+            "source_unique": [
+              1948,
+              1948
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              244,
+              244,
+              244,
+              241
+            ],
+            "source_unique": [
+              976,
+              980,
+              980,
+              968
+            ],
+            "source_send": [
+              2,
+              2,
+              4,
+              7
+            ],
+            "source_recv": [
+              2,
+              6,
+              7,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              243,
+              244,
+              243,
+              243
+            ],
+            "source_unique": [
+              972,
+              980,
+              976,
+              976
+            ],
+            "source_send": [
+              6,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              122,
+              122,
+              122,
+              122,
+              122,
+              122,
+              122,
+              119
+            ],
+            "source_unique": [
+              488,
+              492,
+              492,
+              492,
+              492,
+              492,
+              492,
+              480
+            ],
+            "source_send": [
+              3,
+              3,
+              3,
+              3,
+              4,
+              6,
+              7,
+              8
+            ],
+            "source_recv": [
+              1,
+              5,
+              5,
+              5,
+              6,
+              7,
+              8,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 3896,
+            "outputs": 973,
+            "population": [
+              121,
+              122,
+              122,
+              122,
+              121,
+              122,
+              122,
+              121
+            ],
+            "source_unique": [
+              484,
+              492,
+              492,
+              492,
+              488,
+              492,
+              492,
+              488
+            ],
+            "source_send": [
+              7,
+              6,
+              5,
+              4,
+              6,
+              5,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              6,
+              5,
+              4,
+              6,
+              5,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              2,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_default8192",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        4,
+        8192
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        2,
+        3,
+        5
+      ],
+      "document_ids": [
+        "train:00000",
+        "train:00003",
+        "train:00004",
+        "train:00008"
+      ],
+      "lengths": [
+        4470,
+        836,
+        1593,
+        1114
+      ],
+      "document_token_sha256": [
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0",
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "ebda500dafbf0d92f06ea9b6fd2d4c2e2d4deeb452c008bb79c2acc20c13165b"
+      ],
+      "selected_tokens_sha256": "efa561a814dbe135132244b91d9951c910f7e8b38fc7c862df070dca8a483122",
+      "tokens": 8013,
+      "effective_kv": 2002,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              1001,
+              1001
+            ],
+            "source_unique": [
+              4004,
+              4008
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              1001,
+              1001
+            ],
+            "source_unique": [
+              4004,
+              4008
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              501,
+              501,
+              501,
+              499
+            ],
+            "source_unique": [
+              2004,
+              2008,
+              2008,
+              2000
+            ],
+            "source_send": [
+              4,
+              4,
+              2,
+              2
+            ],
+            "source_recv": [
+              0,
+              4,
+              6,
+              2
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              501,
+              501,
+              500,
+              500
+            ],
+            "source_unique": [
+              2004,
+              2008,
+              2004,
+              2004
+            ],
+            "source_send": [
+              4,
+              4,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              4,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              1,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              251,
+              251,
+              251,
+              251,
+              251,
+              251,
+              251,
+              245
+            ],
+            "source_unique": [
+              1004,
+              1008,
+              1008,
+              1008,
+              1008,
+              1008,
+              1008,
+              984
+            ],
+            "source_send": [
+              2,
+              2,
+              4,
+              6,
+              8,
+              12,
+              14,
+              17
+            ],
+            "source_recv": [
+              2,
+              6,
+              6,
+              8,
+              12,
+              14,
+              17,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8013,
+            "outputs": 2002,
+            "population": [
+              250,
+              251,
+              250,
+              251,
+              250,
+              250,
+              250,
+              250
+            ],
+            "source_unique": [
+              1000,
+              1008,
+              1004,
+              1008,
+              1004,
+              1004,
+              1004,
+              1004
+            ],
+            "source_send": [
+              6,
+              4,
+              6,
+              4,
+              4,
+              6,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              4,
+              6,
+              4,
+              4,
+              6,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              2,
+              2,
+              3,
+              4,
+              5
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              2,
+              2,
+              3,
+              4,
+              5,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_default16384",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "document_ids": [
+        "train:00000",
+        "train:00001",
+        "train:00003",
+        "train:00004",
+        "train:00005",
+        "train:00009"
+      ],
+      "lengths": [
+        4470,
+        4593,
+        836,
+        1593,
+        4055,
+        781
+      ],
+      "document_token_sha256": [
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0",
+        "d506c9a51ee2126d6363e731c2c7ecf3abd47b058d0d746b808a457515e2724d",
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "8d2ff37efea469d27965d9be8c4a41c474a2f41735034286202c04e3e888156b",
+        "34adeb9b9102207f25a11f4930d6ae56f4bb123643d36a93e92d9794b95d9419"
+      ],
+      "selected_tokens_sha256": "cd00906e584ded65fce4fcbb1402581cd2ca2c44a49074e6a01ce8da1e5e6505",
+      "tokens": 16328,
+      "effective_kv": 4080,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              6,
+              6,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              6,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              6,
+              6,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              6,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              5,
+              6,
+              5,
+              6,
+              6,
+              6,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              5,
+              6,
+              6,
+              6,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              5,
+              6,
+              5,
+              6,
+              6,
+              6,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              5,
+              6,
+              6,
+              6,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_controlled_short8192",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        4,
+        1024
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        2,
+        6,
+        54,
+        58,
+        62,
+        92,
+        94,
+        102,
+        115,
+        149,
+        189
+      ],
+      "document_ids": [
+        "train:00003",
+        "train:00009",
+        "train:00063",
+        "train:00070",
+        "train:00076",
+        "train:00113",
+        "train:00116",
+        "train:00127",
+        "train:00142",
+        "train:00181",
+        "train:00227"
+      ],
+      "lengths": [
+        836,
+        781,
+        802,
+        916,
+        753,
+        828,
+        353,
+        740,
+        771,
+        807,
+        458
+      ],
+      "document_token_sha256": [
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "34adeb9b9102207f25a11f4930d6ae56f4bb123643d36a93e92d9794b95d9419",
+        "25ff976e469d2ff1431c7bd5dbc4990b8213a41ef7c28aa22638896acb91c333",
+        "2c6a773f1b997b1f93feceafff310903ca837d7a54790a6a609a5aa1307198ef",
+        "6c26f5e57f8fcbc759e0f9cbf6241c69854df96d150fe1c725a2abcf90813a7b",
+        "9d65a13e94e1764367156ba06544191b16b4c34cb123b7889d8f15615ef40154",
+        "eafde6cb3eba814db0506280c897180a88f41e1b2e5ec574d17a9c59d252e18c",
+        "f0af599916317c80617613874b31746a9c6039dcb27493685803e7a1baa02ccf",
+        "e46c03cfd1b9285b2683ef88f83d1302362a9f6e17512a5792b7588aaf7ff293",
+        "3a11541aec3f6708e25535d74cc33c85132af579893cd557fe0cf822109bff5a",
+        "0549fa92866396ed32e1d617dee4d296f35b435e674431f5953938be61cda3b2"
+      ],
+      "selected_tokens_sha256": "08da02cbe8d09217f28061887e914e518b0a50f0d7f7c576435379843c185200",
+      "tokens": 8045,
+      "effective_kv": 2008,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              1004,
+              1004
+            ],
+            "source_unique": [
+              4016,
+              4020
+            ],
+            "source_send": [
+              8,
+              0
+            ],
+            "source_recv": [
+              0,
+              8
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              1005,
+              1003
+            ],
+            "source_unique": [
+              4020,
+              4016
+            ],
+            "source_send": [
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4
+            ],
+            "row_conversion_send": [
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              1
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              502,
+              502,
+              502,
+              502
+            ],
+            "source_unique": [
+              2008,
+              2012,
+              2012,
+              2012
+            ],
+            "source_send": [
+              7,
+              9,
+              11,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              9,
+              11
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              502,
+              503,
+              502,
+              501
+            ],
+            "source_unique": [
+              2008,
+              2016,
+              2012,
+              2008
+            ],
+            "source_send": [
+              7,
+              5,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              5,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              1,
+              1
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              251,
+              251,
+              251,
+              251,
+              251,
+              251,
+              251,
+              251
+            ],
+            "source_unique": [
+              1004,
+              1008,
+              1008,
+              1008,
+              1008,
+              1008,
+              1008,
+              1008
+            ],
+            "source_send": [
+              6,
+              7,
+              7,
+              9,
+              10,
+              11,
+              10,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              7,
+              7,
+              9,
+              10,
+              11,
+              10
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 8045,
+            "outputs": 2008,
+            "population": [
+              251,
+              251,
+              251,
+              252,
+              251,
+              251,
+              251,
+              250
+            ],
+            "source_unique": [
+              1004,
+              1008,
+              1008,
+              1012,
+              1008,
+              1008,
+              1008,
+              1004
+            ],
+            "source_send": [
+              6,
+              7,
+              7,
+              5,
+              6,
+              7,
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              7,
+              7,
+              5,
+              6,
+              7,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              1,
+              1,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_controlled_long8192",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 8192,
+      "filter_length_inclusive": [
+        2048,
+        8192
+      ],
+      "selection": "original-order first-fit skip non-fitting whole documents",
+      "document_indices": [
+        0,
+        7
+      ],
+      "document_ids": [
+        "train:00000",
+        "train:00012"
+      ],
+      "lengths": [
+        4470,
+        2653
+      ],
+      "document_token_sha256": [
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0",
+        "31d3588677fd37731434921c2528d71752af96100476ae6073fca57c29aad345"
+      ],
+      "selected_tokens_sha256": "e4f13906c7e61e501dcfdd613727ecb7e2aee8e689bcf1f9d08ec04f13bc0127",
+      "tokens": 7123,
+      "effective_kv": 1780,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              890,
+              890
+            ],
+            "source_unique": [
+              3560,
+              3564
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              890,
+              890
+            ],
+            "source_unique": [
+              3560,
+              3564
+            ],
+            "source_send": [
+              6,
+              0
+            ],
+            "source_recv": [
+              0,
+              6
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              445,
+              445,
+              445,
+              445
+            ],
+            "source_unique": [
+              1780,
+              1784,
+              1784,
+              1784
+            ],
+            "source_send": [
+              5,
+              6,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              445,
+              445,
+              445,
+              445
+            ],
+            "source_unique": [
+              1780,
+              1784,
+              1784,
+              1784
+            ],
+            "source_send": [
+              5,
+              6,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              223,
+              223,
+              223,
+              223,
+              223,
+              223,
+              223,
+              219
+            ],
+            "source_unique": [
+              892,
+              896,
+              896,
+              896,
+              896,
+              896,
+              896,
+              880
+            ],
+            "source_send": [
+              3,
+              3,
+              3,
+              3,
+              4,
+              5,
+              8,
+              9
+            ],
+            "source_recv": [
+              1,
+              5,
+              5,
+              5,
+              5,
+              8,
+              9,
+              0
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 7123,
+            "outputs": 1780,
+            "population": [
+              222,
+              223,
+              223,
+              223,
+              222,
+              223,
+              222,
+              222
+            ],
+            "source_unique": [
+              888,
+              896,
+              896,
+              896,
+              892,
+              896,
+              892,
+              892
+            ],
+            "source_send": [
+              7,
+              6,
+              5,
+              4,
+              7,
+              4,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7,
+              6,
+              5,
+              4,
+              7,
+              4,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3
+            ],
+            "row_conversion_recv": [
+              1,
+              1,
+              1,
+              1,
+              2,
+              2,
+              3,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_permutation_reverse",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        6,
+        4,
+        3,
+        2,
+        1,
+        0
+      ],
+      "document_ids": [
+        "train:00009",
+        "train:00005",
+        "train:00004",
+        "train:00003",
+        "train:00001",
+        "train:00000"
+      ],
+      "lengths": [
+        781,
+        4055,
+        1593,
+        836,
+        4593,
+        4470
+      ],
+      "document_token_sha256": [
+        "34adeb9b9102207f25a11f4930d6ae56f4bb123643d36a93e92d9794b95d9419",
+        "8d2ff37efea469d27965d9be8c4a41c474a2f41735034286202c04e3e888156b",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "d506c9a51ee2126d6363e731c2c7ecf3abd47b058d0d746b808a457515e2724d",
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0"
+      ],
+      "selected_tokens_sha256": "7c943a7544cb3bfe872d891aa101d416fc17c5c5ad6ebdb6937673d525d97664",
+      "tokens": 16328,
+      "effective_kv": 4080,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              3,
+              1
+            ],
+            "source_recv": [
+              1,
+              3
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2039,
+              2041
+            ],
+            "source_unique": [
+              8156,
+              8168
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1
+            ],
+            "row_conversion_recv": [
+              1,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              5,
+              3,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              3,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1019,
+              1021,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4080,
+              4088,
+              4084
+            ],
+            "source_send": [
+              5,
+              7,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              7,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              4,
+              5,
+              3,
+              4,
+              5,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              6,
+              4,
+              3,
+              4,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              509,
+              510,
+              511,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2040,
+              2044,
+              2048,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              4,
+              5,
+              7,
+              7,
+              4,
+              4,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              5,
+              7,
+              7,
+              4,
+              4,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              1,
+              1,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_permutation_ascending",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        6,
+        2,
+        3,
+        4,
+        0,
+        1
+      ],
+      "document_ids": [
+        "train:00009",
+        "train:00003",
+        "train:00004",
+        "train:00005",
+        "train:00000",
+        "train:00001"
+      ],
+      "lengths": [
+        781,
+        836,
+        1593,
+        4055,
+        4470,
+        4593
+      ],
+      "document_token_sha256": [
+        "34adeb9b9102207f25a11f4930d6ae56f4bb123643d36a93e92d9794b95d9419",
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "8d2ff37efea469d27965d9be8c4a41c474a2f41735034286202c04e3e888156b",
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0",
+        "d506c9a51ee2126d6363e731c2c7ecf3abd47b058d0d746b808a457515e2724d"
+      ],
+      "selected_tokens_sha256": "184f0b621846b5fd827c23ce697f595c1ce47e1417e551f14b765cfa16a047b2",
+      "tokens": 16328,
+      "effective_kv": 4080,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              3,
+              1
+            ],
+            "source_recv": [
+              1,
+              3
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2039,
+              2041
+            ],
+            "source_unique": [
+              8156,
+              8168
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              1
+            ],
+            "row_conversion_recv": [
+              1,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              4,
+              3,
+              4,
+              1
+            ],
+            "source_recv": [
+              0,
+              5,
+              4,
+              3
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1019,
+              1020,
+              1021
+            ],
+            "source_unique": [
+              4080,
+              4080,
+              4084,
+              4088
+            ],
+            "source_send": [
+              4,
+              7,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              7,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "row_conversion_recv": [
+              0,
+              1,
+              1,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              4,
+              4,
+              5,
+              3,
+              5,
+              3,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              4,
+              6,
+              3,
+              5,
+              3,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              509,
+              511,
+              509,
+              511,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2040,
+              2048,
+              2040,
+              2048,
+              2044
+            ],
+            "source_send": [
+              4,
+              4,
+              5,
+              7,
+              4,
+              7,
+              4,
+              0
+            ],
+            "source_recv": [
+              0,
+              4,
+              4,
+              5,
+              7,
+              4,
+              7,
+              4
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              1,
+              0,
+              1,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "measurement_permutation_descending",
+      "split": "measurement",
+      "path": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/measurement.npz",
+      "budget": 16384,
+      "filter_length_inclusive": [
+        4,
+        16384
+      ],
+      "selection": "controlled permutation of default16k",
+      "document_indices": [
+        1,
+        0,
+        4,
+        3,
+        2,
+        6
+      ],
+      "document_ids": [
+        "train:00001",
+        "train:00000",
+        "train:00005",
+        "train:00004",
+        "train:00003",
+        "train:00009"
+      ],
+      "lengths": [
+        4593,
+        4470,
+        4055,
+        1593,
+        836,
+        781
+      ],
+      "document_token_sha256": [
+        "d506c9a51ee2126d6363e731c2c7ecf3abd47b058d0d746b808a457515e2724d",
+        "aed520e8ece018ce11ce532cb9f109f45349a453ab42da74c0d925548b31d2f0",
+        "8d2ff37efea469d27965d9be8c4a41c474a2f41735034286202c04e3e888156b",
+        "db97ba8a2cce9588b83655580bb53c1d46408bfbb2bfc055af9f12240b676270",
+        "0a47e6c135626827cdab800fddddc93482f7e5cfa285dc985519128cd730aabb",
+        "34adeb9b9102207f25a11f4930d6ae56f4bb123643d36a93e92d9794b95d9419"
+      ],
+      "selected_tokens_sha256": "2628306cab4aa48805708d997e58f25612d03eb2e6de8499f0d4da1cc0153215",
+      "tokens": 16328,
+      "effective_kv": 4080,
+      "diagnostics": {
+        "2": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              2040,
+              2040
+            ],
+            "source_unique": [
+              8160,
+              8164
+            ],
+            "source_send": [
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0
+            ]
+          }
+        },
+        "4": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              6,
+              7,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              7,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              1020,
+              1020,
+              1020,
+              1020
+            ],
+            "source_unique": [
+              4080,
+              4084,
+              4084,
+              4084
+            ],
+            "source_send": [
+              6,
+              7,
+              7,
+              0
+            ],
+            "source_recv": [
+              0,
+              6,
+              7,
+              7
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        },
+        "8": {
+          "flat": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              5,
+              6,
+              6,
+              7,
+              6,
+              7,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              6,
+              7,
+              6,
+              7,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          "grouped": {
+            "n": 16328,
+            "outputs": 4080,
+            "population": [
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510,
+              510
+            ],
+            "source_unique": [
+              2040,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044,
+              2044
+            ],
+            "source_send": [
+              5,
+              6,
+              6,
+              7,
+              6,
+              7,
+              5,
+              0
+            ],
+            "source_recv": [
+              0,
+              5,
+              6,
+              6,
+              7,
+              6,
+              7,
+              5
+            ],
+            "row_conversion_send": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "row_conversion_recv": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "splits": {
+    "calibration": {
+      "documents": 109,
+      "tokens": 444593,
+      "length_min_max": [
+        58,
+        20509
+      ],
+      "npz_sha256": "3cad452d08b9051c282cb0aa4fe04680ccf37c6a7a56b747b57cd8c1c35307f1"
+    },
+    "measurement": {
+      "documents": 502,
+      "tokens": 1979201,
+      "length_min_max": [
+        324,
+        17796
+      ],
+      "npz_sha256": "3aa029101ce5142fdb6ff8a35c9d6cc350d690ff533f772b44f5a90ef25638c3"
+    }
+  },
+  "overlap": {
+    "selected_unique_documents": {
+      "calibration": 15,
+      "measurement": 17
+    },
+    "cross_split_shared_ids": [],
+    "cross_split_shared_token_hashes": [],
+    "within_split_duplicate_hashes": {
+      "calibration": 0,
+      "measurement": 0
+    },
+    "scope": "selected complete token sequences only; not fuzzy text dedup; settings within each split intentionally overlap"
+  }
+}

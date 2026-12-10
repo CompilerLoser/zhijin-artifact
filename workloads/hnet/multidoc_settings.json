@@ -1,0 +1,180 @@
+{
+  "source_root": "/opt/cfp-workspace/data/intro_motivation_20261027",
+  "selection": "Existing first128 per-split candidate policy: <=4096 qwen tokens including EOS,4..4096 decoded bytes. Source-order first4 then next4 measurement, first4 calibration. No truncation/route/performance selection.",
+  "encoding": "Complete UTF-8 uint8, no specials",
+  "domain": {
+    "max_tokens": 16384,
+    "max_doc_bytes": 4096
+  },
+  "candidate_lengths": {
+    "measurement": [
+      3669,
+      2987,
+      3897,
+      3871,
+      3145,
+      2880,
+      3459,
+      1396,
+      3430,
+      3350
+    ],
+    "calibration": [
+      2524,
+      3560,
+      1987,
+      190,
+      2673,
+      4053,
+      3719,
+      3272
+    ]
+  },
+  "selected_duplicate_hashes": false,
+  "settings": [
+    {
+      "name": "measurement_fourdoc_0",
+      "split": "measurement",
+      "budget_bytes": 16384,
+      "document_indices": [
+        2,
+        6,
+        50,
+        54
+      ],
+      "document_ids": [
+        "train:00003",
+        "train:00009",
+        "train:00059",
+        "train:00063"
+      ],
+      "byte_lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "text_sha256": [
+        "cfe0a4d90fd5147b59a7a6d85134fbd1eff1605923b760b085ada568b92ce7a3",
+        "cb1c13d961045126ae0f94b458ea76f9069a21e26d4239f17ef117f3a4d85350",
+        "0f5c23e9654b0089c4145fde27a9311d3ae1b458a0af6aa501593a140cfeb48f",
+        "05d6fdad3bfa9b4c1fb915834ebcfb0f810c504087d76e99117d5a154710b260"
+      ],
+      "source_rows": [
+        [
+          271,
+          287
+        ],
+        [
+          464,
+          480
+        ],
+        [
+          3717,
+          3733
+        ],
+        [
+          3926,
+          3941
+        ]
+      ],
+      "bytes": 14424
+    },
+    {
+      "name": "measurement_fourdoc_1",
+      "split": "measurement",
+      "budget_bytes": 16384,
+      "document_indices": [
+        58,
+        62,
+        92,
+        94
+      ],
+      "document_ids": [
+        "train:00070",
+        "train:00076",
+        "train:00113",
+        "train:00116"
+      ],
+      "byte_lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "text_sha256": [
+        "1342bfdadc7620a177f416a9791bf0c342ca061f6abbe1841031d26d19904892",
+        "b23c467f155d836f0888831389412c9b791795e4ba7a1165373a6f4e6dc628aa",
+        "e472784602402409d28b5636fc34c27c8ff8bd0862dba459c91584f3a207fac2",
+        "5d2ee7c98d109ff625c4a9bcbc7bd11e25ac3e6448fded8defeb87572cd7ed53"
+      ],
+      "source_rows": [
+        [
+          4557,
+          4573
+        ],
+        [
+          5103,
+          5122
+        ],
+        [
+          6991,
+          7009
+        ],
+        [
+          7132,
+          7149
+        ]
+      ],
+      "bytes": 10880
+    },
+    {
+      "name": "calibration_fourdoc_0",
+      "split": "calibration",
+      "budget_bytes": 16384,
+      "document_indices": [
+        1,
+        13,
+        21,
+        23
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00073",
+        "train:00115",
+        "train:00124"
+      ],
+      "byte_lengths": [
+        2524,
+        3560,
+        1987,
+        190
+      ],
+      "text_sha256": [
+        "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c",
+        "fcb9070a3fe4341790b75ab11e98c114e4f44314f06d993f1cb93ed24ccc1abe",
+        "ad98de75aca3b2d6215bdde9b17203d221e6c338f558a6aff6d4ad388cf5fab0",
+        "72e186d78168ee38271402442d0fa037f362e4e4b97a8d2a7c1d2343b82b568c"
+      ],
+      "source_rows": [
+        [
+          394,
+          406
+        ],
+        [
+          4818,
+          4836
+        ],
+        [
+          7115,
+          7132
+        ],
+        [
+          8030,
+          8034
+        ]
+      ],
+      "bytes": 8261
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+Compiled BLT independent batch-policy profile/recheck PASS;1785506 COMPLETED73s.
+Same4singlecompletedoc calibrationbatches2526/3562/1989/192tokens as1785462;
+unchanged onecompletewarmcycle+3samplecycles/context,fourfactorcoveragecontexts,
+maxrank/sample ->median/batch ->equalweightbatchmean. Diagnosticpacking record
+also retained. Noheldoutcostfeedback/nooracle. Raw full/phase/counters/stats saved.
+Profile/Plan explicitly local_kernel_policy=block_queries-fullgraph-dynamic-v1,
+recipe suffix distinct fromeager; configuration identity remains same mathematical
+research128/global6 definition. Oldeagerprofile cannot satisfycompiledbinding.
+
+Full/flat-only select flat/replicated/flat,objective26.824999ms(variablephases).
+Independentcompiledglobalcost row27.654/rep13.565ms;sharedy2.224ms once.
+All4rankrecheck PASS. Existing2989/3899token packs are observeddevelopmentreplay,
+notfreshblindtest. Newauto/full/flat-only/fixedrep deduplicated,oldrow comparator.
+Sameinit/AdamW and10continuousupdates(2warmcycles+3windows),alternatingorder.
+Maxrankmedianms:rep45.243/46.313,row60.017/61.282.
+Allindividualstepsandrealcommunication/parameterSUM in recheck/rank*.json.
+Dynamo stats remain unique_graphs1/calls_captured120 for every calibration and
+recheckstep; no six-instance/newinput recapture. First-package graph_break{}.
+Cache reused exclusively from completed1785495;totaldu68MiB afterbothjobs.
+No activehandles/cachewriters. No furtherprofile/refit intended.
+
+Profile reproduce:
+  sbatch scripts/profile_blt_research_compile.sbatch
+Uses frozen runs/blt-research-local-compile-profile-source-v1 and explicit private
+cache root in launcher; don't overlap writers to those rankdirs.
+Nooracle replay withinSlurm can use shared entry with compiledrequest:
+  export BLT_SNAPSHOT="$PWD/runs/blt-research-local-compile-profile-source-v1"
+  export BLT_COMPILE_CACHE=/opt/cfp-workspace/cache/cfp-next-baselines-20261210-blt-research-local-compile-1785495
+  export TORCHINDUCTOR_COMPILE_THREADS=1
+  sbatch scripts/train_blt_research.sbatch --profile runs/blt-batch-profile-1785506/request.json --plans runs/blt-batch-profile-1785506/plans --packs 'workloads/blt/manual_profile_holdout.json#new_measurement_1' 'workloads/blt/manual_profile_holdout.json#new_measurement_2'
+Entry selects kernelpolicy fromboundrequest; genericcompiledprofile now records
+explicitpolicy,whileeagerdefault/oldidentity/results remainunchanged.
+Scope:fixedmanual4semanticfixtures,unknownofficialentropycheckpoint; no formal
+Evaluation,allpackinggeneralization or causal eager/compiledspeedupclaim.

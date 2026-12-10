@@ -1,0 +1,1083 @@
+{
+  "plan_sources": [
+    {
+      "path": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-joint-lm-source-v2-layer-config/layer_plans/plan.json",
+      "sha256": "70f7803f11b242d66c5ba2ec93713d8e634b6efa473082eff95c6dc6a4a153c5"
+    },
+    {
+      "path": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-joint-lm-source-v2-layer-config/layer_plans/hca-plan.json",
+      "sha256": "6b9852ed3de7b66a85ee4adf2a8bf1d5628da4ab06e6af0e8c9e3c7b1921da43"
+    }
+  ],
+  "planning_scope": "CSA query/compression joint; per-layer Plans, HCA fixed row; no cross-layer search",
+  "mode": "full",
+  "labels": [
+    "full",
+    "flat_only"
+  ],
+  "equivalent_plans": true,
+  "world": 4,
+  "rank": 1,
+  "configuration": {
+    "vocab_size": 129280,
+    "width": 128,
+    "ratios": [
+      0,
+      0,
+      4,
+      128
+    ],
+    "heads": 8,
+    "head_dim": 32,
+    "query_rank": 64,
+    "index_heads": 8,
+    "index_dim": 16,
+    "rope_dim": 16,
+    "output_groups": 2,
+    "output_rank": 64,
+    "window": 8,
+    "top_k": 2,
+    "expert_width": 256,
+    "experts": 8,
+    "active_experts": 2,
+    "hash_layers": 3,
+    "hash_seed": 917031,
+    "hash_table_path": null,
+    "route_scale": 1.5,
+    "swiglu_limit": 10.0,
+    "hc_mult": 4,
+    "hc_sinkhorn_iters": 20,
+    "hc_eps": 1e-06,
+    "norm_eps": 1e-06,
+    "rope_theta": 10000,
+    "compress_rope_theta": 160000,
+    "original_seq_len": 65536,
+    "rope_factor": 16,
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "compute_dtype": "float32",
+    "kv_accumulation": "float32"
+  },
+  "kernel_policy": "FP32/eager/dropout0; same mathematical model; serial direct reference kernels, SPMD projected recipe",
+  "seed": 314,
+  "optimizer": {
+    "name": "AdamW",
+    "lr": 0.0001,
+    "eps": 1e-08
+  },
+  "step_definition": "one complete pack, CE/pack valid targets + CSA KL/pack tokens; one AdamW; alternating pack0/1; HCA no KL",
+  "inputs": [
+    {
+      "lengths": [
+        836,
+        1593,
+        1114,
+        353
+      ],
+      "tokens": 3896,
+      "targets": 3892,
+      "ids": [
+        "train:00003",
+        "train:00004",
+        "train:00008",
+        "train:00116"
+      ],
+      "sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+    },
+    {
+      "lengths": [
+        3889,
+        58
+      ],
+      "tokens": 3947,
+      "targets": 3945,
+      "ids": [
+        "train:00002",
+        "train:00124"
+      ],
+      "sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+    }
+  ],
+  "plans": [
+    {
+      "full": {
+        "selected": {
+          "query": "row",
+          "attention_compression": "feature",
+          "indexer_compression": "feature",
+          "world": 4
+        },
+        "identity": {
+          "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+          "world": 4,
+          "compute_dtype": "float32",
+          "width": 128,
+          "head_dim": 32,
+          "index_dim": 16,
+          "input_row_width": 512,
+          "recipe": "dsk-csa4-joint-exclusive-phases-v1",
+          "kernel": "FP32 eager full-layer YaRN"
+        },
+        "allowed": {
+          "attention": [
+            "flat",
+            "grouped",
+            "feature"
+          ],
+          "indexer": [
+            "flat",
+            "grouped",
+            "feature"
+          ]
+        },
+        "analysis": {
+          "relation": {
+            "kind": "bounded_offset",
+            "anchor": "ends",
+            "offset": [
+              -7,
+              0
+            ],
+            "expression": "ends[:, None, None] - (branches[None, :, None] + 1) * 4 + 1 + torch.arange(4, device=device)[None, None]",
+            "validity": "(pos[ends, None] >= (branches[None] + 1) * 4 - 1).expand(-1, -1)",
+            "assumptions": [
+              "anchor is a nonnegative token index",
+              "original validity mask retained",
+              "source clipping min=0"
+            ],
+            "propagation": "Compressor softmax/reduction only over window positions; no cross-output-row interaction",
+            "grouping_rule": "interval(anchor, ceil(total_source_rows/world_size))",
+            "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-joint-projected-source-v1/models/dsk_compress.py",
+            "supported_scope": "this affine indexed compressor; unsupported expressions reject grouping"
+          },
+          "projection": "trusted CSA adapter: row source uses row-owner projection; replicated normalized source uses local needed-row projection or local Feature columns",
+          "candidates": {
+            "attention": [
+              "flat",
+              "grouped",
+              "feature"
+            ],
+            "indexer": [
+              "flat",
+              "grouped",
+              "feature"
+            ]
+          },
+          "feature_obligations": [
+            "dimension divides stage SPMD width",
+            "each rotary pair local",
+            "use actual layer YaRN frequency and end_position-3",
+            "cross-feature RMS statistic and adjoint SUM"
+          ],
+          "query_domain": [
+            "row",
+            "replicated"
+          ],
+          "output": "replicated valid KV bank shared by all local consumers",
+          "indexer_source": "input detached; projection parameters remain differentiable",
+          "shared_entry": "one actual raw input/token fetch and paired inverse shared by query and both compression chains; external row->row",
+          "replicated_semantics": "full query/window/mHC/MoE executed, only local output rows seed loss; compression-owner VJP and parameter/input adjoints SUM once, Indexer source detached"
+        },
+        "costs": {
+          "x_query_row": 56.537279626354575,
+          "y_bucket_row": 1.155039994046092,
+          "y_update_row": 0.9322799742221832,
+          "x_query_replicated": 100.30440986156464,
+          "y_bucket_replicated": 1.077860128134489,
+          "y_update_replicated": 0.9270899463444948,
+          "y_shared_entry": 3.4543699584901333,
+          "x_attention_flat": 0.0,
+          "z_row_attention_flat": 4.757420159876347,
+          "y_bank_row_attention_flat": 1.2348697055131197,
+          "z_replicated_attention_flat": 4.009450087323785,
+          "y_bank_replicated_attention_flat": 1.228210050612688,
+          "x_attention_grouped": 0.0,
+          "z_row_attention_grouped": 4.76135010831058,
+          "y_bank_row_attention_grouped": 1.2180199846625328,
+          "z_replicated_attention_grouped": 4.024619935080409,
+          "y_bank_replicated_attention_grouped": 1.3066697865724564,
+          "x_attention_feature": 0.0,
+          "z_row_attention_feature": 4.966519773006439,
+          "y_bank_row_attention_feature": 0.630820170044899,
+          "z_replicated_attention_feature": 5.476930178701878,
+          "y_bank_replicated_attention_feature": 0.6339598912745714,
+          "x_indexer_flat": 0.0,
+          "z_row_indexer_flat": 4.834410035982728,
+          "y_bank_row_indexer_flat": 3.9309801068156958,
+          "z_replicated_indexer_flat": 3.9998998399823904,
+          "y_bank_replicated_indexer_flat": 9.209229843690991,
+          "x_indexer_grouped": 0.0,
+          "z_row_indexer_grouped": 4.7567798756062984,
+          "y_bank_row_indexer_grouped": 3.9113902021199465,
+          "z_replicated_indexer_grouped": 4.001640016213059,
+          "y_bank_replicated_indexer_grouped": 8.138350211083889,
+          "x_indexer_feature": 0.0,
+          "z_row_indexer_feature": 5.194009747356176,
+          "y_bank_row_indexer_feature": 3.310380270704627,
+          "z_replicated_indexer_feature": 5.801650229841471,
+          "y_bank_replicated_indexer_feature": 7.624289952218533
+        },
+        "variables": [
+          "x_query_row",
+          "y_bucket_row",
+          "y_update_row",
+          "x_query_replicated",
+          "y_bucket_replicated",
+          "y_update_replicated",
+          "y_shared_entry",
+          "x_attention_flat",
+          "z_row_attention_flat",
+          "y_bank_row_attention_flat",
+          "z_replicated_attention_flat",
+          "y_bank_replicated_attention_flat",
+          "x_attention_grouped",
+          "z_row_attention_grouped",
+          "y_bank_row_attention_grouped",
+          "z_replicated_attention_grouped",
+          "y_bank_replicated_attention_grouped",
+          "x_attention_feature",
+          "z_row_attention_feature",
+          "y_bank_row_attention_feature",
+          "z_replicated_attention_feature",
+          "y_bank_replicated_attention_feature",
+          "x_indexer_flat",
+          "z_row_indexer_flat",
+          "y_bank_row_indexer_flat",
+          "z_replicated_indexer_flat",
+          "y_bank_replicated_indexer_flat",
+          "x_indexer_grouped",
+          "z_row_indexer_grouped",
+          "y_bank_row_indexer_grouped",
+          "z_replicated_indexer_grouped",
+          "y_bank_replicated_indexer_grouped",
+          "x_indexer_feature",
+          "z_row_indexer_feature",
+          "y_bank_row_indexer_feature",
+          "z_replicated_indexer_feature",
+          "y_bank_replicated_indexer_feature"
+        ],
+        "selected_variables": [
+          "x_attention_feature",
+          "x_indexer_feature",
+          "x_query_row",
+          "y_bank_row_attention_feature",
+          "y_bank_row_indexer_feature",
+          "y_bucket_row",
+          "y_update_row",
+          "z_row_attention_feature",
+          "z_row_indexer_feature"
+        ],
+        "predicted_profiled_step_ms": 72.72632955573499,
+        "oracle": [
+          {
+            "query": "row",
+            "attention": "flat",
+            "indexer": "flat",
+            "ms": 73.38227960281074
+          },
+          {
+            "query": "row",
+            "attention": "flat",
+            "indexer": "grouped",
+            "ms": 73.28505953773856
+          },
+          {
+            "query": "row",
+            "attention": "flat",
+            "indexer": "feature",
+            "ms": 73.12127947807312
+          },
+          {
+            "query": "row",
+            "attention": "grouped",
+            "indexer": "flat",
+            "ms": 73.36935983039439
+          },
+          {
+            "query": "row",
+            "attention": "grouped",
+            "indexer": "grouped",
+            "ms": 73.27213976532221
+          },
+          {
+            "query": "row",
+            "attention": "grouped",
+            "indexer": "feature",
+            "ms": 73.10835970565677
+          },
+          {
+            "query": "row",
+            "attention": "feature",
+            "indexer": "flat",
+            "ms": 72.98732968047261
+          },
+          {
+            "query": "row",
+            "attention": "feature",
+            "indexer": "grouped",
+            "ms": 72.89010961540043
+          },
+          {
+            "query": "row",
+            "attention": "feature",
+            "indexer": "feature",
+            "ms": 72.72632955573499
+          },
+          {
+            "query": "replicated",
+            "attention": "flat",
+            "indexer": "flat",
+            "ms": 124.21051971614361
+          },
+          {
+            "query": "replicated",
+            "attention": "flat",
+            "indexer": "grouped",
+            "ms": 123.14138025976717
+          },
+          {
+            "query": "replicated",
+            "attention": "flat",
+            "indexer": "feature",
+            "ms": 124.42733021453023
+          },
+          {
+            "query": "replicated",
+            "attention": "grouped",
+            "indexer": "flat",
+            "ms": 124.30414929986
+          },
+          {
+            "query": "replicated",
+            "attention": "grouped",
+            "indexer": "grouped",
+            "ms": 123.23500984348357
+          },
+          {
+            "query": "replicated",
+            "attention": "grouped",
+            "indexer": "feature",
+            "ms": 124.52095979824662
+          },
+          {
+            "query": "replicated",
+            "attention": "feature",
+            "indexer": "flat",
+            "ms": 125.08374964818358
+          },
+          {
+            "query": "replicated",
+            "attention": "feature",
+            "indexer": "grouped",
+            "ms": 124.01461019180715
+          },
+          {
+            "query": "replicated",
+            "attention": "feature",
+            "indexer": "feature",
+            "ms": 125.3005601465702
+          }
+        ],
+        "flat_only": false,
+        "memory_bound_bytes": {
+          "row": 5937785280,
+          "replicated": 9159010752
+        },
+        "scope": "single CSA4 row-boundary complete layer; query unary + conditional compression/bank +shared entry +bucket/AdamW. Synchronized profiling approximation, not uninstrumented walltime prediction."
+      },
+      "flat_only": {
+        "selected": {
+          "query": "row",
+          "attention_compression": "feature",
+          "indexer_compression": "feature",
+          "world": 4
+        },
+        "identity": {
+          "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+          "world": 4,
+          "compute_dtype": "float32",
+          "width": 128,
+          "head_dim": 32,
+          "index_dim": 16,
+          "input_row_width": 512,
+          "recipe": "dsk-csa4-joint-exclusive-phases-v1",
+          "kernel": "FP32 eager full-layer YaRN"
+        },
+        "allowed": {
+          "attention": [
+            "flat",
+            "feature"
+          ],
+          "indexer": [
+            "flat",
+            "feature"
+          ]
+        },
+        "analysis": {
+          "relation": {
+            "kind": "bounded_offset",
+            "anchor": "ends",
+            "offset": [
+              -7,
+              0
+            ],
+            "expression": "ends[:, None, None] - (branches[None, :, None] + 1) * 4 + 1 + torch.arange(4, device=device)[None, None]",
+            "validity": "(pos[ends, None] >= (branches[None] + 1) * 4 - 1).expand(-1, -1)",
+            "assumptions": [
+              "anchor is a nonnegative token index",
+              "original validity mask retained",
+              "source clipping min=0"
+            ],
+            "propagation": "Compressor softmax/reduction only over window positions; no cross-output-row interaction",
+            "grouping_rule": "interval(anchor, ceil(total_source_rows/world_size))",
+            "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-joint-projected-source-v1/models/dsk_compress.py",
+            "supported_scope": "this affine indexed compressor; unsupported expressions reject grouping"
+          },
+          "projection": "trusted CSA adapter: row source uses row-owner projection; replicated normalized source uses local needed-row projection or local Feature columns",
+          "candidates": {
+            "attention": [
+              "flat",
+              "grouped",
+              "feature"
+            ],
+            "indexer": [
+              "flat",
+              "grouped",
+              "feature"
+            ]
+          },
+          "feature_obligations": [
+            "dimension divides stage SPMD width",
+            "each rotary pair local",
+            "use actual layer YaRN frequency and end_position-3",
+            "cross-feature RMS statistic and adjoint SUM"
+          ],
+          "query_domain": [
+            "row",
+            "replicated"
+          ],
+          "output": "replicated valid KV bank shared by all local consumers",
+          "indexer_source": "input detached; projection parameters remain differentiable",
+          "shared_entry": "one actual raw input/token fetch and paired inverse shared by query and both compression chains; external row->row",
+          "replicated_semantics": "full query/window/mHC/MoE executed, only local output rows seed loss; compression-owner VJP and parameter/input adjoints SUM once, Indexer source detached"
+        },
+        "costs": {
+          "x_query_row": 56.537279626354575,
+          "y_bucket_row": 1.155039994046092,
+          "y_update_row": 0.9322799742221832,
+          "x_query_replicated": 100.30440986156464,
+          "y_bucket_replicated": 1.077860128134489,
+          "y_update_replicated": 0.9270899463444948,
+          "y_shared_entry": 3.4543699584901333,
+          "x_attention_flat": 0.0,
+          "z_row_attention_flat": 4.757420159876347,
+          "y_bank_row_attention_flat": 1.2348697055131197,
+          "z_replicated_attention_flat": 4.009450087323785,
+          "y_bank_replicated_attention_flat": 1.228210050612688,
+          "x_attention_feature": 0.0,
+          "z_row_attention_feature": 4.966519773006439,
+          "y_bank_row_attention_feature": 0.630820170044899,
+          "z_replicated_attention_feature": 5.476930178701878,
+          "y_bank_replicated_attention_feature": 0.6339598912745714,
+          "x_indexer_flat": 0.0,
+          "z_row_indexer_flat": 4.834410035982728,
+          "y_bank_row_indexer_flat": 3.9309801068156958,
+          "z_replicated_indexer_flat": 3.9998998399823904,
+          "y_bank_replicated_indexer_flat": 9.209229843690991,
+          "x_indexer_feature": 0.0,
+          "z_row_indexer_feature": 5.194009747356176,
+          "y_bank_row_indexer_feature": 3.310380270704627,
+          "z_replicated_indexer_feature": 5.801650229841471,
+          "y_bank_replicated_indexer_feature": 7.624289952218533
+        },
+        "variables": [
+          "x_query_row",
+          "y_bucket_row",
+          "y_update_row",
+          "x_query_replicated",
+          "y_bucket_replicated",
+          "y_update_replicated",
+          "y_shared_entry",
+          "x_attention_flat",
+          "z_row_attention_flat",
+          "y_bank_row_attention_flat",
+          "z_replicated_attention_flat",
+          "y_bank_replicated_attention_flat",
+          "x_attention_feature",
+          "z_row_attention_feature",
+          "y_bank_row_attention_feature",
+          "z_replicated_attention_feature",
+          "y_bank_replicated_attention_feature",
+          "x_indexer_flat",
+          "z_row_indexer_flat",
+          "y_bank_row_indexer_flat",
+          "z_replicated_indexer_flat",
+          "y_bank_replicated_indexer_flat",
+          "x_indexer_feature",
+          "z_row_indexer_feature",
+          "y_bank_row_indexer_feature",
+          "z_replicated_indexer_feature",
+          "y_bank_replicated_indexer_feature"
+        ],
+        "selected_variables": [
+          "x_attention_feature",
+          "x_indexer_feature",
+          "x_query_row",
+          "y_bank_row_attention_feature",
+          "y_bank_row_indexer_feature",
+          "y_bucket_row",
+          "y_update_row",
+          "z_row_attention_feature",
+          "z_row_indexer_feature"
+        ],
+        "predicted_profiled_step_ms": 72.72632955573499,
+        "oracle": [
+          {
+            "query": "row",
+            "attention": "flat",
+            "indexer": "flat",
+            "ms": 73.38227960281074
+          },
+          {
+            "query": "row",
+            "attention": "flat",
+            "indexer": "feature",
+            "ms": 73.12127947807312
+          },
+          {
+            "query": "row",
+            "attention": "feature",
+            "indexer": "flat",
+            "ms": 72.98732968047261
+          },
+          {
+            "query": "row",
+            "attention": "feature",
+            "indexer": "feature",
+            "ms": 72.72632955573499
+          },
+          {
+            "query": "replicated",
+            "attention": "flat",
+            "indexer": "flat",
+            "ms": 124.21051971614361
+          },
+          {
+            "query": "replicated",
+            "attention": "flat",
+            "indexer": "feature",
+            "ms": 124.42733021453023
+          },
+          {
+            "query": "replicated",
+            "attention": "feature",
+            "indexer": "flat",
+            "ms": 125.08374964818358
+          },
+          {
+            "query": "replicated",
+            "attention": "feature",
+            "indexer": "feature",
+            "ms": 125.3005601465702
+          }
+        ],
+        "flat_only": true,
+        "memory_bound_bytes": {
+          "row": 5937785280,
+          "replicated": 9159010752
+        },
+        "scope": "single CSA4 row-boundary complete layer; query unary + conditional compression/bank +shared entry +bucket/AdamW. Synchronized profiling approximation, not uninstrumented walltime prediction."
+      }
+    },
+    {
+      "full": {
+        "selected": {
+          "query": "row",
+          "attention_compression": "feature",
+          "indexer_compression": "none",
+          "world": 4
+        },
+        "identity": {
+          "configuration_sha256": "f14a4ddd4747be5be53999234031f8bed84cf60a291567d6abf0e8b9db66f83b",
+          "world": 4,
+          "compute_dtype": "float32",
+          "width": 128,
+          "head_dim": 32,
+          "index_dim": 16,
+          "input_row_width": 512,
+          "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+          "ratio": 128,
+          "indexer": false,
+          "kernel": "FP32 eager full-layer YaRN"
+        },
+        "ratio": 128,
+        "indexer": false,
+        "allowed": [
+          "flat",
+          "grouped",
+          "feature"
+        ],
+        "variables": [
+          "x_query_row",
+          "y_metadata",
+          "y_parameters",
+          "x_flat",
+          "z_row_flat",
+          "y_bank_flat",
+          "x_grouped",
+          "z_row_grouped",
+          "y_bank_grouped",
+          "x_feature",
+          "z_row_feature",
+          "y_bank_feature"
+        ],
+        "estimated_scope_ms": 6.946589171886444,
+        "flat_only": false,
+        "parameter_shapes": {
+          "p.attention__compress__bias": [
+            128,
+            32
+          ],
+          "p.attention__compress__gate": [
+            128,
+            32
+          ],
+          "p.attention__compress__kv": [
+            128,
+            32
+          ],
+          "p.attention__compress__norm": [
+            32
+          ],
+          "p.attention__out_a": [
+            2,
+            128,
+            64
+          ],
+          "p.attention__out_b": [
+            128,
+            128
+          ],
+          "p.attention__q_down": [
+            128,
+            64
+          ],
+          "p.attention__q_norm": [
+            64
+          ],
+          "p.attention__q_up": [
+            64,
+            256
+          ],
+          "p.attention__sink": [
+            8
+          ],
+          "p.attention__window_kv": [
+            128,
+            32
+          ],
+          "p.attention__window_norm": [
+            32
+          ],
+          "p.attn_norm": [
+            128
+          ],
+          "p.ffn_norm": [
+            128
+          ],
+          "p.hc_attn__base": [
+            24
+          ],
+          "p.hc_attn__fn": [
+            512,
+            24
+          ],
+          "p.hc_attn__scale": [
+            3
+          ],
+          "p.hc_ffn__base": [
+            24
+          ],
+          "p.hc_ffn__fn": [
+            512,
+            24
+          ],
+          "p.hc_ffn__scale": [
+            3
+          ],
+          "p.moe__experts__down": [
+            8,
+            256,
+            128
+          ],
+          "p.moe__experts__gate": [
+            8,
+            128,
+            256
+          ],
+          "p.moe__experts__up": [
+            8,
+            128,
+            256
+          ],
+          "p.moe__gate": [
+            128,
+            8
+          ],
+          "p.moe__shared__down": [
+            256,
+            128
+          ],
+          "p.moe__shared__gate": [
+            128,
+            256
+          ],
+          "p.moe__shared__up": [
+            128,
+            256
+          ]
+        },
+        "parameter_elements": 984510,
+        "semantics": "trusted HCA128 adapter: current complete block only, offsets[-127,0], per-document reset, shared pointwise projection, all causal visible blocks; no top-k/KL",
+        "scope": "independent one-layer row-query compression choice; no cross-layer or pipeline search; excludes invariant noncompression decoder compute"
+      },
+      "flat_only": {
+        "selected": {
+          "query": "row",
+          "attention_compression": "feature",
+          "indexer_compression": "none",
+          "world": 4
+        },
+        "identity": {
+          "configuration_sha256": "f14a4ddd4747be5be53999234031f8bed84cf60a291567d6abf0e8b9db66f83b",
+          "world": 4,
+          "compute_dtype": "float32",
+          "width": 128,
+          "head_dim": 32,
+          "index_dim": 16,
+          "input_row_width": 512,
+          "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+          "ratio": 128,
+          "indexer": false,
+          "kernel": "FP32 eager full-layer YaRN"
+        },
+        "ratio": 128,
+        "indexer": false,
+        "allowed": [
+          "flat",
+          "feature"
+        ],
+        "variables": [
+          "x_query_row",
+          "y_metadata",
+          "y_parameters",
+          "x_flat",
+          "z_row_flat",
+          "y_bank_flat",
+          "x_feature",
+          "z_row_feature",
+          "y_bank_feature"
+        ],
+        "estimated_scope_ms": 6.946589171886444,
+        "flat_only": true,
+        "parameter_shapes": {
+          "p.attention__compress__bias": [
+            128,
+            32
+          ],
+          "p.attention__compress__gate": [
+            128,
+            32
+          ],
+          "p.attention__compress__kv": [
+            128,
+            32
+          ],
+          "p.attention__compress__norm": [
+            32
+          ],
+          "p.attention__out_a": [
+            2,
+            128,
+            64
+          ],
+          "p.attention__out_b": [
+            128,
+            128
+          ],
+          "p.attention__q_down": [
+            128,
+            64
+          ],
+          "p.attention__q_norm": [
+            64
+          ],
+          "p.attention__q_up": [
+            64,
+            256
+          ],
+          "p.attention__sink": [
+            8
+          ],
+          "p.attention__window_kv": [
+            128,
+            32
+          ],
+          "p.attention__window_norm": [
+            32
+          ],
+          "p.attn_norm": [
+            128
+          ],
+          "p.ffn_norm": [
+            128
+          ],
+          "p.hc_attn__base": [
+            24
+          ],
+          "p.hc_attn__fn": [
+            512,
+            24
+          ],
+          "p.hc_attn__scale": [
+            3
+          ],
+          "p.hc_ffn__base": [
+            24
+          ],
+          "p.hc_ffn__fn": [
+            512,
+            24
+          ],
+          "p.hc_ffn__scale": [
+            3
+          ],
+          "p.moe__experts__down": [
+            8,
+            256,
+            128
+          ],
+          "p.moe__experts__gate": [
+            8,
+            128,
+            256
+          ],
+          "p.moe__experts__up": [
+            8,
+            128,
+            256
+          ],
+          "p.moe__gate": [
+            128,
+            8
+          ],
+          "p.moe__shared__down": [
+            256,
+            128
+          ],
+          "p.moe__shared__gate": [
+            128,
+            256
+          ],
+          "p.moe__shared__up": [
+            128,
+            256
+          ]
+        },
+        "parameter_elements": 984510,
+        "semantics": "trusted HCA128 adapter: current complete block only, offsets[-127,0], per-document reset, shared pointwise projection, all causal visible blocks; no top-k/KL",
+        "scope": "independent one-layer row-query compression choice; no cross-layer or pipeline search; excludes invariant noncompression decoder compute"
+      }
+    }
+  ],
+  "source_manifest_sha256": "1b89b1e15e868c75f5f92d30cc32c992d681be2f93d82e2780d23cda56095f27",
+  "warmup_steps": 1,
+  "warmup_seconds": 1.4770533489063382,
+  "baseline_allocated": 584483840,
+  "windows": [
+    {
+      "step_indices": [
+        1
+      ],
+      "pack_indices": [
+        1
+      ],
+      "window_seconds": 0.2059193253517151,
+      "ms_per_optimizer_step": 205.9193253517151,
+      "last_global_loss": 11.790221214294434,
+      "peak_allocated": 2587411456,
+      "peak_reserved": 2858418176,
+      "end_allocated": 584484864
+    },
+    {
+      "step_indices": [
+        2
+      ],
+      "pack_indices": [
+        0
+      ],
+      "window_seconds": 0.1747935712337494,
+      "ms_per_optimizer_step": 174.7935712337494,
+      "last_global_loss": 11.715293884277344,
+      "peak_allocated": 2559522816,
+      "peak_reserved": 2858418176,
+      "end_allocated": 584484864
+    },
+    {
+      "step_indices": [
+        3
+      ],
+      "pack_indices": [
+        1
+      ],
+      "window_seconds": 0.17659629881381989,
+      "ms_per_optimizer_step": 176.59629881381989,
+      "last_global_loss": 11.698406219482422,
+      "peak_allocated": 2587412480,
+      "peak_reserved": 2858418176,
+      "end_allocated": 584484864
+    }
+  ],
+  "parameter_bucket": {
+    "cores": [
+      {
+        "query": "row",
+        "input_rows": 987,
+        "output_rows": 987,
+        "window": {
+          "incoming_value_rows": 7,
+          "outgoing_value_rows": 7,
+          "row_width": 32,
+          "request_ids_sent": 7,
+          "request_ids_received": 7,
+          "count_vector_elements": 4,
+          "forward_values_tx_rx_bytes": 1792,
+          "reverse_values_tx_rx_bytes": 1792
+        },
+        "compression": [
+          {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 987,
+            "projection_columns": 128,
+            "local_pool_columns": 8,
+            "local_pool_rows": 986,
+            "valid_KV": 986,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 986,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              987,
+              987,
+              987,
+              987
+            ]
+          },
+          {
+            "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 987,
+            "projection_columns": 64,
+            "local_pool_columns": 4,
+            "local_pool_rows": 986,
+            "valid_KV": 986,
+            "bank": "feature all-gather / reduce-scatter",
+            "source_protocol": "row->feature all-to-all + inverse",
+            "feature_norm_scalar_elements": 986,
+            "feature_norm_collectives": 2,
+            "projection_and_parameter_policy": "one row-owner kv/gate projection per chain, replicated parameters, caller performs final SUM",
+            "source_counts": [
+              987,
+              987,
+              987,
+              987
+            ]
+          }
+        ],
+        "parameter_allreduce_elements": 0,
+        "parameter_allreduce_tensors": 0,
+        "parameter_allreduce_calls": 0
+      },
+      {
+        "ratio": 128,
+        "query": "row",
+        "indexer": false,
+        "KL": false,
+        "window": {
+          "incoming_value_rows": 7,
+          "outgoing_value_rows": 7,
+          "row_width": 32,
+          "request_ids_sent": 7,
+          "request_ids_received": 7,
+          "count_vector_elements": 4,
+          "forward_values_tx_rx_bytes": 1792,
+          "reverse_values_tx_rx_bytes": 1792
+        },
+        "compression": [
+          {
+            "ratio": 128,
+            "recipe": "dsk-hca128-rowowner-projection-feature-bank-v1",
+            "strategy": "feature",
+            "source_rows": 987,
+            "projection_columns": 64,
+            "local_pool_columns": 8,
+            "local_pool_rows": 30,
+            "valid_KV": 30,
+            "bank": "feature all-gather / reduce-scatter",
+            "indexer": false,
+            "feature_norm_collectives": 2,
+            "source_counts": [
+              987,
+              987,
+              987,
+              987
+            ]
+          }
+        ],
+        "parameter_allreduce_calls": 0
+      }
+    ],
+    "labels": {
+      "incoming_value_rows": 1,
+      "outgoing_value_rows": 1,
+      "row_width": 1,
+      "request_ids_sent": 1,
+      "request_ids_received": 1,
+      "count_vector_elements": 4,
+      "forward_values_tx_rx_bytes": 8,
+      "reverse_values_tx_rx_bytes": 0
+    },
+    "reverse_layer_order": [
+      1,
+      0
+    ],
+    "boundary_input_grad_norms": [
+      0.06358101963996887,
+      0.02789747714996338
+    ],
+    "paired_records_remaining": 0,
+    "total_parameter_SUM_calls": 1,
+    "total_parameter_SUM_payload_bytes": 140355140
+  },
+  "memory_bound": {
+    "token_upper_bound": 4096,
+    "observed_tokens": 3947,
+    "vocab": 129280,
+    "parameters": 35088785,
+    "layers": 2,
+    "fixed_embedding_head_parameter_optimizer_bytes": 1059131552,
+    "core_parameter_optimizer_bytes": 63709568,
+    "parameter_optimizer_bucket_bytes": 1122841120,
+    "vocab_workspace_bytes": 16328581120,
+    "core_workspace_margin_bytes": 8589934592,
+    "per_rank_bound_bytes": 26041356832,
+    "world": 4,
+    "note": "Core Plan does not estimate embedding/head; includes full-token oracle logits conservatively, no TP head.",
+    "replicated_query_workspace_extra_bytes": 0,
+    "replicated_budget_note": "Additional full-token raw entry/normalized/projection and full query x KV score workspaces, never divided by world; existing vocab/head budget counted once; base generic core margin retained conservatively."
+  },
+  "oracle_present": false,
+  "scope": "prototype diagnostic, no formal evaluation or scaling claim"
+}

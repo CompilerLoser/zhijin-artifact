@@ -1,0 +1,276 @@
+[
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "calibration_default4096",
+    "n": 3947,
+    "mode": "flat",
+    "median_ms": 6.89547872543335,
+    "min_ms": 6.873175144195557,
+    "max_ms": 6.902829170227051,
+    "remote_payload_bytes": {
+      "projected_source/ids": 2296,
+      "projected_source/payload": 73472,
+      "projected_source/inverse": 73472
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "projected_source/counts": 128,
+      "projected_source/ids": 30720,
+      "projected_source/payload": 983040,
+      "projected_source/inverse": 983040,
+      "parameter/SUM": 197120
+    },
+    "call_count_sum_ranks": {
+      "projected_source/counts": 4,
+      "projected_source/ids": 4,
+      "projected_source/payload": 4,
+      "projected_source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 986,
+        "projected_rows": 986,
+        "projection_columns": 64,
+        "requested_rows": 896,
+        "blocks": 7,
+        "output_rows": 7
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 1024,
+        "blocks": 8,
+        "output_rows": 8
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 896,
+        "blocks": 7,
+        "output_rows": 7
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 1024,
+        "blocks": 8,
+        "output_rows": 8
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "calibration_default4096",
+    "n": 3947,
+    "mode": "segment",
+    "median_ms": 8.393733024597168,
+    "min_ms": 8.392607688903809,
+    "max_ms": 8.403524398803711,
+    "remote_payload_bytes": {
+      "projected_source/ids": 1272,
+      "projected_source/payload": 40704,
+      "output/ids": 8,
+      "output/payload": 128,
+      "output/inverse": 128,
+      "projected_source/inverse": 40704
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "projected_source/counts": 128,
+      "projected_source/ids": 30720,
+      "projected_source/payload": 983040,
+      "output/counts": 128,
+      "output/ids": 240,
+      "output/payload": 3840,
+      "output/inverse": 3840,
+      "projected_source/inverse": 983040,
+      "parameter/SUM": 197120
+    },
+    "call_count_sum_ranks": {
+      "projected_source/counts": 4,
+      "projected_source/ids": 4,
+      "projected_source/payload": 4,
+      "output/counts": 4,
+      "output/ids": 4,
+      "output/payload": 4,
+      "output/inverse": 4,
+      "projected_source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 986,
+        "projected_rows": 986,
+        "projection_columns": 64,
+        "requested_rows": 896,
+        "blocks": 7,
+        "output_rows": 7
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 1024,
+        "blocks": 8,
+        "output_rows": 8
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 1024,
+        "blocks": 8,
+        "output_rows": 7
+      },
+      {
+        "source_rows": 987,
+        "projected_rows": 987,
+        "projection_columns": 64,
+        "requested_rows": 896,
+        "blocks": 7,
+        "output_rows": 8
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "flat",
+    "median_ms": 6.586750030517578,
+    "min_ms": 6.576222896575928,
+    "max_ms": 6.645134449005127,
+    "remote_payload_bytes": {
+      "projected_source/ids": 2496,
+      "projected_source/payload": 79872,
+      "projected_source/inverse": 79872
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "projected_source/counts": 128,
+      "projected_source/ids": 61440,
+      "projected_source/payload": 1966080,
+      "projected_source/inverse": 1966080,
+      "parameter/SUM": 197120
+    },
+    "call_count_sum_ranks": {
+      "projected_source/counts": 4,
+      "projected_source/ids": 4,
+      "projected_source/payload": 4,
+      "projected_source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2004,
+        "projected_rows": 2004,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      }
+    ]
+  },
+  {
+    "width": 128,
+    "dim": 32,
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "mode": "segment",
+    "median_ms": 8.442737579345703,
+    "min_ms": 8.391183853149414,
+    "max_ms": 8.483999252319336,
+    "remote_payload_bytes": {
+      "projected_source/ids": 1472,
+      "projected_source/payload": 47104,
+      "output/ids": 8,
+      "output/payload": 128,
+      "output/inverse": 128,
+      "projected_source/inverse": 47104
+    },
+    "collective_operand_bytes_sum_ranks": {
+      "projected_source/counts": 128,
+      "projected_source/ids": 61440,
+      "projected_source/payload": 1966080,
+      "output/counts": 128,
+      "output/ids": 480,
+      "output/payload": 7680,
+      "output/inverse": 7680,
+      "projected_source/inverse": 1966080,
+      "parameter/SUM": 197120
+    },
+    "call_count_sum_ranks": {
+      "projected_source/counts": 4,
+      "projected_source/ids": 4,
+      "projected_source/payload": 4,
+      "output/counts": 4,
+      "output/ids": 4,
+      "output/payload": 4,
+      "output/inverse": 4,
+      "projected_source/inverse": 4,
+      "parameter/SUM": 4
+    },
+    "work": [
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 2048,
+        "blocks": 16,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2003,
+        "projected_rows": 2003,
+        "projection_columns": 64,
+        "requested_rows": 1792,
+        "blocks": 14,
+        "output_rows": 15
+      },
+      {
+        "source_rows": 2004,
+        "projected_rows": 2004,
+        "projection_columns": 64,
+        "requested_rows": 1920,
+        "blocks": 15,
+        "output_rows": 15
+      }
+    ]
+  }
+]

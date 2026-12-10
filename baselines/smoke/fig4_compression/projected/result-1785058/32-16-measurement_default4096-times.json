@@ -1,0 +1,84 @@
+{
+  "width": 32,
+  "dim": 16,
+  "rope_dim": 8,
+  "n": 3896,
+  "lengths": [
+    836,
+    1593,
+    1114,
+    353
+  ],
+  "setting_identity": {
+    "document_ids": [
+      "train:00003",
+      "train:00004",
+      "train:00008",
+      "train:00116"
+    ],
+    "split": "measurement",
+    "selected_tokens_sha256": "322a2e90a8fb12f9de83beb272ae21df0acfa16ad5db5b9be94a3379b03793d9"
+  },
+  "times": [
+    {
+      "window": 0,
+      "mode": "replicate",
+      "max_rank_ms": 7.190965175628662
+    },
+    {
+      "window": 0,
+      "mode": "feature",
+      "max_rank_ms": 8.265825271606445
+    },
+    {
+      "window": 0,
+      "mode": "flat",
+      "max_rank_ms": 7.063265800476074
+    },
+    {
+      "window": 0,
+      "mode": "segment",
+      "max_rank_ms": 8.64407730102539
+    },
+    {
+      "window": 1,
+      "mode": "segment",
+      "max_rank_ms": 8.816993713378906
+    },
+    {
+      "window": 1,
+      "mode": "flat",
+      "max_rank_ms": 7.070529460906982
+    },
+    {
+      "window": 1,
+      "mode": "feature",
+      "max_rank_ms": 8.282645225524902
+    },
+    {
+      "window": 1,
+      "mode": "replicate",
+      "max_rank_ms": 7.145887851715088
+    },
+    {
+      "window": 2,
+      "mode": "replicate",
+      "max_rank_ms": 7.123823642730713
+    },
+    {
+      "window": 2,
+      "mode": "feature",
+      "max_rank_ms": 8.2471342086792
+    },
+    {
+      "window": 2,
+      "mode": "flat",
+      "max_rank_ms": 7.073039531707764
+    },
+    {
+      "window": 2,
+      "mode": "segment",
+      "max_rank_ms": 8.649030685424805
+    }
+  ]
+}

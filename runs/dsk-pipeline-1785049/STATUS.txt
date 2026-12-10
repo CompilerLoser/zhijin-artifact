@@ -1,0 +1,45 @@
+STATUS: COMPLETE — cross-node PP2 x SPMD4, 2026-12-10 Beijing
+Remote root: /opt/cfp-workspace/src/cfp_next/experment
+
+Job1785049 COMPLETED33s, all8 ranks PASS. This was the single authorized8GPU combination check; no4GPU rerun or additional GPU job. No active owned job/PID remains.
+
+Changes:
+scripts/check_dsk_pipeline.py derives stage width=world/2 (supported4/8), constructs corresponding stage and P2P groups, gathers hostname/rank mapping and asserts stage separation on8GPU. Validation lives in a function scope so all oracle/intermediate local references can be released before timing.
+scripts/dsk_pipeline_training.py performs two warm full optimizer steps then three single-step diagnostic windows (each has both variable microbatches). Completed records and send-packet buffers are released immediately after matching backward/completion, before optimizer update.
+cfp/runtime/dsk_pipeline.py skips route audit copies when audit_routes=False; numeric kernels/protocol unchanged.
+scripts/check_dsk_pipeline_8.sbatch runs2nodes x4GPUs, node-ranked torchrun. Snapshot script includes new entry/launcher/helper.
+No additional common transport/executor/numerical model changes this package. Unbatched P2P retained deliberately: no simultaneous protocol change or overlap claim; raw warnings remain.
+
+Executable version/command:
+runs/dsk-pipeline-source-v2-crossnode/manifest.json, fixed executable snapshot including common runtime and frozen old numerical reference source. Executed from snapshot with explicit package roots; no execution dependency changed while running.
+DSK_SNAPSHOT=$PWD/runs/dsk-pipeline-source-v2-crossnode sbatch scripts/check_dsk_pipeline_8.sbatch
+
+Actual topology (also in each rank JSON):
+ranks0,1,2,3: stage0, SPMD0,1,2,3, cluster-node.
+ranks4,5,6,7: stage1, SPMD0,1,2,3, cluster-node.
+P2P pairs0<->4,1<->5,2<->6,3<->7. Stage parameter SUM scoped to four-rank local stage group.
+Fixed1F1B and two independent live stage0 records retained, with per-invocation IDs/shapes/lengths/paired adjoints; each stage1 invocation is processed and returned before its next forward.
+Same complete640/1082-token microbatches, two validation AdamW steps, FP32/dropout0/lr1e-4/eps1e-8 and original rtol1e-3/atol2e-5. Total1722 tokens/1718 valid targets per optimizer step. CE/globalvalid and sum-layer-KL/globaltokens normalization unchanged; legal row/flat/flat core Plan width4. No pipeline-global/mesh search.
+
+Validation:
+All8 PASS, all top-k-set/MoE mismatches zero; stage input adjoints, stage0 output boundary, stage1 logits, full loss, all local stage parameter gradients and updates checked.
+Max gradient abs6.79865e-8; worst relative1.89895e-4 is near-zero hc_head_base (reference norm2.04294e-6, maxabs2.26009e-10).
+Max loss abs9.53674e-7; logits abs1.24685e-5; parameter update abs4.13787e-6.
+Original near-zero diagnostics and warnings retained in rank JSON/log; no thresholds or epsilon changed.
+Validation peak includes serial reference state and completed audit activations, recorded separately from the following measurement.
+
+Training-only diagnostic:
+Before measuring: serial model/optimizer, completed validation tensors and all temporary validation-local references released; gc/synchronize/empty_cache, route auditing off. The stage model and its persistent AdamW state are retained. During steps, matching P2P work is completed and packet/record references released. Two warm steps, then three single-step windows; global loss aggregation after timed windows.
+Max-rank full two-microbatch forward/backward/stage-bucket/AdamW times:218.11748,205.95915,207.13704 ms (median207.13704).
+Stage0 max allocated381,554,176 bytes / reserved488,636,416.
+Stage1 max allocated877,105,664 bytes / reserved1,407,188,992.
+Stage baselines allocated after warmup ~300.91/300.95MB, no oracle.
+Conservative stage training bounds max9,264,654,784 /12,093,602,400 bytes cover stage state, in-flight activation and communication buffers plus conservative workspace/vocab allowance; all measured allocated peaks below them. Same tiny-model scope, not a general memory guarantee.
+Timing is prototype diagnosis only: no PP throughput speedup, no fair comparison with old SPMD2 configuration, no demonstrated communication/compute overlap. Unbatched NCCL P2P serialization remains visible.
+
+Evidence:
+runs/dsk-pipeline-1785049/rank0..7.json (validation + training_only sections), summary.json, slurm.log.
+Prior4GPU evidence and warning log in runs/dsk-pipeline-1785044/ remain unchanged.
+No data/weight/environment downloads, no full-root scan. Current active own work: NONE.
+Handoff: cross-node stage-group/P2P correctness and no-oracle memory diagnostic complete; wait for coordinator/B strategy results before expanding mainline features or experiments.
+

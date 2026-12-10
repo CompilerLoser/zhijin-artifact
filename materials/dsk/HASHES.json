@@ -1,0 +1,14 @@
+{
+  "LICENSE": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+  "config.json": "b628e63398a645abc711d92207f8737dd8140f7a4ef1e0a5b3616019e0ddd818",
+  "repository.json": "d2b2ff181cdb0a4e2f720e49b9a3806ebb6ed3594be6735193a5582279519996",
+  "fetch_inference.py": "02880117a7214ce2c9abd66a9e0dd18627fe4d665efbc0e04a8b0712f53483fa",
+  "INFERENCE_SOURCE.json": "2ff9a2f6e7e3d79270952c755b2f8fe2d3dbd6a215b788bdc599532a5aa1d1e2",
+  "SOURCE.txt": "ad7c818e9818446e6ec3be5c0d2dfab41b98efa785a791cf5779f4e7dd0a568e",
+  "COMPRESSION.md": "421b080b629014d595f40a25b65951262f0f4440c02ed3bb1445b8593591b9d3",
+  "inference/kernel.py": "59b325083d7103975cba025bd0d60ea343bb82d8fff53088afb7c04bd380c0c2",
+  "inference/requirements.txt": "857e0b8b58e41cabe16e55bf4ab7ff791677c53b25f0f3e104ef85227cd11eab",
+  "inference/config.json": "6cc6f816ca73a8d38750194e330398e4f6955b4b45f674f7d29c96da14ccb733",
+  "inference/model.py": "ce962f1face79d4f633d36436576214057a7e11443c9789935e1deb5c6cd1d71",
+  "inference/README.md": "b9fe8027f91f2160b46582b61eaaf7b9873b3da36ee9f98bc76a900e7c1fed94"
+}

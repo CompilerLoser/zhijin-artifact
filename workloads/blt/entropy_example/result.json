@@ -1,0 +1,25 @@
+[
+  {
+    "documents": 1,
+    "tokens": 81,
+    "patches": 23,
+    "offsets": [
+      0,
+      81
+    ],
+    "official_helpers": "PASS",
+    "published_loader": "PASS"
+  },
+  {
+    "documents": 2,
+    "tokens": 162,
+    "patches": 46,
+    "offsets": [
+      0,
+      81,
+      162
+    ],
+    "official_helpers": "PASS",
+    "published_loader": "PASS"
+  }
+]

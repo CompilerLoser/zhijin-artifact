@@ -1,0 +1,45 @@
+\section{Executing Strategies with Dynamic Membership}
+\label{sec:training-execution}
+
+Before training begins, \sysname{} lowers the static plan from Section~\ref{sec:joint-planning} into executable distributed code and variable-length storage structures for each selected strategy and shared conversion.
+Confining physical storage layout to this lowering stage keeps the grouping rules and strategy interfaces above independent of the target backend.
+The compiled program fixes grouping rules, device shardings, and conversion structure once, while runtime execution establishes and records group correspondences at selected \texttt{Regroup} boundaries for reuse by grouped computation and \texttt{Ungroup} conversions.
+Every training step follows a single causal timeline: materialize group correspondences once runtime indices are ready, execute variable-length forward computation and shared conversions, and reuse those correspondences during the backward pass.
+
+\subsection{Variable-Length Execution via Boundary-Amortized Metadata}
+\label{sec:training-dispatch}
+
+\textbf{Amortizing membership metadata across grouped chains.}
+Re-parsing indices or recomputing group assignments at every operator would erode the communication savings of grouped execution.
+Instead, immediately after an index-producing operator completes, \sysname{} runs a single lightweight metadata step at the selected \texttt{Regroup} boundary to evaluate the plan's grouping rule on the current batch's indices.
+This step materializes per-group member counts and the correspondence between original flat positions and grouped positions, reducing to compact per-group segment offsets when intra-group elements preserve contiguous order and recording explicit position mappings otherwise.
+All downstream operators continuing along $g$ reuse this materialized correspondence directly to resolve local input addresses without re-inspecting raw indices.
+When an intermediate operator changes per-group member counts, such as filtering or one-to-many expansion, it updates the output correspondence incrementally from its element mapping so subsequent grouped operators continue without interruption.
+
+\textbf{Direct grouped production and deduplicated variable-length transfers.}
+Materializing a full flat tensor before grouping, or padding variable-length groups to fixed static capacities, wastes both memory bandwidth and collective traffic.
+When \texttt{Regroup} is placed on an index input, lowering fuses group construction into the indexed producer so that each device fetches only the deduplicated remote source elements required by its assigned groups and writes results directly into variable-length grouped buffers sized to the batch's actual member counts.
+Because participating devices share the same deterministic grouping rule and exchange lightweight count metadata when group sizes vary across ranks, cross-device transfers move only valid elements without padding slots or multi-version dispatch.
+Where downstream consumers require flat layout, each activated \texttt{Ungroup} executes once per target interface, fusing local reordering with cross-device transfer when device ownership changes, and supplies all matching consumers.
+
+\subsection{Paired Backward Execution and Pipeline Composition}
+\label{sec:training-generate}
+
+\textbf{Per-invocation correspondence binding.}
+Across training iterations, and across concurrent microbatches within a single gradient-accumulation step, the same slot inside a grouped tensor can hold different logical elements.
+Differentiating against stale or overwritten metadata would therefore route gradients to wrong positions.
+To guarantee exact gradients, every forward invocation saves its materialized group correspondences alongside its intermediate activations in an invocation-specific record that remains live until its paired backward pass completes.
+
+\textbf{Gradient routing, deduplicated accumulation, and reverse conversions.}
+During the backward pass, each operator runs its paired backward strategy guided by its saved forward record.
+Pointwise and group-independent operators propagate gradients directly along the grouped dimension $g$.
+Whenever a forward operation reads a single source element for multiple outputs, such as shared boundary tokens read by neighboring groups or one-to-many expansions, the backward strategy uses the saved correspondence to scatter-add gradients from all consuming uses back into their original source positions, summing repeated local uses before cross-device transfer.
+Similarly, each shared conversion executes its reverse transformation once on the summed gradients arriving from all consumers that shared its forward output.
+Parameter gradients return to the plan's persistent parameter shardings and accumulate across microbatches until the optimizer update boundary.
+
+\textbf{Composing with pipeline parallelism.}
+Combining intra-stage dynamic grouping with pipeline parallelism risks interface mismatches across stages or metadata interference among concurrent in-flight microbatches.
+\sysname{} avoids both by preserving uniform flat tensor interfaces at pipeline stage boundaries, accounting for the corresponding boundary conversions in Section~\ref{sec:joint-planning}, while executing grouped subgraphs inside each stage under the standard pipeline schedule.
+Because each microbatch binds its own correspondence record until its matching backward pass finishes, multiple in-flight microbatches execute with distinct group distributions safely within the stage memory budget enforced at planning time.
+When input metadata is determined directly by the data loader, membership construction for an upcoming batch can overlap with current computation, whereas model-internal indices enter the exact same execution flow as soon as they are produced.
+

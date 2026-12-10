@@ -1,0 +1,63 @@
+BLT research128/global6 complete-doc manual-patch development entry PASS.
+1785308 COMPLETED46s,4A100-PCIE40GB/16CPU; all4ranks validation+training PASS.
+No active handles. Frozen source runs/blt-complete-manual-source-v2.
+1785301 FAILED31s: oracle label Int instead of Long, before numerical checking.
+Only harness token conversion fixed; source-v1 and failure log/profile retained.
+
+Inputs: workloads/blt/manual_fixed4.json, loader load_pack(manifest#setting).
+Every document preserved in full, BOS1/UTF8 bytes+4/EOS2, independent reset.
+Fixed a priori rule: firstpatch1, then groups of4 covering N next-token slots,
+positive remainder; sum=N+1. Same rule for calibration and both measurement packs.
+calibration_4096: byte lengths2524/190 ->tokens2526/192,patches633/49;
+IDs train:00006/train:00124, separate from measurement.
+measurement_2048:1396bytes ->1398tokens/351patches,train:00116.
+measurement_4096:3669bytes ->3671tokens/919patches,train:00003.
+request.json preserves source IDs/text and token hashes/source rows and scope.
+MANUAL SEMANTIC FIXTURES, no entropy inference/checkpoint or formal Evaluation.
+Existing settings.json is unchanged; its original entropy-unavailable label remains.
+
+Domain totaltokens4096,perdoc4096,totalpatches1152,docs8; structural checks, no text
+hash whitelist. models/blt_configuration.py training_budget explicitly charges
+W128/heads4/global6/FFN344,global patch-square scores+adjoints,byte dense-score
+upper bound (even for causalwindow64),Cross N*P,hidden/MLP,transport+metadata,
+parameter/grad/Adam bucket,logits,2GiB runtime reserve. No world-size discount.
+Estimated6,363,500,544bytes/rank(5.927GiB),budget12GiB. Full parts in request.json.
+Research estimate not liveness proof; patch upper bound deliberately1152, not4096.
+Bounds do not use old55MB profile. Same conservative envelope for row/replicated.
+Actual max calibration allocation135,579,136bytes; oracle validation265,515,520;
+separate no-oracle process steady allocated139,621,888/reserved176,160,768bytes.
+Oracle/model copies are not included in the training estimate or timing.
+
+Reprofile uses independent complete calibration documents, all6global layers and
+both cross variants/global strategies with original shared-bank conversion costs.
+CPU full8/flat-only2-combination enumeration PASS.
+1785308 full and flat-only both select flat/row/flat,objective51.20248347520828ms
+(variable phase profile, not fullstep prediction). Plans under plans/ bind
+config/world/precision/recipe and actual new profile identity.
+1785301 selected decoder grouped by a small gap; preserved noisy profile evidence.
+No selection search or repeated timing to find a winner.
+
+Serial verification: configs flat/row/grouped,grouped/replicated/flat,flat/row/flat.
+Each starts from same seed991/newAdamW and makes2continuous updates across the
+1398 then3671token packs. Includes logits,loss,encoder/embedding adjoints,
+all88 parameter gradients (six independent globals+Cross) and all updates.
+Original tolerances unchanged:abs3e-5,loss3e-6,aggregategradrel3e-4;eps1e-5.
+Maxlogit1.907349e-6,loss4.768372e-7,paramgrad2.980232e-8,
+aggregategradrel1.169875e-7,update1.192093e-7. No compile/cache addition.
+
+No-oracle replay uses same chosen Plan for both labels,measured ONCE.
+Fresh seed991/AdamW,1warmup cycle+3measured cycles,8continuous real steps.
+Same input order1398,3671. Complete metadata/comm/FB/parameterSUM/AdamW timed;
+file load/init excluded,barrier before and timingMAX reduction after timed region.
+One7,191,040byteFP32 parameterSUMbucket per step. Per-rank stats in training/.
+Max-rank ms:1398[65.135,67.001,73.256],3671[67.728,67.835,68.665].
+Runnable diagnostic only; identical plans yield no auto-vs-flat speedup evidence.
+
+Full validation reproducer (only if new math/size warrants it):
+  sbatch scripts/check_blt_complete_manual.sbatch
+No-oracle reproducer from remote experment/ (newlauncher passes CLI arguments):
+  sbatch scripts/train_blt_research.sbatch --profile runs/blt-complete-manual-1785308/request.json --plans runs/blt-complete-manual-1785308/plans --packs 'workloads/blt/manual_fixed4.json#measurement_2048' 'workloads/blt/manual_fixed4.json#measurement_4096' --warmup 1 --windows 3
+No-oracle entry accepts regular offline entropy JSON too. Future authorized entropy
+may replace metadata with source/settings recorded; new shape/kernel domain needs
+matching calibration/budget, not a text whitelist. No official entropy readiness claim.
+Model math/default tiny config/FP32/eager/AdamW unchanged; H-Net/DSK/common untouched.

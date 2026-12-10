@@ -1,0 +1,43 @@
+{
+  "consumer_contract": "different rank cotangents explicitly summed before replicated-KV backward",
+  "variant": "segment_halo",
+  "passed": true,
+  "lengths": [
+    582,
+    882
+  ],
+  "document_indices": [
+    1,
+    13
+  ],
+  "data": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+  "token_sha256": "c88c18e2ef499caf5590b3d516034780834ae93a8456e57eb8b22b6d2e86877c",
+  "errors": {
+    "output": {
+      "max_abs": 1.3113021850585938e-06,
+      "relative": 1.6311540207425423e-07
+    },
+    "input_grad": {
+      "max_abs": 1.2516975402832031e-06,
+      "relative": 1.9366497383543901e-07
+    },
+    "kv": {
+      "max_abs": 0.000274658203125,
+      "relative": 4.824048005502846e-07
+    },
+    "gate": {
+      "max_abs": 2.002716064453125e-05,
+      "relative": 3.98132868895118e-07
+    },
+    "bias": {
+      "max_abs": 1.430511474609375e-05,
+      "relative": 3.7151872334106883e-07
+    },
+    "norm": {
+      "max_abs": 1.6927719116210938e-05,
+      "relative": 6.353496360134159e-07
+    }
+  },
+  "layout": "source Shard(0), KV Replicate",
+  "padding": "segment output padded to max count then valid rows selected; 7-row halo"
+}

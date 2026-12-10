@@ -1,0 +1,40 @@
+CP布局诊断完成：1785129 COMPLETED0:0/55s，2GPU/8CPU/5min上限，无活跃句柄。
+原1785111失败完整保留；环境/共享上游未修改，未安装或编译任何组件。
+
+结果（同一job/初始化/FP32/dropout0/scale1/sqrt16/全局loss分母1024）：
+1. 原生底层函数pg=None vs普通Torch单设备：output/dQ/dK/dV全部通过。
+2. 原样DotProductAttention CP2：output/dQ/dV均通过，只有dK失败。
+   rank0 dK maxabs8.71144e-5 relative1.331858；rank1 maxabs8.61045e-5 relative1.575073。
+3. 条件触发隔离副本，只在reduce_scatter_tensor输入加.contiguous()：
+   全部通过；dK maxabs7.276e-12，relative rank0 9.851e-8/rank1 8.425e-8。
+   所有指标最大relative1.533e-7；原rtol2e-4/atol2e-6未变。
+
+通信实际入参记录定位：两rank相同。
+_dk_i shape[32,1,1,16] stride[1,512,512,32] noncontiguous，原生:333直接送reduce-scatter；
+_dv_i相同shape stride[16,512,512,1]，is_contiguous=True，原样dV已通过。
+隔离副本dK输入变stride[16,16,16,1]；dV.contiguous()为无复制同布局。
+对应上游dot_product_attention_context_parallel.py:315–334。
+原样和隔离版本每rank均8次all_gather_into_tensor、4次reduce_scatter_tensor；
+前向KV/head 4次all-gather，反向4次all-gather+4次reduce-scatter。
+完整shape/stride/contiguous、每项误差、rank/token IDs、CPU profiler调用记录均在result.json。
+日志wrapper仅观测入参/转发原调用，不修原路径；修正仅在独占模块副本的两行显式发生。
+结果支持本环境中dK的非连续reduce-scatter入参是失败原因，不再归因于mask/参考或局部数学。
+不外推所有后端/版本均有同样问题；这里只验证当前已固定源hash与现有Torch/NCCL组合。
+
+隔离副本native_cp_contiguous.py相对native_cp_frozen.py唯一数学执行改动：
+reduce_scatter_tensor(dk_i, _dk_i.contiguous(), group=pg)
+reduce_scatter_tensor(dv_i, _dv_i.contiguous(), group=pg)
+原文件hash=7189232f0dcf14ff6ac25e9da9c5d01eedd026c5639177c9a53aafeb8af16576；
+manifest预提交冻结。UPSTREAM_LICENSE保留。不能将此称作未修改Megatron已通过。
+
+已验证范围：固定32token、B1/H2/D16、TP1/CP2 zigzag因果attention，原生局部数学和
+明确contiguous修正后的CP输出/QKV梯度。未验证参数更新、全DSK、packed/TE fused CP、
+CSA top-k/window/sink或HCA可变KV接口，不给速度结论。
+后续若继续Megatron端口，可明确采用带该两行修正的外部基线版本；
+先补所需packed/非等长QKV契约，再接DSK数学。此次不自动推进其他路径。
+
+复现：R=/opt/cfp-workspace
+SNAP=$R/runs/cfp-next-baselines-20261210/megatron-cp-layout-v1
+sbatch --output=$R/logs/cfp-next-baselines-20261210/megatron-cp-layout-%j.log $SNAP/layout_job.sbatch $SNAP
+原样先跑并保存，只有pgNone通过+CP的dK/dV失败+noncontiguous reduce-scatter证据成立才运行隔离副本。
+结果远端runs/cfp-next-baselines-20261210/megatron-cp-1785129/，local result-1785129/。

@@ -1,0 +1,37 @@
+{
+  "modules": {
+    "torch": "/opt/cfp-workspace/envs/cfp-autoparallel/lib/python3.12/site-packages/torch/__init__.py",
+    "einops": "/opt/cfp-workspace/envs/cfp-megatron-c4220af3-site/einops/__init__.py",
+    "transformer_engine": "/opt/cfp-workspace/envs/cfp-megatron-c4220af3-site/transformer_engine/__init__.py",
+    "flash_attn": null,
+    "megatron": null
+  },
+  "versions": {
+    "torch": "2.14.1+cu126",
+    "einops": "0.8.2",
+    "transformer_engine": "2.20.2",
+    "transformer_engine_cu12": "2.20.2",
+    "transformer_engine_torch": "2.20.2",
+    "flash-attn": "No package metadata was found for flash-attn",
+    "megatron-core": "No package metadata was found for megatron-core"
+  },
+  "sources": {
+    "megatron/core/transformer/dot_product_attention.py": {
+      "path": "/opt/cfp-workspace/src/upstream/megatron-lm-c4220af3/megatron/core/transformer/dot_product_attention.py",
+      "sha256": "35da74a0e028609de37c865e314d5423085e06b6694e4559994e31ed95b26f57"
+    },
+    "megatron/core/transformer/dot_product_attention_context_parallel.py": {
+      "path": "/opt/cfp-workspace/src/upstream/megatron-lm-c4220af3/megatron/core/transformer/dot_product_attention_context_parallel.py",
+      "sha256": "7189232f0dcf14ff6ac25e9da9c5d01eedd026c5639177c9a53aafeb8af16576"
+    },
+    "megatron/core/extensions/transformer_engine.py": {
+      "path": "/opt/cfp-workspace/src/upstream/megatron-lm-c4220af3/megatron/core/extensions/transformer_engine.py",
+      "sha256": "7234bf70282b5f222fedf42171cca85cc801f2712aa3e617f5295a5973c86296"
+    },
+    "megatron/core/parallel_state.py": {
+      "path": "/opt/cfp-workspace/src/upstream/megatron-lm-c4220af3/megatron/core/parallel_state.py",
+      "sha256": "b99dbf821920c00b965b37d2eb96cd0035d3d24176ff77eb2d68ea04885cbf0a"
+    }
+  },
+  "native_import": "PASS"
+}

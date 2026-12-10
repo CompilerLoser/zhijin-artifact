@@ -1,0 +1,4 @@
+World8 compiled+row-mapreuse independent calibration COMPLETE in1785673.
+See ../blt-multinode-1785673/STATUS.txt for launch,validation,replay/cache and scope.
+Full/flat-only both flat/replicated/flat; ownworld8request/profileidentity,notworld4.
+Rawphase/fullstep/allrankstats+emptyrankcase retained. No activehandles.

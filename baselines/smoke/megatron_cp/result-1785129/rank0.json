@@ -1,0 +1,1824 @@
+[
+  {
+    "case": "native_pg_none",
+    "rank": 0,
+    "token_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "inputs": {
+      "q": {
+        "shape": [
+          32,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 1024
+      },
+      "k": {
+        "shape": [
+          32,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 1024
+      },
+      "v": {
+        "shape": [
+          32,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 1024
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          32,
+          32
+        ],
+        "stride": [
+          1024,
+          1024,
+          32,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bool",
+        "numel": 1024
+      }
+    },
+    "errors": {
+      "output": {
+        "passed": true,
+        "max_abs": 1.862645149230957e-08,
+        "relative": 4.641204398581067e-08,
+        "actual": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            1024,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        },
+        "reference": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        }
+      },
+      "dQ": {
+        "passed": true,
+        "max_abs": 3.637978807091713e-12,
+        "relative": 6.679595543346295e-08,
+        "actual": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        },
+        "reference": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        }
+      },
+      "dK": {
+        "passed": true,
+        "max_abs": 7.275957614183426e-12,
+        "relative": 4.102930617477796e-08,
+        "actual": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        },
+        "reference": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        }
+      },
+      "dV": {
+        "passed": true,
+        "max_abs": 6.984919309616089e-10,
+        "relative": 1.4304477247151226e-07,
+        "actual": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        },
+        "reference": {
+          "shape": [
+            32,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 1024
+        }
+      }
+    },
+    "collective_calls": [],
+    "profiler_collectives": []
+  },
+  {
+    "case": "original_megatron_cp2",
+    "rank": 0,
+    "token_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "inputs": {
+      "q": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "k": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "v": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          16,
+          32
+        ],
+        "stride": [
+          512,
+          512,
+          32,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bool",
+        "numel": 512
+      }
+    },
+    "errors": {
+      "output": {
+        "passed": true,
+        "max_abs": 1.4901161193847656e-08,
+        "relative": 3.335132348070147e-08,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dQ": {
+        "passed": true,
+        "max_abs": 6.366462912410498e-12,
+        "relative": 6.125713980509317e-08,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dK": {
+        "passed": false,
+        "max_abs": 8.711443661013618e-05,
+        "relative": 1.3318581581115723,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dV": {
+        "passed": true,
+        "max_abs": 6.984919309616089e-10,
+        "relative": 1.532666686898665e-07,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      }
+    },
+    "collective_calls": [
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            1,
+            512,
+            512,
+            32
+          ],
+          "contiguous": false,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            512,
+            512,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            1,
+            512,
+            512,
+            32
+          ],
+          "contiguous": false,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "original_megatron_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            512,
+            512,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      }
+    ],
+    "profiler_collectives": [
+      {
+        "name": "c10d::_allgather_base_",
+        "count": 8,
+        "shapes": [
+          [
+            32,
+            1,
+            1,
+            16
+          ],
+          [
+            16,
+            1,
+            1,
+            16
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "nccl:_all_gather_base",
+        "count": 8,
+        "shapes": [
+          [
+            16,
+            1,
+            1,
+            16
+          ]
+        ]
+      },
+      {
+        "name": "c10d::_reduce_scatter_base_",
+        "count": 4,
+        "shapes": [
+          [
+            16,
+            1,
+            1,
+            16
+          ],
+          [
+            32,
+            1,
+            1,
+            16
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "nccl:_reduce_scatter_base",
+        "count": 4,
+        "shapes": [
+          [
+            32,
+            1,
+            1,
+            16
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "case": "isolated_contiguous_cp2",
+    "rank": 0,
+    "token_ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "inputs": {
+      "q": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "k": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "v": {
+        "shape": [
+          16,
+          1,
+          2,
+          16
+        ],
+        "stride": [
+          32,
+          32,
+          16,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.float32",
+        "numel": 512
+      },
+      "mask": {
+        "shape": [
+          1,
+          1,
+          16,
+          32
+        ],
+        "stride": [
+          512,
+          512,
+          32,
+          1
+        ],
+        "contiguous": true,
+        "dtype": "torch.bool",
+        "numel": 512
+      }
+    },
+    "errors": {
+      "output": {
+        "passed": true,
+        "max_abs": 1.4901161193847656e-08,
+        "relative": 3.335132348070147e-08,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            512,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dQ": {
+        "passed": true,
+        "max_abs": 6.366462912410498e-12,
+        "relative": 6.125713980509317e-08,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dK": {
+        "passed": true,
+        "max_abs": 7.275957614183426e-12,
+        "relative": 9.851046200992641e-08,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      "dV": {
+        "passed": true,
+        "max_abs": 6.984919309616089e-10,
+        "relative": 1.532666686898665e-07,
+        "actual": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "reference": {
+          "shape": [
+            16,
+            1,
+            2,
+            16
+          ],
+          "stride": [
+            32,
+            32,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      }
+    },
+    "collective_calls": [
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "all_gather_into_tensor",
+        "input": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        },
+        "output": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            512,
+            512,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      },
+      {
+        "case": "isolated_contiguous_cp2",
+        "op": "reduce_scatter_tensor",
+        "input": {
+          "shape": [
+            32,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            512,
+            512,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 512
+        },
+        "output": {
+          "shape": [
+            16,
+            1,
+            1,
+            16
+          ],
+          "stride": [
+            16,
+            16,
+            16,
+            1
+          ],
+          "contiguous": true,
+          "dtype": "torch.float32",
+          "numel": 256
+        }
+      }
+    ],
+    "profiler_collectives": [
+      {
+        "name": "c10d::_allgather_base_",
+        "count": 8,
+        "shapes": [
+          [
+            32,
+            1,
+            1,
+            16
+          ],
+          [
+            16,
+            1,
+            1,
+            16
+          ],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "nccl:_all_gather_base",
+        "count": 8,
+        "shapes": [
+          [
+            16,
+            1,
+            1,
+            16
+          ]
+        ]
+      },
+      {
+        "name": "c10d::_reduce_scatter_base_",
+        "count": 4,
+        "shapes": [
+          [
+            16,
+            1,
+            1,
+            16
+          ],
+          [
+            32,
+            1,
+            1,
+            16
+          ],
+          [],
+          [],
+          [],
+          []
+        ]
+      },
+      {
+        "name": "nccl:_reduce_scatter_base",
+        "count": 4,
+        "shapes": [
+          [
+            32,
+            1,
+            1,
+            16
+          ]
+        ]
+      }
+    ]
+  }
+]

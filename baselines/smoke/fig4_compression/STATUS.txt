@@ -1,0 +1,66 @@
+Fig.4 ratio4压缩机制诊断，2026-12-10，完成；无活跃句柄。
+Job1785047 COMPLETED0:0，40s；单节点4A100 PCIe，16CPU/27488M。
+这是独立PyTorch子图，不是完整DSK LM，也不是AP/Megatron结果。
+
+来源/冻结：
+R=/opt/cfp-workspace
+读取$R/src/cfp_next/experment/runs/dsk-lm-stack-source-v1/models/dsk_compress.py，
+原样复制为frozen_compress.py；使用该冻结子图small合法配置W32/D16/RoPE8、FP32，
+eps1e-6/theta10000。不是decoder width128配置，也不是YaRN完整层。
+提交前源码在$R/runs/cfp-next-baselines-20261210/fig4-source-v1/，manifest.json记录hash。
+当前/前块顺序沿用冻结研究参数约定；转官方权重需kv/gate/bias共同换序，未加载checkpoint。
+完整文档块ratio4、前块重叠、两分支value/gate、8位置feature-wise softmax，
+无效前块mask、bias、RMSNorm/RoPE、文档重置保持冻结语义。
+
+边界与策略：所有输入连续source-row shard，输出有效compressed-row shard；
+参数和AdamW状态复制，所有路径同一全参数SUM bucket（每rank8768bytes）后更新。
+Replicate：源行完整交换到每rank，全部压缩计算，仅本rank输出loss消费。
+Feature-shard：每rank只投影/计算4列（两路共8投影列），复制源激活而非算全宽后切。
+RMS平方和SUM及其反向SUM；D16/RoPE8/4rank分片都完整包含RoPE pair，
+因此本配置无需额外RoPE partner交换，不能外推任意切片。feature输出all-to-all到row边界。
+此feature原型先复制W32源以执行列投影；不是论文假定已有投影特征的row→feature转换，
+不可直接套论文11D流量公式，未来应评估投影边界选择。没有用虚假feature替代。
+Flat-row：压缩输出索引等分，按请求取dedup源行，本地全feature计算。
+Segment：owner(block_end)决定压缩组；按需取源，压缩后按输出row边界交换。
+显式counts→IDs→payload→逆向，固定执行顺序；无组rank仍处理源请求/逆向累加。
+无固定capacity/padding输出，仅有效完整块；mask位置的输入索引也被请求，账含该实现开销。
+
+正确性：独立逐文档逐块single-device oracle，和向量化分布式计算对照。
+检查输出、本地输入grad、四参数grad及AdamW更新，16case*4rank*10项通过；
+最大relative1.87e-6，rtol2e-4/atol2e-6。
+两个真实完整pack：measurement_default4096 N3896 lengths836/1593/1114/353，973 KV；
+measurement_default8192 N8013 lengths4470/836/1593/1114，2002 KV。
+来源WikiText2 train重建文档，ID/hash在times.json；不扩语料。
+输入为seed71随机层激活，按真实文档布局，绝非预训练激活。参数seed314。
+除均分源外，每pack额外source边界[0,1,2,3,N]，前三rank没有segment组仍供源，正确。
+完整oracle数据在各rank为检查保留；策略执行只读取本rank源切片，通过真实通信取得远端值。
+AdamW lr1e-4，默认betas(.9,.999)/eps1e-8/wd.01，foreach=False；FP32，TF32关闭。
+
+同核诊断时间（ms，三窗口各3step，交替顺序，max-rank墙时，中位数）：
+N         Replicate Feature Flat-row Segment
+3896      7.126     9.407   7.135    8.620
+8013      7.236     9.567   7.279    8.823
+全部普通eager Torch同一compute/finish数学；未调内核、未冷编译。
+计时含metadata生成、counts CPU同步、ID/源/输出交换、反向、参数SUM和AdamW，
+也含Python通信记账/返回小记录的开销；不含磁盘加载/构造随机激活/oracle检查。
+这些是未融合小子图机制诊断，不能当成熟最优策略曲线或完整层结论。
+
+全4rank远端payload发送总量(bytes，不含self本地copy)：
+N3896 replicate/feature源1496064、逆向1496064；flat源2944、逆向2944；
+segment源1920、逆向1920，额外输出128、逆向128。
+feature额外输出46704、逆向46704，外加norm统计/adjoint各973*4bytes/rank。
+N8013 replicate/feature源3076992、逆向3076992；flat/segment源2560、逆向2560；
+segment输出无远端payload仍执行counts/IDs/collective；feature输出96096及同量逆向。
+源counts每rank32bytes；segment另输出counts每rank32bytes。
+ID/每rank工作/全部通信调用数见checks.json与summary.json，SUM记录为逻辑operand字节，
+未把NCCL实际拓扑wire流量伪称已测。通信事件与墙钟不做异步时间加和。
+结论：4K segment减少远端源流量却被协议开销抵消；8K本pack归属基本一致无流量优势。
+feature计算列分片真实，但当前小宽度下source复制、两次norm归约、输出转换得不偿失。
+后续若将真实feature纳入CFP，应依据投影前后边界/宽度/归约代价建候选；本包不扫参。
+
+复现：sbatch --output=$R/logs/cfp-next-baselines-20261210/fig4-%j.log \
+ $R/runs/cfp-next-baselines-20261210/fig4-source-v1/job.sbatch \
+ $R/runs/cfp-next-baselines-20261210/fig4-source-v1
+结果：$R/runs/cfp-next-baselines-20261210/fig4-1785047/。
+本地result-1785047/保存小JSON/log/topology，summarize.py生成summary.json。
+旧AP缓存保留，未改框架/共享实现，无新大写入/下载。

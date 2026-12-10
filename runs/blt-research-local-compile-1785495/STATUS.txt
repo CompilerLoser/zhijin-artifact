@@ -1,0 +1,38 @@
+BLT research128 pure-local compile PASS;1785495 COMPLETED60s(Slurm),4A100/32CPU.
+Only shared rt.block_queries compiled(fullgraph=True,dynamic=True). Explicit API:
+  rt.configure_local_math(compiled=True) # False restores eager; default eager
+row ordinary_forward and replicated_global both call this same callable.
+Cross,metadata,communication,paired backward orchestration remain eager.
+No newTriton/wholegraphcapture/modelmath/optimizerchange;FP32/global6/eps1e-5.
+Source frozen runs/blt-research-local-compile-source-v1.
+Reproduce necessary numerical package: sbatch scripts/check_blt_research_compile.sbatch
+
+Originalmanual4complete1398/3671token packs,continuous2AdamWupdates per strategy,
+same seed/newoptimizer,serialeager original reference. All4ranks/row+rep PASS:
+maxlogit1.907349e-6,loss4.768372e-7,all88paramgrad2.235174e-8,
+aggregategradrelative1.200207e-7,update1.192093e-7;original thresholds unchanged.
+No standalone encoder/inputgradient claim beyond requested output/allparameter checks.
+
+Eachrank Dynamo unique_graphs1/calls_captured120,graph_break{}.
+Only encoder firstcall captures;6globalinstances+decoder reuse same graph.
+1398->3671->1398 and allcontinuouswarm/windows retain graphcount1; no wrapper
+needed to remove moduleguards. AOT forward/backward separate lowering/cache
+records are not additional Dynamographs (AOT total2,Inductor FXcachemiss2).
+First prepare/check(maxrank)36.796s;remaining numericalchecks~.052-.066s.
+Rawperblock captureevents,countersperstep,parametererrors in rank0..3.json.
+
+Freshstate samecompiledpolicy row/rep nooracle:1warmcycle+3windows,8updateseach,
+rotatingstrategyorder,identical1398then3671inputsequence. Complete metadata,
+comm,FB,one7,191,040B parameterSUMbucket,AdamW included.
+Maxrankwindows(ms):
+row1398[61.826,65.340,61.849],3671[62.777,62.402,64.389];
+rep1398[48.342,46.690,48.853],3671[47.299,47.302,47.989].
+No eager-vscompiled crossjob speedup claim; only samepolicylayout diagnostic.
+
+Rankprivate cache root:
+/opt/cfp-workspace/cache/cfp-next-baselines-20261210-blt-research-local-compile-1785495
+Eachrank own Inductor/Triton subdir,compile_threads1;guard240MB/rank.
+Initialtotalactualfilebytes66,174,931;laterprofiledu68MiB,wellunder1GB. No cachecopy.
+Reused only after firstjobended,by1785506; currently no activecachewriter/handles.
+Independentcompiled calibration subsequentlycompleted1785506; see its STATUS.
+Manualpatchsemanticfixture,entropycheckpointunknown,notformalBLTperformance.

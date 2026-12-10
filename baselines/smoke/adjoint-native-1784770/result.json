@@ -1,0 +1,43 @@
+{
+  "consumer_contract": "different rank cotangents explicitly summed before replicated-KV backward",
+  "variant": "native",
+  "passed": true,
+  "lengths": [
+    582,
+    882
+  ],
+  "document_indices": [
+    1,
+    13
+  ],
+  "data": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+  "token_sha256": "c88c18e2ef499caf5590b3d516034780834ae93a8456e57eb8b22b6d2e86877c",
+  "errors": {
+    "output": {
+      "max_abs": 5.438923835754395e-07,
+      "relative": 8.54209361023095e-08
+    },
+    "input_grad": {
+      "max_abs": 9.5367431640625e-07,
+      "relative": 1.3398725684510282e-07
+    },
+    "kv": {
+      "max_abs": 0.0001220703125,
+      "relative": 2.9677968882424466e-07
+    },
+    "gate": {
+      "max_abs": 2.288818359375e-05,
+      "relative": 2.3205596733077982e-07
+    },
+    "bias": {
+      "max_abs": 1.1444091796875e-05,
+      "relative": 3.0577658094443905e-07
+    },
+    "norm": {
+      "max_abs": 1.71661376953125e-05,
+      "relative": 5.248510888122837e-07
+    }
+  },
+  "layout": "source Shard(0), KV Replicate",
+  "padding": "none; complete blocks only"
+}

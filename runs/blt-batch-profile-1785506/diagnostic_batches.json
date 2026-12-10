@@ -1,0 +1,80 @@
+{
+  "packed": [
+    {
+      "path": "workloads/blt/manual_fixed4.json#calibration_4096",
+      "lengths": [
+        2526,
+        192
+      ],
+      "patch_counts": [
+        633,
+        49
+      ],
+      "total_patches": 682,
+      "sum_patch_doc_squared": 403090,
+      "row_global_calls": 6,
+      "replicated_global_calls": 12,
+      "document_ids": [
+        "train:00006",
+        "train:00124"
+      ],
+      "token_sha256": [
+        "2d3f2b4c8e8055fc0aef47225ce404a518a6e4e227982b5d13d3df3f0ae6d211",
+        "0af52d02e5a046c328df1fbbacc7693735a4286eeb848ec60013e2af6645d856"
+      ],
+      "text_sha256": [
+        "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c",
+        "72e186d78168ee38271402442d0fa037f362e4e4b97a8d2a7c1d2343b82b568c"
+      ],
+      "scope": "Complete WikiText byte documents with manual patch semantic fixtures; not pretrained entropy outputs or formal Evaluation. Rule fixed before profiling and shared by all packs."
+    }
+  ],
+  "single": [
+    {
+      "path": "workloads/blt/manual_singlecal.json#calibration_single_1",
+      "lengths": [
+        2526
+      ],
+      "patch_counts": [
+        633
+      ],
+      "total_patches": 633,
+      "sum_patch_doc_squared": 400689,
+      "row_global_calls": 6,
+      "replicated_global_calls": 6,
+      "document_ids": [
+        "train:00006"
+      ],
+      "token_sha256": [
+        "2d3f2b4c8e8055fc0aef47225ce404a518a6e4e227982b5d13d3df3f0ae6d211"
+      ],
+      "text_sha256": [
+        "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c"
+      ],
+      "scope": "Fixed4 manual semantic fixture; single complete calibration document per training batch, not entropy inference"
+    },
+    {
+      "path": "workloads/blt/manual_singlecal.json#calibration_single_4",
+      "lengths": [
+        192
+      ],
+      "patch_counts": [
+        49
+      ],
+      "total_patches": 49,
+      "sum_patch_doc_squared": 2401,
+      "row_global_calls": 6,
+      "replicated_global_calls": 6,
+      "document_ids": [
+        "train:00124"
+      ],
+      "token_sha256": [
+        "0af52d02e5a046c328df1fbbacc7693735a4286eeb848ec60013e2af6645d856"
+      ],
+      "text_sha256": [
+        "72e186d78168ee38271402442d0fa037f362e4e4b97a8d2a7c1d2343b82b568c"
+      ],
+      "scope": "Fixed4 manual semantic fixture; single complete calibration document per training batch, not entropy inference"
+    }
+  ]
+}

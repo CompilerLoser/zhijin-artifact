@@ -1,0 +1,13 @@
+PASS: active PP-only safe payload order, job1785343 COMPLETED51s.
+PP2 x SPMD4, nodes agent69(stage0 ranks0..3) / agent238(stage1 ranks4..7), mixed[4,128], existing matching world4 plans1785141, FP32/eager/eps1e-8/original tolerances.
+Shared fixed helper scripts/dsk_pipeline_step.py is now used by active check_dsk_pipeline.py validation and dsk_pipeline_training.py bench-only. F0/F1 compute retain2 independent stage0 records, F1 payload starts only AFTER B0 completed; stage1 fixed F0/B0/F1/B1. Prevents opposing sends on same unbatched P2P group. No generic scheduler, no overlap claim, no common transport/math change.
+Large complete packs3896/3947, global tokens7843/targets7837. One serial validation optimizer step requested/executed: all8PASS, output/boundary/parameter gradients/AdamW checks. Max logits abs1.0133e-6, input-gradient abs5.2387e-10, parameter-gradient abs7.0781e-8, update abs2.5858e-6. Routes all equal.
+Validation then exits; separate fresh bench-only process has no serial oracle. One warmup plus3 complete two-microbatch AdamW steps passed. Stage0 peak records2/stage1 1; unpaired records/pending packets0 checked by helper. Rank0 endallocated303304192bytes stable; all raw rank memory and timing preserved.
+Diagnostic maxrank window ms338.505/305.168/301.330, one full2microbatch optimizer step each. No performance threshold or comparison to old transmission policy.
+Frozen source runs/dsk-safe-pipeline-source-v1/manifest.json. Historical1785151/source/log unchanged; this result does NOT retroactively validate old send policy. DPxPP independent trajectory FAIL1785326 remains.
+Command:
+DSK_SNAPSHOT=$PWD/runs/dsk-safe-pipeline-source-v1 sbatch runs/dsk-safe-pipeline-source-v1/scripts/check_dsk_pipeline_safe.sbatch
+Bench-only supported by inherited DSK_ONLY_BENCH=1; actual bench phase was executed in this job.
+Active snapshot makers now include the helper. Active mathematical dependency remains project vendor/dsk.
+Separately restored local runs/dsk-train-1785237/STATUS.txt from existing remote copy. It states original COMPLETED36s, entry, actual serial413/365/365 vsSPMD195/179/180ms and serial direct kernels vsSPMD projected recipe. Not same-kernel scaling.
+No active owned jobs/processes. No DPxPP rerun,16GPU/network tests, cache/data/environment additions.

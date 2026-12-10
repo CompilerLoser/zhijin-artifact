@@ -1,0 +1,17 @@
+{
+  "deepseek_torch.py": {
+    "source": "/opt/cfp-workspace/src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_torch.py",
+    "sha256": "dde8bee11d9ead9d5efee0d6299721bdb35174b94d95ea4da892a3221a24bc56",
+    "bytes": 12698
+  },
+  "deepseek_layer_spec.py": {
+    "source": "/opt/cfp-workspace/src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_layer_spec.py",
+    "sha256": "20babb42f72b348a723c6a0204324a84ebf25bb8a35f1b0ef8aed804a22174e9",
+    "bytes": 4060
+  },
+  "deepseek_grouped_mlp.py": {
+    "source": "/opt/cfp-workspace/src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_grouped_mlp.py",
+    "sha256": "91f9ed9db070b071d94267369a9029aa1769b9f1b21f07a0b804e7aa912369b7",
+    "bytes": 3331
+  }
+}

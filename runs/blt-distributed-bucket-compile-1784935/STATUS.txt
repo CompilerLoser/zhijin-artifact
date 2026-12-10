@@ -1,0 +1,21 @@
+BLT bounded overhead work — 2026-12-10
+Delivered: cfp/runtime/blt_row.py accepts gradient_mode='bucket' (default remains 'individual'). After every local branch contribution, concatenate FP32 grads once, one all_reduce SUM, assign nonoverlapping bucket views back to parameter.grad. AdamW unchanged. No DDP/common scheduler/shared transport changes. FP32 only; other dtypes rejected for this bucket. Both flat/grouped use the same mode and math. scripts/check_blt_row.sbatch now requests16CPU to avoid repeating the4CPU/4GPU allocation.
+
+Evidence-first baseline: job1784932,4GPU/16CPU, nodeagent-250. Raw runs/blt-distributed-overhead-1784932/result.json includes nvidia-smi topology (PHB/SYS, no NVLink path), GPU names/bus IDs, and only approved debug/communication environment keys. CUDA_LAUNCH_BLOCKING/TORCH_DISTRIBUTED_DEBUG/NCCL_P2P_DISABLE/NCCL_IB_DISABLE and listed other overrides unset; OMP_NUM_THREADS=1. Prior slow4CPU job used different nodeagent-241, so cannot attribute the difference solely to CPU allocation.
+One serialized diagnostic step45.2ms/rank: parameter SUM43 tensors/83136 bytes took3.77–4.02ms; all local VJPs9.56–10.61ms; ordinary local forward math2.70–2.79ms; global forward2.68–2.73ms; cross local forward1.59–1.62ms; cross metadata3.82–3.85ms; ordinary/label fetch2.98–3.33ms; cross fetch/Regroup2.92–3.13ms; output conversion1.94–1.95ms. Reverse fetch/global gather also recorded. Nested timings overlap and forced CUDA synchronization perturbs scheduling: not an additive critical-path or kernel-only decomposition. Nevertheless43 launches for83KB showed actionable cost.
+
+Optimization/compile job1784935 COMPLETED, same nodeagent-250,4GPU/16CPU,60s elapsed, no concurrent own GPU job. One new bucket correctness case vs full serial: max gradient abs2.24e-8, relative1.55e-7; AdamW abs1.20e-7. Shared eps1e-5 retained. Same-job reduction diagnostic max-rank individual3.908ms -> bucket0.881ms (includes pack/view overhead). Complete-step medians from3 samples each:
+                  flat       grouped
+individual eager  48.15ms     47.13ms
+bucket eager      42.22ms     43.12ms
+bucket compiled   40.78ms     41.14ms
+Raw per-rank/window samples retained. Sequential small windows, not randomized trial or robust speedup estimate. Flat/grouped near-equal here; no grouped-win objective.
+
+Compile boundary: ONLY models.blt_row.block_queries via torch.compile(fullgraph=True,dynamic=True). Halo/member construction, allocation, fetch/counts, all collectives and train_step remain eager. Exact reusable invocation:
+import cfp.runtime.blt_row as rt
+rt.block_queries = torch.compile(rt.block_queries, fullgraph=True, dynamic=True)
+r = rt.train_step(..., gradient_mode='bucket')
+optimizer.step()
+Set TORCHINDUCTOR_CACHE_DIR/TRITON_CACHE_DIR under own huwf/cache/cfp-next-inputs-20261210 prefix before compilation; script shows setup. Configure once before running both flat/grouped; never compare compiled grouped against eager flat as a strategy result.
+First full step including compile30.48s on all ranks. Two different real-byte batches (2718 then1398 model tokens) and return to first batch: Dynamo cumulative unique_graphs=1, graph_break={} throughout; AOT counters total2/ok1 remain unchanged after first call. This is evidence for these shapes only, not arbitrary shape support. Compiled logits/loss/all parameter gradients checked vs serial for both batches; max gradient relative3.36e-7. Bucket AdamW checked separately; no separate compiled-AdamW parity claim. All measured compiled flat/grouped steps use the same compiled numerical function.
+Own compile cache50,768KiB (~50MiB), no downloads/install/large traces. Raw topology/phase and correctness/timing/counters are in the two result.json files. Both sbatch jobs bounded and completed, no current own jobs. Artificial patch fixtures only; no representative entropy/workload/论文setting selection. Global patch transformer still replicated, no BF16/third-node expansion. Remaining communication/metadata/control costs are visible; no further tuning attempted this package.

@@ -1,0 +1,276 @@
+[
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 2,
+    "shapes": [
+      [
+        974,
+        32
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "c10d::allgather_into_tensor_coalesced_",
+    "count": 7,
+    "shapes": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 2,
+    "shapes": [
+      [
+        974,
+        32
+      ]
+    ]
+  },
+  {
+    "name": "cfp_baseline::halo",
+    "count": 1,
+    "shapes": [
+      [
+        974,
+        32
+      ],
+      []
+    ]
+  },
+  {
+    "name": "c10d::send",
+    "count": 1,
+    "shapes": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 1,
+    "shapes": [
+      [
+        245,
+        8
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 1,
+    "shapes": [
+      [
+        245,
+        8
+      ]
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 1,
+    "shapes": [
+      [
+        245,
+        16
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 1,
+    "shapes": [
+      [
+        245,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "triton_poi_fused_all_gather_into_tensor_mul_sum_0",
+    "count": 1,
+    "shapes": [
+      [
+        974,
+        4,
+        32
+      ],
+      [
+        974,
+        4,
+        1
+      ],
+      [
+        974,
+        1,
+        32
+      ],
+      []
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 2,
+    "shapes": [
+      [
+        974,
+        1,
+        32
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 2,
+    "shapes": [
+      [
+        974,
+        1,
+        32
+      ]
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 1,
+    "shapes": [
+      [
+        974
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 1,
+    "shapes": [
+      [
+        974
+      ]
+    ]
+  },
+  {
+    "name": "cfp_baseline::halo_backward",
+    "count": 1,
+    "shapes": [
+      [
+        981,
+        32
+      ],
+      []
+    ]
+  },
+  {
+    "name": "c10d::recv_",
+    "count": 1,
+    "shapes": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "_c10d_functional::all_reduce_",
+    "count": 1,
+    "shapes": [
+      [
+        6230
+      ],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "c10d::allreduce_",
+    "count": 9,
+    "shapes": [
+      [],
+      [],
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 1,
+    "shapes": [
+      [
+        6230
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 1,
+    "shapes": [
+      [
+        4,
+        32
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 2,
+    "shapes": [
+      [
+        32,
+        32
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 1,
+    "shapes": [
+      [
+        16
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 1,
+    "shapes": [
+      [
+        4,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 2,
+    "shapes": [
+      [
+        32,
+        16
+      ]
+    ]
+  },
+  {
+    "name": "nccl:all_reduce",
+    "count": 1,
+    "shapes": [
+      [
+        8
+      ]
+    ]
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "status": "unavailable",
+  "candidate_count": 10,
+  "candidate_lengths": [
+    3669,
+    2987,
+    3897,
+    3871,
+    3145,
+    2880,
+    3459,
+    1396,
+    3430,
+    3350
+  ],
+  "reason": "No four complete documents from existing first128 candidate range fit8192 bytes; no range expansion/performance selection."
+}

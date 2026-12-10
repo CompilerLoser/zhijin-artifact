@@ -1,0 +1,5 @@
+Existing official config/LICENSE/repository metadata copied unchanged from remote data/intro_motivation_20261027/deepseek-tokenizer.
+Repository deepseek-ai/DeepSeek-V4-Flash, revision 60d8d70770c6776ff598c94bb586a859a38244f1 (HuggingFace).
+https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/tree/60d8d70770c6776ff598c94bb586a859a38244f1
+COMPASS technical report: arXiv:2606.19348.
+Current research implementation: ../../models (active code), and existing huwf/src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_torch.py and deepseek_layer_spec.py. These are research adaptations, NOT official source or pretrained weights. Inference code is not a training/backward substitute. Official inference model.py/kernel.py/config/README/requirements are now collected at the same fixed revision; see INFERENCE_SOURCE.json and COMPRESSION.md. No new DSK repository beyond COMPASS was fetched.

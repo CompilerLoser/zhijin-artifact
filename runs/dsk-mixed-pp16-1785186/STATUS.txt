@@ -1,0 +1,12 @@
+BLOCKED: final PP16 multigroup continuation, job1785186.
+Terminal FAILED exit124, elapsed1m44s; owned step1785186.0 cancelled by bounded launcher, batch/extern terminal. No active owned process.
+Actual nodes from runtime mapping: stage0 ranks0..3 agent6,4..7 agent49; stage1 ranks8..11 agent149,12..15 agent242. Each stage group8 ranks across2nodes, plus8 pair groups [i,i+8].
+Source: runs/dsk-pp16-continuation-source-v1/{smoke.py,bounded_model.py,run.sbatch,manifest.json}. Model numerical source unchanged runs/dsk-mixed-pp16-source-v1.
+Smoke uses original group-creation order (world NCCL device_id,2stage groups,8pair groups,world all_gather_object). Initialization and world metadata exchange completed for all16.
+Failure: all16 phase records end at counts/start. First stage collective ALLTOALL_BASE,8int64 in/out, PG1 ranks0..7 and PG2 ranks8..15, watchdog50sec timeout. No payload/inverse/SUM phase reached. Logs confirm default IB mlx5_0..3 RoCE. The watchdog first reports50sec collective timeout; this run also has23 NCCL warnings, including IBV_WC_RETRY_EXC_ERR(12), vendor_err129 between agent242/149 on mlx5 NICs at08:46:04/05. These are new run logs, not copied earlier errors.
+Outer100sec deadline ended smoke and set-e stopped allocation sequence. NO world8 calibration, Plan, model validation or training executed. Model wrapper90sec timeout and subsequent stages were prepared but untested.
+Comparison:1785177 default IB passed tiny world8 on49/149; this four-node subgroup case fails. Topologies differ, so topology vs multi-group cause remains unisolated. No hardware-fault or Feature-math conclusion.
+Prior1785170/1785177 evidence retained. No transport tuning, no Socket fallback, no shared environment changes, no additional16/32/64 retry.
+Command (record only; no further run authorized):
+DSK_SNAPSHOT=$PWD/runs/dsk-mixed-pp16-source-v1 sbatch runs/dsk-pp16-continuation-source-v1/run.sbatch
+Per-rank phase times/groups: smoke/rank*.json; actual mapping: smoke/mapping*.json; NCCL NIC/transport logs and slurm.log.

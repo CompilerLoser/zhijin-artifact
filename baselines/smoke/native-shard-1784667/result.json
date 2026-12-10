@@ -1,0 +1,42 @@
+{
+  "variant": "native",
+  "passed": true,
+  "lengths": [
+    582,
+    882
+  ],
+  "document_indices": [
+    1,
+    13
+  ],
+  "data": "/opt/cfp-workspace/data/intro_motivation_20261027/processed/deepseek/calibration.npz",
+  "token_sha256": "c88c18e2ef499caf5590b3d516034780834ae93a8456e57eb8b22b6d2e86877c",
+  "errors": {
+    "output": {
+      "max_abs": 5.438923835754395e-07,
+      "relative": 8.54209361023095e-08
+    },
+    "input_grad": {
+      "max_abs": 4.76837158203125e-07,
+      "relative": 1.3655967734393926e-07
+    },
+    "kv": {
+      "max_abs": 6.103515625e-05,
+      "relative": 2.9021174441368203e-07
+    },
+    "gate": {
+      "max_abs": 1.049041748046875e-05,
+      "relative": 2.624313708565751e-07
+    },
+    "bias": {
+      "max_abs": 1.239776611328125e-05,
+      "relative": 3.683517491026578e-07
+    },
+    "norm": {
+      "max_abs": 4.76837158203125e-06,
+      "relative": 3.3432149848522386e-07
+    }
+  },
+  "layout": "source Shard(0), KV Replicate",
+  "padding": "none; complete blocks only"
+}

@@ -1,0 +1,18 @@
+{
+  "kind": "blt-manual-fixed4",
+  "settings_path": "workloads/blt/manual_singlecal_settings.json",
+  "rule": "Per complete doc firstpatch1 then groups4 covering N next-token slots and positive remainder; sum N+1",
+  "patch_size": 4,
+  "calibration": "calibration_4096",
+  "measurement": [
+    "new_measurement_1",
+    "new_measurement_2"
+  ],
+  "scope": "Fixed4 manual semantic fixture; single complete calibration document per training batch, not entropy inference",
+  "calibration_batches": [
+    "calibration_single_1",
+    "calibration_single_2",
+    "calibration_single_3",
+    "calibration_single_4"
+  ]
+}

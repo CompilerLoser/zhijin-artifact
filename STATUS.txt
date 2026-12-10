@@ -1,0 +1,50 @@
+CFP 当前可运行原型
+更新：2026-12-10 11:15（北京时间；本轮夜间开发与监督已结束）
+
+从 AGENTS.md / COMPASS.txt 接手当前设计，再按本文件选入口，无需读夜间流水。
+远端：ssh cfp-user；/opt/cfp-workspace/src/cfp_next/experment。
+平台16×4 A100-PCIE-40GB；环境、资源边界见 SERVER.txt / AGENTS.md。
+本轮三个工作chat均已收尾，无登记中的活跃作业；半小时跟进已暂停。详细记录见OVERNIGHT.txt。以下是研究配置的实际证据，尚非正式Evaluation。
+
+1. DSK：完整训练、条件联合选择、固定并行组合
+- 研究LM保留CSA4/HCA128、真实129280词表、官方加权mHC head、文档内CE、CSA Indexer/top-k/KL和hash MoE；数学依赖在vendor/dsk。
+- CSA projected支持query row/replicated × 两条flat/grouped/Feature：真实不同源布局/投影、全RMS/YaRN、共享entry/bank及配对反向。37变量x/z/y与18组合CPU对照、自动Plan回放已通过：runs/dsk-joint-projected-1785476/STATUS.txt。
+- CSA联合Plan已接[4,128]完整LM，内部不SUM、外层一次参数SUM，replicated CSA跨层VJP/两步更新通过：runs/dsk-joint-lm-1785524/STATUS.txt。当前full/flat-only仍同选row+Feature，HCA独立选row Feature；不称跨层/PP自动搜索。
+- scripts/train_dsk_research.py提供显式settings、max_tokens、CSA/HCA Plan和ratios。默认两层；四层[4,128,4,128]的两步数值、真实4K无oracle更新/记录回收通过：runs/dsk-four-layer-1785667/STATUS.txt。
+- 2层8K：8172-token独立校准→新Plan→8013-token无oracle更新，峰值allocated4.81GB：runs/dsk-8k-1785620/STATUS.txt。training与oracle预算分开；该规模未新增serial数值对齐，不扩大已有小规模正确性结论。
+- 安全PP2×SPMD4：runs/dsk-mixed-pipeline-1785343/STATUS.txt。共同step helper保留两在途record，F1传值推迟至B0完成，长microbatch八卡检查与独立训练通过；无overlap主张。旧发送policy快照保留。
+- DP2×SPMD4：runs/dsk-dp-1785206/STATUS.txt，真实不同长度副本按全局CE/KL分母与两次SUM域训练通过。
+- DP2×PP2×SPMD2整体仍FAIL：runs/dsk-dp-pp-1785326/STATUS.txt。全部梯度/更新/loss/routes通过，第二步一项logits未过原容差；没有放宽阈值或用同状态诊断替代。
+- 严格轨迹默认FP32/eager。编译PP/BF16同状态检查与独立轨迹失败分别保留。单卡直接内核与SPMD projected的旧时间不按同核scaling解释。
+- 可选ordered KV bank由已知连续owner区间省去counts/IDs，反向直接回owner累加：runs/dsk-ordered-bank-1785782/STATUS.txt。CSA/HCA压缩子图四卡输出/梯度/两步AdamW及空owner供数通过；短测CSA变慢、HCA略快。默认legacy、旧profile保持；尚未接自动Plan或验证完整LM组合。
+
+2. H-Net：真实动态核心、十二候选及强整文档参照
+- 128/192、m1/T6/m1、3,040,920参数；真实Mamba2 state128/IEEE、Router/STE/概率梯度、learned pad、六独立latent层/final norm/crop、EMA文档reset。
+- encoder/core/decoder规划为2×3×2；core可document/replicated/selected_row，后者保留document Router/EMA而将latent按selected rows分片：runs/hnet-core-row-1785295/STATUS.txt。旧2×2×2入口保留，auto当前选DDD。
+- 独立无oracle入口scripts/train_hnet_research.py：runs/hnet-train-1785345/STATUS.txt。四文档14424/10880 bytes、selected-row空doc-owner供数/反向已通过；全部候选统一SDPA MATH。
+- models/hnet_warmup.py预热有限ABI类别，已在对应轨迹消除测量期新编译：runs/hnet-class-warm-1785222/STATUS.txt。新文档/分配仍可能首次准备很慢，不能承诺任意shape零编译。
+- selected_row同调用六层请求对应复用：runs/hnet-mapping-reuse-1785493/STATUS.txt，counts/IDs各6→1，values/adjoint仍各6，成员变化/空owner通过。下一step重建映射；共享函数cfp/runtime/reuse.py已用于H-Net与BLT。
+- 独立直接PyTorch整文档DP包含正确全局CE和耦合aux，数值/更新通过：runs/hnet-dp-bench-1785456/STATUS.txt。同owner direct约48–50ms，CFP DDD约53–54ms，差值包括row↔doc边界转换。
+- 五完整文档13758-byte受控设置及共同LPT owner：runs/hnet-balanced-check-1785568/STATUS.txt。balanced DDD两步/selected_row通过；初次计时TIMEOUT保留，暖cache独立接续1785659完成。三窗口CFP约85/85/199ms，direct约79/79/115ms；尖峰无新编译事件，原因未隔离，不筛除。
+- train CLI已接--owner-policy contiguous|balanced、--reuse-mapping，记录真实document IDs及有效执行政策；默认保持。CLI接线仅做CPU检查，政策本身的GPU证据见上述run；旧profile用于新政策时只作固定Plan回放，不追认成本已重标定。
+
+3. BLT：局部编译、变长映射复用、四/八卡入口
+- width128、local1/global6/local1；真实byte窗口64、cross窗口2、patch因果位移/N+1和文档reset，全88参数训练。统一AdamW eps=1e-5，与DSK/H-Net口径分别记录。
+- 正式entropy模型权重仍缺访问。已取得官方81-token公开trace与workloads/blt/entropy_import.py；完整1398/3671-token等输入采用明确标记的manual patch fixture，不冒充真实entropy工作负载。
+- scripts/train_blt_research.py接受profile/plans/packs；输入按结构和shape域，不使用文本白名单。旧八候选检查发现auto慢约25%；匹配单文档batch政策校准后改选replicated：runs/blt-batch-profile-1785462/STATUS.txt，旧负例全部保留。
+- 仅block_queries局部compile，row/replicated同政策。四rank各1graph、六层/变长输入复用、两步原阈值通过：runs/blt-research-local-compile-1785495/STATUS.txt；compiled独立校准1785506，不混eager代价。
+- global row六层同step复用映射/metadata：runs/blt-mapping-reuse-1785575/STATUS.txt。实际global all-to-all24→14，value/adjoint仍完整；同轮两个包完整step缩短12.1%/14.3%。仅此机制消融结果，不等于完整CFP超强基线。
+- 同文本同N=3671/P=919、不同patch排列的受控例子：runs/blt-controlled-layout-1785645/STATUS.txt。CPU与实际访问账匹配，完整时间持平/负结果保留；非真实entropy收益。
+- 两节点8rank、compiled+mapreuse、独立world8校准/Plan/两步原serial与无oracle通过：runs/blt-multinode-1785673/STATUS.txt。入口scripts/check_blt_multinode.sbatch；global rank私有cache、默认单world，无网络回退。full/flat-only同选replicated，非正式4→8强扩展结论。
+
+4. 外部基线与已知边界
+- baselines/smoke/STATUS.txt：Alpa/AutoParallel存活和受限DSK端口；AP正式compiled入口可用，旧未编译时间不可当优化基线，wide冷编译未完成的链已停止。
+- baselines/smoke/megatron_cp/INDEX.txt：native CP非连续dK reduce-scatter的隔离两行修正与异长文档mask参照；TE THD CP在当前A100/依赖下NoBackend，未改共享框架。
+- baselines/smoke/fig4_compression/projected/STATUS.txt及communication_1785058/STATUS.txt：四策略真实压缩子图和应用层通信账。NCCL实际wire字节未知。
+- 两节点8卡已有多种通过证据；16卡两个跨节点8-rank子组重复遇NCCL/IB counts错误，链已停止。不能据此认证整个64卡网络或宣称物理网卡故障。
+
+后续重点
+先固定正式训练setting、真实输入/路由或entropy分布、同政策强基线与测量协议，再开展论文Evaluation。
+DSK优先考察真实文档长度/尾块分布及一次压缩通道变宽；共同投影与flat去重已吸收大量重复工作，收益需重新实测。BLT先补正式entropy输入；H-Net以共同owner政策的直接整文档DP为参照。设置选择使用独立calibration，完整保留测量集与负结果。
+当前grouped不胜、成本误判、编译数值失败和运行尖峰都是真实保留结果；主要设置尚未显示完整CFP稳定超强flat-only/手工参照。
+各STATUS给出实际job、代码和命令；复现历史用其小源码版本，日常开发沿活动源码。所有论文正文保持。

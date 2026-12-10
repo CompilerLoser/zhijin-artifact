@@ -1,0 +1,15 @@
+PASS: explicit fixed4layer[CSA4,HCA128,CSA4,HCA128] research LM.
+Job1785667 COMPLETED37s, single4GPU FP32/eager, no new network/PP/DP/kernel/width. CLI default ratios[4,128] unchanged; model legacy1/2 layer calls unchanged; only explicit[4,128,4,128] additionally accepted.
+Independent parameters and seeds314/315/316/317; same-ratio layers do not alias. Existing forward/backward loops reused. Plan loader chooses CSA/HCA profile by each layer ratio, not positional0/1. Type-template Plan reuse explicitly NOT four-layer activation recalibration or crosslayer joint planning.
+Actual4Plans allqueryrow; CSA0/2 Feature/Feature, HCA1/3 Feature/none. Profile provenance/hashes retained. BothCSA contributeKL; bothHCA contribute0. CE uses actual global validtargets.
+640/1082 two independent continuous AdamW steps eps1e-8/originaltol:4rankPASS, allparametergradients/updates, logits/KL/loss, all4boundarygradients/routes. ReverseVJP[3,2,1,0], everycore parameterSUM0, outer fullmodelSUM1, allrecords cleared.
+Max logits abs1.6093e-6; inputgrad abs1.0070e-8 relativeL2 2.5031e-6; parametergrad abs9.4995e-8; update abs2.4354e-6. Routes allzero. Raw near-zero-sensitive relative errors retained in rankJSON; no relaxedthresholds.
+Fourlayer parameter bucket148,318,836bytes once/step. Budget automatically sums4core activation/score/source保存 plusactualparameters; onehead/vocab/runtime reserve. Training supportmax4096 bound12,221,764,512bytes<=36GiB. Smallvalidation checks use actualpack oracle budget. No8Kfourlayer run or claimed8Ksupport evidence.
+Independent fresh no-oracle process, onecomplete measurement_default4096 pack perstep,1warm+3measured continuous AdamW steps. Timings345.731/328.128/335.986ms diagnosticonly; peakallocated2,684,173,312bytes/reserved3,445,620,736bytes; endallocated620,499,968bytes stable, pairedrecordsremaining0.
+Frozen runs/dsk-four-layer-source-v1/manifest.json, projectvendor/dsk.
+Demonstrated command:
+DSK_SNAPSHOT=$PWD/runs/dsk-four-layer-source-v1 sbatch runs/dsk-four-layer-source-v1/scripts/check_dsk_four_layer.sbatch
+Direct no-oracle entry inside allocated4GPU:
+PYTHONPATH=$DSK_SNAPSHOT:$PWD python -m torch.distributed.run --standalone --nproc_per_node=4 $DSK_SNAPSHOT/scripts/train_dsk_research.py --mode full --ratios 4 128 4 128 --settings measurement_default4096 --csa-plan $DSK_SNAPSHOT/layer_plans/plan.json --hca-plan $DSK_SNAPSHOT/layer_plans/hca-plan.json --warmup 1 --window-steps 1 --output <output-directory>
+Evidence rank0..3.json,training/rank0..3.json,slurm.log. PriorPP/DP remainoriginal2layers; no broadregression or18candidatecheck.
+Active owned jobs/processes:none; no additionalGPU submission planned, waiting for coordinator.

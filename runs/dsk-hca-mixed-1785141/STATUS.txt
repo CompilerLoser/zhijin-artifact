@@ -1,0 +1,31 @@
+STATUS: COMPLETE — HCA128 core + two-layer[4,128] LM, 2026-12-10 Beijing
+Remote root /opt/cfp-workspace/src/cfp_next/experment
+Job1785141 COMPLETED28s,4GPU, all ranks PASS. No active owned job/process.
+
+Implementation:
+models/dsk_hca.py: HCAReference independent per-document/per-complete128-block compression equations; HCARowLayer reuses existing query/window/mHC/MoE and output inverse RoPE. Single value/gate projection, ape128xD, no overlap/Indexer/top-k/KL; every query reads all causal visible complete blocks of its own document. Query/window/compression use the actual configured shared YaRN frequency. Random reduced FP32 research parameters, not official quantized inference/weights.
+cfp/runtime/dsk_projected_hca.py: common row-owner projection2D for flat/grouped/Feature; real row->feature exchange, feature-local pooling, RMS statistic/adjoint SUM and direct replicated bank with paired reduce-scatter. Globally zero blocks returns an empty bank consistently and skips compression payload/norm collectives.
+models/dsk_lm.py adds optional ratios=[4,128]; default remains CSA4. Original vocab129280, embedding/weighted official head/within-doc CE preserved. Mixed KL comes ONLY from CSA, using global token denominator; one final whole-LM parameter SUM.
+cfp/dsk_hca_planner.py, scripts/dsk_hca_profile.py: ratio128-specific identity, actual parameter shapes/counts, one compression node and zero Indexer cost. Fixed row legality; flat-only retains Feature. CSA profile/Plan now also explicitly reports ratio4 and actual parameter shapes/count. Per-layer independent choices only, not whole-LM/PP search.
+No common/H-Net/BLT/baseline files changed. B frozen HCA and official fixed material used read-only as mathematical references; runtime imports only own snapshot modules/vendor, not B active code.
+
+Checked scope:
+HCA full core forced Feature on complete real packs[582,58] and[475,607], two persistent AdamW steps; valid HCA counts[4,0] and[3,4]. Then existing complete58-token doc tests global0-bank, output/input/parameter gradients, compression gradients exactly zero (no additional optimizer step in this empty diagnostic).
+Mixed LM[4,128] uses independent calibration-selected Plans on same two packs with two continuous AdamW steps. Full logits/loss/CSA-only KL, both boundary input adjoints, all parameters' gradients/updates checked. HCA causal-bank and MoE mismatches0; CSA top-k/MoE mismatches0.
+FP32/eager/dropout0/AdamW1e-4 eps1e-8, unchanged rtol1e-3 atol2e-5. No retries/tolerance changes.
+HCA core: output maxabs5.96e-8; gradient maxrelative2.26e-6; update maxabs1.86e-8.
+Mixed LM: logits maxabs2.23e-6; loss9.54e-7; gradient maxabs7.82e-8; update2.81e-6. Near-zero maxrelative gradient1.49e-4 is hc_head_fn (reference norm6.26e-7, abs7.89e-12), retained raw.
+Mixed35,088,785 parameters; one SUM140,355,140 FP32 bytes per optimizer step, per-core SUM0. Peak allocated including serial oracle3,674,135,040 bytes; conservative actual-token LM bounds remain in rank JSON, not a training-only peak or general memory guarantee.
+
+Planning:
+Independent calibration complete docs train:00073/00163 (882/960), disjoint from checked docs. Common projected policy and real recipe reprofiled.
+CSA parameter count1,006,414; HCA984,510. HCA kv/gate each[128,32], ape parameter named attention__compress__bias[128,32], norm[32]; main matrix orientation[W,D], transpose needed for official[D,W] weights if ever loaded.
+Both full and flat-only choose CSA Feature/Feature + HCA Feature/none. Grouped has no observed selection benefit; no performance/settings/compile scan. HCA standalone row-output timing from B is NOT reused as full-layer or replicated-bank timing.
+
+Frozen executable: runs/dsk-hca-mixed-source-v1/manifest.json (owned source/shared runtime/frozen numerical vendor). Executed FROM snapshot; dependencies unchanged during run.
+Command:
+DSK_SNAPSHOT=$PWD/runs/dsk-hca-mixed-source-v1 sbatch scripts/check_dsk_hca_mixed.sbatch
+API: DSKLM(c,lengths,distributed=True,ratios=[4,128]); configure layer local eager/gradient none and projected backend; pass separate CSA/HCA LayerPlans to existing cfp.runtime.dsk_lm.forward/backward. HCA Plan indexer_compression='none'.
+Evidence runs/dsk-hca-mixed-1785141/{rank0..3,request,plan,hca-request,hca-plan}.json + slurm.log.
+Storage df61GiB shared free; no weights/data/env download or new compiler cache. No broader PP/LM matrix. Next entry is the working mixed LM above; hand back for experiment coordination.
+

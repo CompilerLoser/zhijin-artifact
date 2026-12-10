@@ -1,0 +1,62 @@
+[
+  {
+    "phase": "initialize",
+    "state": "start",
+    "time": 1796863504.2919998,
+    "rank": 4,
+    "stage": 0,
+    "group": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "host": "cluster-node",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "local_rank": 0
+  },
+  {
+    "phase": "initialize",
+    "state": "complete",
+    "time": 1796863505.852849,
+    "rank": 4,
+    "stage": 0,
+    "group": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "host": "cluster-node",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "local_rank": 0
+  },
+  {
+    "phase": "counts",
+    "state": "start",
+    "time": 1796863505.8554258,
+    "rank": 4,
+    "stage": 0,
+    "group": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "host": "cluster-node",
+    "gpu": "NVIDIA A100-PCIE-40GB",
+    "local_rank": 0
+  }
+]

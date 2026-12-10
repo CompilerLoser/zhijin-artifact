@@ -1,0 +1,111 @@
+{
+  "source_root": "/opt/cfp-workspace/data/intro_motivation_20261027",
+  "selection": "first-fit original order among first 128 split documents; complete UTF-8 text; no truncation",
+  "encoding": "raw UTF-8 uint8; no BOS/EOS; document resets via offsets",
+  "settings": [
+    {
+      "name": "calibration_2048",
+      "split": "calibration",
+      "budget_bytes": 2048,
+      "document_indices": [
+        21
+      ],
+      "document_ids": [
+        "train:00115"
+      ],
+      "byte_lengths": [
+        1987
+      ],
+      "text_sha256": [
+        "ad98de75aca3b2d6215bdde9b17203d221e6c338f558a6aff6d4ad388cf5fab0"
+      ],
+      "source_rows": [
+        [
+          7115,
+          7132
+        ]
+      ],
+      "bytes": 1987
+    },
+    {
+      "name": "calibration_4096",
+      "split": "calibration",
+      "budget_bytes": 4096,
+      "document_indices": [
+        1,
+        23
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00124"
+      ],
+      "byte_lengths": [
+        2524,
+        190
+      ],
+      "text_sha256": [
+        "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c",
+        "72e186d78168ee38271402442d0fa037f362e4e4b97a8d2a7c1d2343b82b568c"
+      ],
+      "source_rows": [
+        [
+          394,
+          406
+        ],
+        [
+          8030,
+          8034
+        ]
+      ],
+      "bytes": 2714
+    },
+    {
+      "name": "measurement_2048",
+      "split": "measurement",
+      "budget_bytes": 2048,
+      "document_indices": [
+        94
+      ],
+      "document_ids": [
+        "train:00116"
+      ],
+      "byte_lengths": [
+        1396
+      ],
+      "text_sha256": [
+        "5d2ee7c98d109ff625c4a9bcbc7bd11e25ac3e6448fded8defeb87572cd7ed53"
+      ],
+      "source_rows": [
+        [
+          7132,
+          7149
+        ]
+      ],
+      "bytes": 1396
+    },
+    {
+      "name": "measurement_4096",
+      "split": "measurement",
+      "budget_bytes": 4096,
+      "document_indices": [
+        2
+      ],
+      "document_ids": [
+        "train:00003"
+      ],
+      "byte_lengths": [
+        3669
+      ],
+      "text_sha256": [
+        "cfe0a4d90fd5147b59a7a6d85134fbd1eff1605923b760b085ada568b92ce7a3"
+      ],
+      "source_rows": [
+        [
+          271,
+          287
+        ]
+      ],
+      "bytes": 3669
+    }
+  ]
+}

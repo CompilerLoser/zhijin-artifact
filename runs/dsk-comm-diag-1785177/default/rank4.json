@@ -1,0 +1,34 @@
+{
+  "rank": 4,
+  "host": "cluster-node",
+  "local_rank": 0,
+  "gpu": "NVIDIA A100-PCIE-40GB",
+  "mode": "default",
+  "ib_disable": null,
+  "visible_devices": "0,1,2,3",
+  "status": "PASS",
+  "counts": [
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+  ],
+  "received_counts": [
+    1,
+    2,
+    0,
+    1,
+    2,
+    0,
+    1,
+    2
+  ],
+  "payload_elements": 9,
+  "sum_squares": 204.0,
+  "rms": 5.049752235412598,
+  "paired_inverse_exact": true
+}

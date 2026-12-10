@@ -1,0 +1,50 @@
+{
+  "width": 128,
+  "dim": 32,
+  "rope_dim": 16,
+  "n": 3947,
+  "lengths": [
+    3889,
+    58
+  ],
+  "setting_identity": {
+    "document_ids": [
+      "train:00002",
+      "train:00124"
+    ],
+    "split": "calibration",
+    "selected_tokens_sha256": "398cb48a52ca487c8ca6f03a8e26efed1ae1ae213b5000585733408bbe581784"
+  },
+  "times": [
+    {
+      "window": 0,
+      "mode": "flat",
+      "max_rank_ms": 6.902829170227051
+    },
+    {
+      "window": 0,
+      "mode": "segment",
+      "max_rank_ms": 8.392607688903809
+    },
+    {
+      "window": 1,
+      "mode": "segment",
+      "max_rank_ms": 8.393733024597168
+    },
+    {
+      "window": 1,
+      "mode": "flat",
+      "max_rank_ms": 6.89547872543335
+    },
+    {
+      "window": 2,
+      "mode": "flat",
+      "max_rank_ms": 6.873175144195557
+    },
+    {
+      "window": 2,
+      "mode": "segment",
+      "max_rank_ms": 8.403524398803711
+    }
+  ]
+}

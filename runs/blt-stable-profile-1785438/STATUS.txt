@@ -1,0 +1,64 @@
+BLT independent stable-calibration package closed; negative transfer result retained.
+Job1785438 COMPLETED52s,4A100-PCIE40GB/16CPU,no active handles.
+Reproduce: sbatch scripts/profile_blt_research.sbatch
+New thin entry scripts/profile_blt_research.py; source frozen under
+runs/blt-stable-profile-source-v1; unchanged model/runtime complete-manual-source-v2.
+Old1785308 calibration and1785338 eight-candidate negative result untouched.
+
+Policy fixed BEFORE execution: four original coverage contexts, each seed991/new
+AdamW(lr.001,eps1e-5,wd.01),4complete warmsteps+5complete profilesteps on same
+independent calibration docs2524/190bytes(tokens2526/192,patches633/49).
+Contexts rotated/reversed across9rounds; each makes9real updates. Raw warm/full
+step and every phase/allrank retained in raw.json and calibration-rank*.json.
+Each sample takes max-rank first; factor median then pools all applicable samples
+(10for encoder/global/sharedy,5for each decoder pair). No min selection/filtering.
+Local phase markers unchanged; their CUDA sync is inside profile fullstep times.
+Warmsteps have no phase profiler. Full-step timer includes AdamW/SUM; phase factors
+only cover Cross/global/materialization FB,not common byte blocks/head/optimizer.
+Sharedreplica conversion charged once asy; decoder uses resident global bank.
+New request.json/profile identity and CPU full/flat-only enumeration saved.
+
+Stable global medians:row34.681ms,replicated42.070ms (oldrepmean117.445).
+Same-factor context global medians:row35.091/34.627;rep42.104/42.036.
+Replica materialization context medians1.477/1.870ms (~27%spread),still a pooled
+factor approximation,not minimized. All raw five samples retained.
+Final factors:encoderflat5.565/grouped5.949;decoderrowflat6.167/grouped6.504;
+decoderrepflat5.180/grouped5.554;sharedy1.786ms.
+Both newauto andnewflat-only choose flat/row/flat,unchanged from oldauto.
+CPU chooses from local-factor costs,not online eight-candidate GPU enumeration.
+
+New heldout docs fixed BEFORE GPU using original first128measurement order,
+excluding priorcal/measurementIDs and hashes; first2eligible complete docs:
+train:00009,index6,2987bytes->2989tokens/749patches;
+train:00059,index50,3897bytes->3899tokens/976patches.
+IDs/hashes stored in workloads/blt/manual_profile_holdout_settings.json and frozen
+source copy. Raw source row intervals unknown(null); no fabricated metadata.
+Same predetermined fixed4manualpatch rule,no truncation,no entropy inference.
+Official entropy checkpoint still unknown; manual semantic fixtures only.
+
+Deduplicated recheck: newauto/newflat-only/oldauto all flat/row/flat; comparator
+flat/replicated/flat fixed from prior competitive result. Only2programs measured.
+Same seed/newAdamW,2warmcycles+3windows,10continuous updates each,newdocs in fixed
+order. No serial oracle or new numerical threshold claim; math unchanged.
+Max-rank ms(median of3):
+2989tokens:auto67.381 [72.321,67.198,67.381];rep55.612 [54.498,55.916,55.612].
+3899tokens:auto69.542 [69.542,68.427,70.392];rep54.771 [59.109,53.583,54.771].
+Auto slower21.163%/26.969% versus this measured comparator,not exhaustive newbest.
+All source communication/metadata/backward/7,191,040B parameterSUM/AdamW timed.
+Recheck order limitation:two-candidate rotation/reversal formula cancels to fixed
+row-then-rep order in all windows; actual orders saved. Four-context calibration
+rotation is effective. No rerun to improve ordering/results.
+
+Diagnosis bounded to evidence:
+The old192ms phase outlier is gone, but stablecalibration still favors row.
+Even unprofiled warm4 fullsteps on samecaldocs favor row(~69.4/69.5ms) over
+rep(~78.0/77.3ms),so local sync alone does not explain the reversal.
+Source-visible context mismatch:calibration has2documents;each heldout pack1.
+replicated_global loops overdocuments for every layer:12block_queries calls for
+calibration vs6for heldout; row does one packed block_queries/layer(6) in both.
+Current constant phase factors omit this document-count/context dependence.
+This is a concrete likely model-approximation gap,not isolated causal proof or a
+new per-phase measurement on heldout. No costs refitted to heldout/no kernel edits.
+Budget unchanged6,363,500,544B estimate/12GiB; FP32/eager/global6 unchanged.
+Result does NOT claim calibrated planner is now close to optimum. Next work would
+need shape-aware cost transfer on independent calibration; this package stops.

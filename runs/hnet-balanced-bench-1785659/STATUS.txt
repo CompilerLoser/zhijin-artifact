@@ -1,0 +1,17 @@
+COMPLETED warm-only continuation1785659,4GPU/16CPU,5min ceiling,elapsed00:01:04. Exactlyonejob;noactivejobs/commandhandles. No serialcheck orcontiguousforward. Originalnumeric snapshot runs/hnet-balanced-source-v1 unchanged;smalllauncher runs/hnet-balanced-resume-launcher-v1 adds only--modes selection and5min limit. Existingrankprivatecaches reused,nocopies. Prior1785568TIMEOUT andpassedcorrectness preserved.
+
+Two modes only:cfp_balanced DDD anddirect_balanced DP. Same13758-bytefive-complete-doc pack anddeclaredreverse,sameMATH/FP32/IEEE,seed52/freshAdamWlr1e-4 eps1e-8 wd.01 perstrategy. Each3warmcycles(6steps)+3measurementcycles(6steps),continuousrealupdates;all24step times andnativeevents saved. FiniteclassEMAprewarm beforecollectives. Oracleabsent. Laterdirectmodecanreuse processwarmkernelstate;model/optimizer reset outside timing.
+
+All measurement windows mean max-rank ms/optimizerstep:
+CFPbalanced84.9935 /85.1336 /199.0206.
+Directbalanced78.9989 /78.9885 /114.8120.
+LastCFPwindow includesstep10=311.104ms;lastdirectwindow includesstep11=150.949ms. ZERO compiler/autotune events in ALLmeasuredsteps across4ranks. Spikesunexplained bycurrentobservations;notdiscarded/notcalledcompilation. Everywindowcomplete,noincompletewindowincluded. This completes requestedcomparison,butdoesnot establishtight-tailstabletiming orpaper speedup. Firsttwo windows cannotreplace fullrawresult.
+
+Fairmapping:bothmodes/bothorders useexact sameLPT sharedpolicy;perrankbytes[3350,3145,2987,4276],doccounts[1,1,1,2]. Originaldocowners[2,1,3,3,0],reverse[0,3,3,1,2]. Perstep actualselectedcounts retainedrankJSON/summary. Standardpacking benefit belongs tosharedshardingpolicy,not CFP-exclusive contribution;nocontiguous timingrepeated. MeasuredpeakallocatedCFP532564992/direct529395712bytes,oracleabsent.
+Boundary:pre-readtokens excluded forboth;CFPinput/outputrowbytes/logits, directownedwhole-docbytes/logits. Timedmetadata/requiredcommunication/FB/selectedstatSUM/oneparameterSUM/Adam andendingCUDA sync. Diagnosticmax/global-lossSUMandJSONoutside. CFP/directdelta includesactualrow-docentry/exitconversion andpairedadjoints,notpureframeworkoverhead. Nativeobservationoverhead andsequentialwarmhistory remainexplicit.
+
+Reproduce exact boundedlauncher:
+sbatch --export=ALL,CFP_HNET_SNAPSHOT=/opt/cfp-workspace/src/cfp_next/experment/runs/hnet-balanced-source-v1,CFP_HNET_LAUNCHER=/opt/cfp-workspace/src/cfp_next/experment/runs/hnet-balanced-resume-launcher-v1,CFP_HNET_TRITON_CACHE=/opt/cfp-workspace/cache/cfp-next-inputs-20261210/hnet-research-resume-warm-1785143 runs/hnet-balanced-resume-launcher-v1/bench_hnet_balanced_resume.sbatch
+No furtherjob launched orneededforthispackage. Onlysmallscript/launcher/results written;no vendor/sharedreuse changes. Cache/df final accounting separately appended. Artifacts:STATUS,summary,rank0..3.json,events-rank*.jsonl,job.log.
+
+Cache rank0 418635171->419700402;privateparent1459523463->1460228019,totalincrement1769787bytes;df60GiBfree. No root scan/cacheclone.

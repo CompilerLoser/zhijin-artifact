@@ -1,0 +1,63 @@
+BLT limited planning-quality check completed: negative planning result retained.
+Job1785338 COMPLETED37s,4A100-PCIE40GB/16CPU,all4rank PASS,no active handles.
+Source: runs/blt-planning-quality-source-v1/scripts/train_blt_research.py;
+unchanged dependencies runs/blt-complete-manual-source-v2. No oracle rerun.
+Reproduce: sbatch scripts/check_blt_planning_quality.sbatch
+
+Same research128/global6 FP32/eager kernels,AdamWlr.001/eps1e-5/wd.01/seed991.
+Independent calibration1785308 profile unchanged; predictions.json generated
+before job. All8encoder flat/grouped x global row/replicated x decoder flat/grouped
+programs run. Flat/grouped assignments differ by2encoder and12decoder rows in
+EACH heldout pack; not duplicate programs. Auto/full and flat-only alias the
+same flat-row-flat program and are measured only once.
+Each candidate has independent identical-initialized model/AdamW,2warmupcycles
+then3windows,each cycle1398then3671tokens:10continuous updates/candidate.
+Window candidate orders rotate/reverse; all per-step/local/max-rank times retained.
+All8states resident:observed max397,666,816bytes; not single-candidate memory.
+No phase synchronization profiler enabled during measured full steps.
+All runtime metadata/communication/FB/parameterSUM/AdamW included; preload/init,
+pre-step barrier and post-step timingMAX reduction excluded identically.
+Manual fixed4 complete-WikiText fixtures,351/919patches; no official entropy,
+unknown entropy checkpoint; not formal representative BLT Evaluation.
+
+Median of3 max-rank windows(ms); order enc/global/dec:
+                              predicted 1398token 3671token
+flat/row/flat                   51.202    67.441    70.006   auto+flat-only
+flat/row/grouped                52.047    68.618    70.326
+grouped/row/flat                51.306    67.234    69.350
+grouped/row/grouped             52.150    68.551    69.781
+flat/replicated/flat           151.150    53.956    55.554
+flat/replicated/grouped        135.410    55.281    55.749
+grouped/replicated/flat        151.254    54.000    55.444
+grouped/replicated/grouped     135.514    54.166    56.005
+Auto rank6/8 for1398,24.993% slower than best measured flat/replicated/flat;
+rank7/8 for3671,26.263% slower than best measured grouped/replicated/flat.
+All individual windows/ranges/rankings in summary.json and rank0..3.json.
+Fine ordering among replicated variants is noisy (e.g.3671 grouped/rep/flat
+windows55.371,55.444,59.768); no claim its tiny edge is robust. Global row/rep
+ordering inversion is much larger than these observed window ranges.
+Predicted objective omits common stages; absolute predicted and wall times are
+NOT the same quantity. Rankings/global contrasts are the relevant check.
+
+Bounded diagnosis from existing calibration, not measurement-based refitting:
+row global samples34.754/42.202ms;rep global42.408/192.482ms;averaging gives
+117.445ms rep global. Last grouped/rep/flat calibration also has decoder24.318ms
+versus8.578ms for rep/grouped. Sparse phase samples therefore dominate ranking.
+Cannot distinguish machine disturbance,phase-sync effects or shape transfer from
+these records. No measured phase attribution or backend/kernel optimization made.
+Replica shared-bank y is correctly charged once(3.278ms); decoder reuses it.
+So this is not evidence that a missing replica charge caused the inversion.
+
+Concrete execution difference:row6fresh source fetches each counts/IDs/values+
+adjoint =24collectives/rank,plus4for decoder source;replica global conversion4
+collectives/rank and no decoder source conversion (source-derived counts).
+Global forward application payload sum across ranks:
+1398 row1,622,016B vsrep539,136B;3671 row4,239,360B vsrep1,411,584B.
+All candidates same single7,191,040B parameterSUM bucket. Rep performs redundant
+global math but reduces exchanges. Counts/payload are not NCCL wire bytes and
+are not by themselves a causal timing explanation.
+
+No measurement feedback to costs,reranking/refit,repeat winner sweep or newcache.
+Next planning work should replace unstable calibration samples/validate phase
+aggregation on independent calibration before making accuracy claims; keep this
+heldout negative result. Not addressed in this bounded package.

@@ -1,0 +1,83 @@
+{
+  "boundary-grad": {
+    "max_abs": 4.485627869144082e-09,
+    "max_relative_l2": 6.391336786704257e-06,
+    "failures": []
+  },
+  "-grad": {
+    "max_abs": 5.0873495638370514e-08,
+    "max_relative_l2": 0.0029690126315871325,
+    "failures": []
+  },
+  "-update": {
+    "max_abs": 5.5730342864990234e-06,
+    "max_relative_l2": 7.922960901036841e-06,
+    "failures": []
+  },
+  "output": {
+    "max_abs": 2.893805503845215e-05,
+    "max_relative_l2": 4.123330235623726e-06,
+    "failures": [
+      {
+        "name": "s1-m0-output",
+        "max_abs": 2.893805503845215e-05,
+        "relative_l2": 4.123330235623726e-06,
+        "reference_norm": 1891.4163818359375,
+        "passed": false
+      }
+    ]
+  },
+  "global-loss": {
+    "max_abs": 9.5367431640625e-07,
+    "max_relative_l2": 8.110866460342446e-08,
+    "failures": []
+  },
+  "stage_buckets": [
+    {
+      "spmd": {
+        "parameter_SUM_calls": 1,
+        "payload_bytes": 70217016,
+        "group_ranks": [
+          0,
+          1
+        ]
+      },
+      "dp": {
+        "group_ranks": [
+          1,
+          5
+        ],
+        "parameter_SUM_calls": 1,
+        "payload_bytes": 70217016
+      },
+      "order": [
+        "SPMD SUM",
+        "DP lane SUM"
+      ],
+      "averaging": false
+    },
+    {
+      "spmd": {
+        "parameter_SUM_calls": 1,
+        "payload_bytes": 70138124,
+        "group_ranks": [
+          2,
+          3
+        ]
+      },
+      "dp": {
+        "group_ranks": [
+          2,
+          6
+        ],
+        "parameter_SUM_calls": 1,
+        "payload_bytes": 70138124
+      },
+      "order": [
+        "SPMD SUM",
+        "DP lane SUM"
+      ],
+      "averaging": false
+    }
+  ]
+}

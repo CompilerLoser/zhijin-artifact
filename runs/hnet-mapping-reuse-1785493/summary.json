@@ -1,0 +1,174 @@
+{
+  "reuse_off": {
+    "all_max_rank_ms": [
+      15114.395141601562,
+      319.07323002815247,
+      135.1989060640335,
+      109.93453860282898,
+      134.6074491739273,
+      109.24425721168518,
+      357.7960133552551,
+      116.50653183460236,
+      136.71933114528656,
+      110.31723022460938,
+      136.29846274852753,
+      110.90265214443207
+    ],
+    "window_mean_ms": [
+      237.15127259492874,
+      123.51828068494797,
+      123.6005574464798
+    ],
+    "actual_all_to_all_calls": [
+      42
+    ],
+    "latent_protocol_counts": {
+      "counts_calls": 6,
+      "ids_calls": 6,
+      "value_calls": 6,
+      "adjoint_calls": 6,
+      "reuse_mapping": false,
+      "scope": "one latent invocation only",
+      "distinct_mapping_objects": 6
+    },
+    "measurement_compiler_calls": 0,
+    "measurement_autotune_calls": 0,
+    "peak_allocated": 580225024
+  },
+  "reuse_on": {
+    "all_max_rank_ms": [
+      139.04201984405518,
+      116.88512563705444,
+      130.56905567646027,
+      106.07574135065079,
+      130.85228204727173,
+      108.84193331003189,
+      130.5188238620758,
+      108.74602943658829,
+      132.37804174423218,
+      106.6954955458641,
+      130.9330016374588,
+      109.3033105134964
+    ],
+    "window_mean_ms": [
+      119.63242664933205,
+      119.53676864504814,
+      120.1181560754776
+    ],
+    "actual_all_to_all_calls": [
+      32
+    ],
+    "latent_protocol_counts": {
+      "counts_calls": 1,
+      "ids_calls": 1,
+      "value_calls": 6,
+      "adjoint_calls": 6,
+      "reuse_mapping": true,
+      "scope": "one latent invocation only",
+      "distinct_mapping_objects": 1
+    },
+    "measurement_compiler_calls": 0,
+    "measurement_autotune_calls": 0,
+    "peak_allocated": 581783040
+  },
+  "validation": {
+    "gradient": {
+      "max_abs": {
+        "name": "head.weight-gradient",
+        "max_abs": 1.4528632164001465e-07,
+        "relative_l2": 2.0675177836437797e-07,
+        "reference_norm": 1.4575517177581787
+      },
+      "max_relative_l2": {
+        "name": "owner-probability-gradient",
+        "max_abs": 1.8044374883174896e-09,
+        "relative_l2": 1.6336911130565568e-06,
+        "reference_norm": 0.00454722112044692
+      }
+    },
+    "AdamW": {
+      "max_abs": {
+        "name": "decoder.mixer.out_proj.weight-AdamW",
+        "max_abs": 5.6996941566467285e-06,
+        "relative_l2": 8.733756544643256e-07,
+        "reference_norm": 6.526182174682617
+      },
+      "max_relative_l2": {
+        "name": "decoder.mixer.out_proj.weight-AdamW",
+        "max_abs": 5.6996941566467285e-06,
+        "relative_l2": 8.733941854188743e-07,
+        "reference_norm": 6.526298522949219
+      }
+    },
+    "probability": {
+      "max_abs": {
+        "name": "owner-probability-gradient",
+        "max_abs": 4.103640094399452e-09,
+        "relative_l2": 1.4959168765926734e-06,
+        "reference_norm": 0.016026051715016365
+      },
+      "max_relative_l2": {
+        "name": "owner-probability-gradient",
+        "max_abs": 1.8044374883174896e-09,
+        "relative_l2": 1.6336911130565568e-06,
+        "reference_norm": 0.00454722112044692
+      }
+    },
+    "logits": {
+      "max_abs": {
+        "name": "doc3-reset-logits",
+        "max_abs": 1.0102987289428711e-05,
+        "relative_l2": 8.553214456696878e-07,
+        "reference_norm": 568.0556640625
+      },
+      "max_relative_l2": {
+        "name": "row-logits",
+        "max_abs": 6.318092346191406e-06,
+        "relative_l2": 9.806880143514718e-07,
+        "reference_norm": 477.230224609375
+      }
+    },
+    "loss": {
+      "max_abs": {
+        "name": "global-loss",
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 8.264202477903382e-08,
+        "reference_norm": 5.769911289215088
+      },
+      "max_relative_l2": {
+        "name": "global-loss",
+        "max_abs": 4.76837158203125e-07,
+        "relative_l2": 8.544861884729471e-08,
+        "reference_norm": 5.5803961753845215
+      }
+    }
+  },
+  "batch_selected_counts": [
+    [
+      1642,
+      1392,
+      1575,
+      1709
+    ],
+    [
+      1303,
+      1297,
+      1513,
+      667
+    ],
+    [
+      666,
+      1628
+    ]
+  ],
+  "empty_owner": [
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [],
+    []
+  ]
+}

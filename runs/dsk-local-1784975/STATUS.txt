@@ -1,0 +1,20 @@
+DSK row local execution — 2026-12-10
+
+Change: models/dsk_row.py RowLayer.configure_local(compile_math=True,gradient_mode='bucket'). Pure hc_pre_math/hc_post_math only are torch.compile(fullgraph=True,dynamic=True); communications, dynamic index/ownership/memberships, compression dispatch and paired VJP remain eager. Flat/grouped use identical math policy. Existing unconfigured behavior remains individual parameter SUM; opt-in bucket is one FP32 SUM after all local/transport adjoints, then gradient views are restored. 'none' permits the LM wrapper's one total SUM. Replicated-query path retains its existing implementation; this optimization is for row execution.
+
+Two bounded issues retained in logs: job1784954 exited on harness ndarray/list mismatch; job1784955 was cancelled after inherited shared Triton cache FileNotFoundError; job1784965 failed because AOT donated buffers disallow retain_graph=True. Final version uses rank-private Inductor AND Triton cache, and disables torch._functorch.config.donated_buffer when compilation is requested. No custom Triton or environment install.
+
+Final checks: job1784969 (2GPU agent250,16CPU,2m37s),1784975 (4GPU agent15,16CPU,2m49s), all ranks PASS. Immutable source snapshots dsk-local-source-v4/v5 created before submission. Same width128/head32/index16/E8/top2 configuration, real measurement3896 then calibration3947 complete-doc packs, reproducible random layer inputs. Both flat/grouped compare output, input/all parameter gradients, continuous two-batch AdamW lr1e-4 eps1e-8 against serial eager reference. Max gradient abs2.69211e-10; max update abs1.32248e-7. No epsilon change. This is the existing CSA ratio4 layer, not a pretrained LM or ratio128 implementation.
+
+Cold first forward+backward including compilation:133.06s (2GPU),136.66s (4GPU). Two Dynamo graphs (pre/post), AOT total2, no graph breaks; second input's changed lengths/local row counts introduce no new graph. Grouped reuses these graphs. Cold values include execution, not an isolated compiler phase. Cache is private under huwf/cache/cfp-next-inputs-20261210/dsk-JOB/rank.
+
+4GPU fullstep max-rank wall ms, 2 warmups +5 samples, median, same saved model/optimizer initial state per mode:
+                         flat       grouped
+ eager individual SUM    94.700     94.761
+ eager single bucket     91.934     92.432
+ compiled single bucket  81.932     82.271
+Both candidates use the same kernel in every comparison. No grouped-win claim; no paper-scale representative workload/speedup claim. Timing uses calibration3947 after two checked training batches. Counters/first calls and raw per-rank checks/windows are in rank*.json. The communication summary at the end of the 4GPU timing loop describes its final eager-individual mode; the preceding bucket modes use one SUM of the same FP32 payload.
+
+Run from remote experment root:
+DSK_SNAPSHOT="$PWD/runs/dsk-local-source-v5" DSK_GPUS=4 DSK_BASELINE_TIMING=1 sbatch --gres=gpu:4 scripts/bench_dsk_local.sbatch
+Source roots, settings paths and PYTHONPATH refer to huwf. No further job is running. The independently validated LM wrapper remains eager by default; joint compiled-LM trajectory is not claimed. See runs/dsk-lm-1784968/STATUS.txt for full LM interfaces/results and near-zero epsilon sensitivity.

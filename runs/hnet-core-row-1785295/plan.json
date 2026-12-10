@@ -1,0 +1,441 @@
+{
+  "selected": {
+    "encoder": "document",
+    "core": "document",
+    "decoder": "document"
+  },
+  "estimated_ms": 56.12504570186138,
+  "variables": [
+    "y_shared_identity",
+    "x_encoder_document",
+    "x_core_document",
+    "x_decoder_document",
+    "y_entry_document",
+    "y_exit_document",
+    "x_encoder_replicated",
+    "x_core_replicated",
+    "x_decoder_replicated",
+    "y_entry_replicated",
+    "y_exit_replicated",
+    "x_core_selected_row",
+    "z_0_document_document",
+    "z_0_document_replicated",
+    "z_0_document_selected_row",
+    "z_0_replicated_document",
+    "z_0_replicated_replicated",
+    "z_0_replicated_selected_row",
+    "z_1_document_document",
+    "z_1_document_replicated",
+    "z_1_replicated_document",
+    "z_1_replicated_replicated",
+    "z_1_selected_row_document",
+    "z_1_selected_row_replicated",
+    "y_common_training"
+  ],
+  "selected_variables": [
+    "x_core_document",
+    "x_decoder_document",
+    "x_encoder_document",
+    "y_common_training",
+    "y_entry_document",
+    "y_exit_document",
+    "y_shared_identity",
+    "z_0_document_document",
+    "z_1_document_document"
+  ],
+  "coefficients": {
+    "y_shared_identity": 0.4631541669368744,
+    "x_encoder_document": 7.455835342407227,
+    "x_core_document": 32.82803726196289,
+    "x_decoder_document": 6.926205158233643,
+    "y_entry_document": 2.1027774810791016,
+    "y_exit_document": 1.6107503175735474,
+    "x_encoder_replicated": 25.98220443725586,
+    "x_core_replicated": 94.15071105957031,
+    "x_decoder_replicated": 25.109460830688477,
+    "y_entry_replicated": 1.2425333261489868,
+    "y_exit_replicated": 0.12650713324546814,
+    "x_core_selected_row": 83.54727172851562,
+    "z_0_document_document": 0.043589621782302856,
+    "z_0_document_replicated": 2.24688458442688,
+    "z_0_document_selected_row": 0.042671337723731995,
+    "z_0_replicated_document": 0.12630224227905273,
+    "z_0_replicated_replicated": 0.04218146204948425,
+    "z_0_replicated_selected_row": 0.14695711433887482,
+    "z_1_document_document": 0.04114024341106415,
+    "z_1_document_replicated": 2.2227559089660645,
+    "z_1_replicated_document": 0.12889690697193146,
+    "z_1_replicated_replicated": 0.04103034734725952,
+    "z_1_selected_row_document": 0.0413600355386734,
+    "z_1_selected_row_replicated": 2.223975896835327,
+    "y_common_training": 4.6535561084747314
+  },
+  "oracle": [
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "replicated",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 151.81133887171745
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "replicated",
+        "decoder": "document"
+      },
+      "estimated_ms": 135.20019294321537
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "document",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 92.7545114159584
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "document",
+        "decoder": "document"
+      },
+      "estimated_ms": 73.87388326227665
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "selected_row",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 143.49562074244022
+    },
+    {
+      "plan": {
+        "encoder": "replicated",
+        "core": "selected_row",
+        "decoder": "document"
+      },
+      "estimated_ms": 124.61399239301682
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "replicated",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 136.34991705417633
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "replicated",
+        "decoder": "document"
+      },
+      "estimated_ms": 119.73877112567425
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "document",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 75.00567385554314
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "document",
+        "decoder": "document"
+      },
+      "estimated_ms": 56.12504570186138
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "selected_row",
+        "decoder": "replicated"
+      },
+      "estimated_ms": 125.72521002590656
+    },
+    {
+      "plan": {
+        "encoder": "document",
+        "core": "selected_row",
+        "decoder": "document"
+      },
+      "estimated_ms": 106.84358167648315
+    }
+  ],
+  "identity": {
+    "world": 4,
+    "configuration": {
+      "name": "research-128-192-m1-T6-m1-v1-multidoc",
+      "outer": 128,
+      "latent": 192,
+      "latent_layers": 6,
+      "heads": 4,
+      "head_dim": 48,
+      "rope_dim": 24,
+      "intermediate": 512,
+      "state": 128,
+      "expand": 2,
+      "conv": 4,
+      "mamba_headdim": 64,
+      "chunk": 64,
+      "vocab": 256,
+      "max_tokens": 16384,
+      "max_documents": 16,
+      "precision": "float32",
+      "local_policy": "eager",
+      "official_kernel": "ieee",
+      "target_ratio": 4.0,
+      "max_doc_bytes": 4096,
+      "selected_row_core": true,
+      "sdpa": "MATH"
+    },
+    "configuration_sha256": "b977c36ad6a621b598d5e82feee8e7d0cfbee1250aa70b453ecb198d5fba489b",
+    "parameter_elements": 3040920,
+    "policy": "eager-local/SDPA-MATH/official-ieee",
+    "kernel": "mamba-chunk-scan-a6a1dae6efbf804c9944a0c2282b437deb4886d8-fp32-ieee-chunk64-seqidx-v1"
+  },
+  "domain": {
+    "max_tokens": 16384,
+    "max_documents": 16,
+    "max_doc_bytes": 4096,
+    "budget_bytes": 38654705664
+  },
+  "memory": {
+    "max_tokens": 16384,
+    "max_doc_bytes": 4096,
+    "sum_length_squared_bound": 67108864,
+    "configuration": {
+      "name": "research-128-192-m1-T6-m1-v1-multidoc",
+      "outer": 128,
+      "latent": 192,
+      "latent_layers": 6,
+      "heads": 4,
+      "head_dim": 48,
+      "rope_dim": 24,
+      "intermediate": 512,
+      "state": 128,
+      "expand": 2,
+      "conv": 4,
+      "mamba_headdim": 64,
+      "chunk": 64,
+      "vocab": 256,
+      "max_tokens": 16384,
+      "max_documents": 16,
+      "precision": "float32",
+      "local_policy": "eager",
+      "official_kernel": "ieee",
+      "target_ratio": 4.0,
+      "max_doc_bytes": 4096,
+      "selected_row_core": true,
+      "sdpa": "MATH"
+    },
+    "parts": {
+      "parameters_grad_adam_bucket": 97309440,
+      "outer_router_restore_activations": 1073741824,
+      "latent_hidden_and_ffn": 4429185024,
+      "latent_score_and_adjoints": 19327352832,
+      "mamba_state_scratch": 8589934592,
+      "mamba_projection_and_conv": 1082130432,
+      "logits_loss_and_adjoint": 67108864,
+      "transport_buffers": 134217728,
+      "runtime_reserve": 2147483648,
+      "selected_row_fetch_and_adjoint_buffers": 336592896
+    },
+    "estimated_bytes": 37285057280,
+    "scope": "Conservative training bound across all whole-LM layouts; all N rows may be selected; oracle allocations separately observed. Endpoint not a measured guarantee."
+  },
+  "calibration": [
+    {
+      "setting": "calibration_fourdoc_0",
+      "lengths": [
+        2524,
+        3560,
+        1987,
+        190
+      ],
+      "document_ids": [
+        "train:00006",
+        "train:00073",
+        "train:00115",
+        "train:00124"
+      ],
+      "counts": [
+        1129,
+        1608,
+        894,
+        82
+      ]
+    }
+  ],
+  "analysis": {
+    "grouping_keys": [
+      "document"
+    ],
+    "constraints": [
+      {
+        "operator": "encoder",
+        "key": "document",
+        "kind": "prefix_scan"
+      },
+      {
+        "operator": "probability",
+        "key": "document",
+        "kind": "adjacent"
+      },
+      {
+        "operator": "latent",
+        "key": "document",
+        "kind": "causal_attention"
+      },
+      {
+        "operator": "ema",
+        "key": "document",
+        "kind": "prefix_scan"
+      },
+      {
+        "operator": "restored",
+        "key": "document",
+        "kind": "repeat_gather"
+      },
+      {
+        "operator": "decoder",
+        "key": "document",
+        "kind": "prefix_scan"
+      }
+    ],
+    "operators": [
+      {
+        "name": "embedding",
+        "kind": "pointwise",
+        "source": "tokens",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "",
+        "reset_key": ""
+      },
+      {
+        "name": "encoder",
+        "kind": "prefix_scan",
+        "source": "embedding",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "probability",
+        "kind": "adjacent",
+        "source": "encoder",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "selected",
+        "kind": "filter",
+        "source": "encoder",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "",
+        "reset_key": ""
+      },
+      {
+        "name": "latent",
+        "kind": "causal_attention",
+        "source": "selected",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "ema",
+        "kind": "prefix_scan",
+        "source": "latent",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "restored",
+        "kind": "repeat_gather",
+        "source": "ema",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "decoder",
+        "kind": "prefix_scan",
+        "source": "restored",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "document",
+        "reset_key": "document"
+      },
+      {
+        "name": "logits",
+        "kind": "pointwise",
+        "source": "decoder",
+        "preserves": [
+          "document"
+        ],
+        "access_key": "",
+        "reset_key": ""
+      }
+    ],
+    "obligations": [
+      "Router forces document starts",
+      "Select retains original order and document IDs",
+      "EMA and RoPE reset per document",
+      "Restore selects most recent boundary in same document",
+      "Mamba convolution and SSM are reset at complete document boundaries; no finite-halo approximation",
+      "Each core auxiliary contribution uses global token normalization; replicated probability contribution divided by world",
+      "Document->replica reverse sums all consumer adjoints; same-layout replicas reused without payload exchange",
+      "selected_row core has document external layout; count vector builds original-order selected offsets using contiguous doc owner; explicit doc-row and row-doc paired conversions surround six row-query latent layers; no helper parameter SUM"
+    ],
+    "dynamic": [
+      "boundary_mask",
+      "selected_global_token_ids",
+      "selected_counts",
+      "restore_inverse"
+    ],
+    "scope": "trusted H-Net three-block semantic adapter; identity propagation enables document strategy, runtime members not precomputed; internal core planner remains separate",
+    "block_candidates": {
+      "encoder": [
+        "replicated",
+        "document"
+      ],
+      "core": [
+        "replicated",
+        "document",
+        "selected_row"
+      ],
+      "decoder": [
+        "replicated",
+        "document"
+      ]
+    },
+    "external_boundary": "row bytes -> row logits",
+    "shared_conversion": "entry byte replica feeds encoder and CE targets; owner/reset map reused by all blocks"
+  },
+  "scope": "three-node whole-LM restricted block planner; enabled 8/12 assignments executable, CPU enumeration only post-solve oracle; old internal core planner remains separate",
+  "limitations": "empirical calibration block means over small real samples, no extrapolation or ranking guarantee; no nested core strategy search"
+}

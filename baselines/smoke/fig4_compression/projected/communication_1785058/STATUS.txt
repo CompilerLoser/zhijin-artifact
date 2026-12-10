@@ -1,0 +1,55 @@
+1785058应用层通信账（CPU整理，无新GPU job、无活跃句柄）
+范围固定W128/D32、N3896、有效KV973；四策略统一源row投影、raw-row输入→KV-row输出。
+投影value两路2D+gate两路2D=4D=128个FP32/源行；输出D=32个FP32/KV行。
+仅用原checks.json实录event/bytes/splits及冻结run.py恢复dtype/shape/recv splits；
+后者由peer send矩阵转置推得，并核对所有输入/输出元素守恒及已有remote_send_bytes。
+完整逐rank/逐事件记录在accounting.json和events.csv，可用python3 account.py重建。
+shape是源码和原split重建，未冒称本包额外动态观测。没有必要再做GPU记录器。
+
+全4rank合计bytes；A2A列已扣除self。SUM列是operand bytes，remote/wire均未知：
+策略      calls/rank(all ranks) 源forward  源adjoint metadata(counts+IDs) 输出forward+adjoint RMS两SUM operand 参数SUM operand
+Replicate 5(20)                5984256    5984256   93600                0                    0                 266752
+Feature   8(32)                1496064    1496064   96                   186816               31136             266752
+Flat      5(20)                11776      11776     280                  0                    0                 266752
+Segment   9(36)                7680       7680      328                  512                  0                 266752
+calls/rank也是一次全局训练调用的collective序列长度；all ranks列是API调用数求和，非20/32个独立全局collective。
+总步时引用原无额外观测1785058：Replicate7.139/Feature8.047/Flat7.030/Segment8.690ms。
+负结果保持，未重计时。上表不能与A主线replicated-KV输出边界混比。
+
+分类细账与calls：
+- Replicate/Flat：source counts/IDs/forward payload/adjoint四次A2A + 参数SUM一次。
+- Segment：上述四次 + output counts/IDs/forward payload/adjoint四次 + 参数SUM一次。
+- Feature：projection counts/A2A payload、RMS统计SUM、KV转换A2A、KV adjoint A2A、
+  RMS adjoint SUM、projection adjoint A2A、参数SUM，共8次；源ID用连续布局隐含，无ID消息。
+counts是int64[4]，每rank每次32B operand，其中24B发送其他rank、8B self。
+request IDs是int64[sum(send_counts)]；逐peer变长split全部保留。
+source projected rows A2A FP32[...,128]；Feature A2A FP32[...,32]（4*(D/4)）。
+KV输出A2A FP32[...,32]；Feature输出A2A FP32[...,8]。
+RMS统计及adjoint各FP32[973,1]，3892B/rank；参数SUM FP32[16672]，66688B/rank。
+counts/IDs metadata细分远端合计：Replicate96+93504；Flat96+184；
+Segment192+(source120+output16)=328；Feature96+0。
+
+self与网络边界：
+源forward self bytes全rank合计：Replicate1994752、Feature498688、Flat1987072、Segment1991168。
+源adjoint同量；Segment输出forward+adjoint self248576B，远端只有512B，仍执行真实A2A。
+self_copy_bytes为API语义中对应self块，不等价测得一次DMA/内存copy次数。
+SUM的tensor bytes不是测得网络流量；未使用ring公式来伪称wire traffic。
+本recipe没有all-gather/reduce-scatter，只有all_to_all_single/all_reduce(SUM)。
+所有NCCL实际wire bytes均null：算法/协议/拓扑/分块未测，A2A logical remote也不是链路计数器。
+
+解释范围：
+Flat→Segment源forward省4096B、adjoint再省4096B；新增output远端512B和metadata48B，
+A2A逻辑远端总量净省7632B，不能将其称NCCL wire节省。
+代价是每rank多4次collective、多一轮counts/request协议及两次cnt.cpu()/rcnt.cpu().tolist()
+主机取值（源码可见：Flat两次，Segment四次；Feature两次）。
+另有输出打包/反向index_add及较大self数据块处理，应用负载不随远端bytes同比消失。
+所有路径共同每rank投影974源行；Flat块数[243,243,243,244]，Segment[243,244,243,243]，
+此例本地压缩块负载均衡几乎相同，不能把差异归因为已测得的严重计算偏斜。
+Feature每rank8列*973块，额外两次RMS SUM和双向输出转换，源A2A比Flat大；
+Replicate每rank32列*973块，额外重复压缩计算。参数bucket四策略相同。
+这些具体差异解释“源取数减少不保证step收益”的机制，但没有互斥时间分解，
+不能从7–9ms墙时直接断言通信延迟占比、CPU dispatch占比或网络拥塞。
+原计时还含Python通信记账/小记录和metadata，未在本包剥离，非最优实现速度结论。
+
+本表用于后续§5 profile/Fig4计量输入，不写论文，不扩边界/配置/算法。
+源数据hash与recipe边界在accounting.json，环境/正确性与原timing仍引用projected/STATUS.txt。

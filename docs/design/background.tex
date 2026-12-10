@@ -1,0 +1,127 @@
+
+
+\section{Background and Motivation}
+\label{sec:background}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{images/codex-f77f6617879d8b56f69db214437758100e5053769a91af93890158a33aafb91d.png}
+\caption{Two combinations of sharding strategies for $Y=(XW_1)W_2$.
+Row sharding computes disjoint output rows. Hidden-dimension sharding
+computes partial sums that an all-reduce combines.}
+\label{fig:spmd-graph}
+\end{figure}
+
+\subsection{Sharding Strategies and Whole-Graph Planning}
+\label{sec:spmd-background}
+
+A training program is represented as a graph of operators connected by
+tensors. In SPMD execution, all devices run the same program on
+different portions of the data, and they communicate to obtain remote
+inputs or to combine partial results~\cite{gspmd}. How an operator takes
+part in this is described by its \emph{sharding strategy}, which
+specifies how the operator divides its work across devices, the sharding specs
+of its inputs and outputs, and the communication that this
+implementation requires. How a tensor is partitioned across devices is described by its
+\emph{sharding spec}, which assigns tensor dimensions to the axes of a
+logical device grid, or \emph{device mesh}. Values can also be
+replicated across devices.
+
+\begin{figure}[t]
+\setlength{\abovecaptionskip}{5pt}
+\centering
+\IfFileExists{figures/methods/dsk_compression_flat_20261129/figure.pdf}{\includegraphics[width=\columnwidth]{figures/methods/dsk_compression_flat_20261129/figure.pdf}}{\includegraphics[width=\columnwidth]{images/codex-6bc26cbb9a522bd92b8a795544f82f439e13a577b7fe648db2b15321f3804e0e.png}}
+\caption{DeepSeek-V4 produces one compressed KV row per complete block.
+For these two documents, the three valid windows read tokens 0--3,
+7--10, and 7--14.}
+\label{fig:dynamic-patterns}
+\end{figure}
+
+\begin{figure*}[t]
+\setlength{\abovecaptionskip}{5pt}
+\centering
+\newcommand{\dskplotplaceholder}[5]{\begin{picture}(0,0)
+    \put(0,-14.5){\makebox[0pt][l]{\footnotesize\bfseries #1}}{\color[gray]{0.40}\linethickness{0.5pt}\put(25,-137.3){\line(0,1){74}}\put(25,-137.3){\line(1,0){204}}\multiput(38,-137.3)(88,0){3}{\line(0,-1){3}}}\put(7,-100.3){\makebox(0,0){\rotatebox{90}{Layer time (ms)}}}\put(127,-100.3){\makebox(0,0){\textcolor[gray]{0.42}{Timing pending}}}\put(38,-145){\makebox(0,0){#3}}\put(126,-145){\makebox(0,0){#4}}\put(214,-145){\makebox(0,0){#5}}\put(127,-155){\makebox(0,0){#2}}\end{picture}}
+\newcommand{\dskstrategykey}[2]{\begin{picture}(11,0)#1\end{picture}\kern2pt#2}
+\begin{minipage}[t]{\dimexpr(\textwidth-\columnsep)*2/3\relax}
+\vspace{0pt}\raggedright
+\IfFileExists{figures/methods/dsk_compression_sharding_20261129/fig4-ab.pdf}{\includegraphics[width=\linewidth]{figures/methods/dsk_compression_sharding_20261129/fig4-ab.pdf}}{\includegraphics[width=\linewidth]{images/codex-12fbc249875b8a77763980726746cb0f3035fa5d48e24fe9ef149a0d34774c58.png}}
+\end{minipage}\hfill
+\begin{minipage}[t]{\dimexpr(\textwidth-\columnsep)/3\relax}
+\vspace{0pt}\raggedright
+{\sffamily\fontsize{7}{8}\selectfont
+ \setlength{\unitlength}{\dimexpr\linewidth/235\relax}\noindent\begin{picture}(235,340)(0,-340)
+   \put(0,0){\dskplotplaceholder{(c) Sequence length per device}{Tokens per device}{1K}{2K}{4K}}\put(0,-166){\dskplotplaceholder{(d) Average document length}{Mean tokens per document}{128}{512}{2K}}\put(235,-335.9){\makebox[0pt][r]{\fontsize{\dimexpr\unitlength*17/2\relax}{\dimexpr\unitlength*10\relax}\selectfont
+     \dskstrategykey{\color[gray]{0.35}\multiput(0.8,2.9)(2.4,0){5}{\circle*{1.3}}}{Shard features}\kern4pt
+     \dskstrategykey{\color[gray]{0.35}\linethickness{0.7pt}\multiput(0,2.9)(4,0){3}{\line(1,0){2.7}}}{Replicate input}\kern4pt
+     \dskstrategykey{\color[gray]{0.15}\linethickness{0.7pt}\put(0,2.9){\line(1,0){11}}}{Shard rows (a)}\kern4pt
+     \dskstrategykey{\color[gray]{0.12}\linethickness{0.75pt}\put(0,2.9){\line(1,0){11}}\put(5.5,2.9){\circle*{3}}}{Shard segments (b)}}}
+ \end{picture}\par}
+\end{minipage}
+\caption{Sharding DeepSeek-V4's KV compression path with contiguous input
+segments and full KV outputs, counting only the three valid KV rows ($3D$).
+(a)~Flat row sharding transfers $4D$ input rows ($7D$ total).
+(b)~Grouping by block end into variable-length segments cuts input traffic
+to $D$ ($4D$ total) with local reordering. Panels~(c) and~(d) will report
+full-layer forward and backward times across sequence and document lengths.}
+\label{fig:dsk-optimization}
+\label{fig:dsk-tradeoff}
+\end{figure*}
+
+An operator's semantics determines which strategies it supports, as
+Figure~\ref{fig:spmd-graph} illustrates. The graph computes
+$Y=(XW_1)W_2$ with an intermediate $V=XW_1$ of shape $[N,H]$. In the
+second multiplication, $Y_{nj}=\sum_h V_{nh}(W_2)_{hj}$, different rows
+$n$ form independent results, while the hidden dimension $h$ contributes
+to a sum for each result. Sharding the $N$ rows across two devices
+therefore lets each device compute its output rows locally with
+replicated weights. Sharding $H$ instead splits the columns of $W_1$ and
+$V$ and the corresponding rows of $W_2$, so each device computes partial
+sums for $Y$ that an all-reduce combines. The result and reduction
+dimensions thus provide the basis for these strategies and determine
+their communication.
+
+Automatic parallelizers encode such choices in operator-specific sharding
+rules. Alpa, for example, enumerates strategies for tensor primitives
+and selects them jointly across the graph~\cite{alpa}. Strategies of
+neighboring operators interact through their sharding specs. When a producer's
+output sharding differs from the sharding its consumer requires, a
+\emph{resharding} operation converts between them, and its cost depends
+on both choices. A strategy's value therefore depends on how it connects
+to the rest of the graph. Whole-graph planning weighs these connections
+together with computation, communication and memory across forward and
+backward execution. Which strategies enter this search is decided by
+the sharding rules, so making an additional computation dimension
+explicit can expand the plans available to the same planner.
+
+\subsection{Sequence Hierarchies in Training Graphs}
+\label{sec:dynamic-patterns}
+
+Hierarchical sequence models move part of their computation to a shorter sequence derived from the input. H-Net and BLT group bytes into chunks or patches~\cite{hnet,blt}, and DeepSeek-V4 compresses token blocks into shorter key--value (KV) sequences alongside raw tokens~\cite{deepseekv4}. We use the KV compression path in DeepSeek-V4 as a running example. Figure~\ref{fig:dynamic-patterns} shows its training computation on a packed input of two documents with 7 and 9 tokens.
+
+The compressor splits each document into blocks of $m=4$ tokens, giving block A1 in document A and blocks B1 and B2 in document B. For each complete block, a Gather forms a window from that block and the preceding block of the same document. The window for B2 therefore holds tokens 7--14, while the windows for A1 and B1 hold only their own tokens because each starts a document. Compress reduces every window to one KV row with a softmax-weighted sum, producing $c_0$, $c_1$, and $c_2$. Tokens 4--6 and token 15 form incomplete blocks and produce no row. The valid rows are stored consecutively in document order. Because a 16-token sequence can form at most $\lfloor 16/4 \rfloor = 4$ complete blocks, the compiled window and KV tensors allocate four row slots and pad unused trailing slots.
+
+Two properties of this computation shape its parallelization. First, each KV row is computed independently from a local span of at most $2m$ consecutive tokens ending with its block. Second, a block's position in the input sequence does not stay aligned with its row index in the KV tensor. Because incomplete document tails such as tokens 4--6 emit no row, document A occupies seven token positions but contributes only one KV row. The second KV row, $c_1$, therefore reads tokens 7--10 in this packing. The same row can read different token positions in another packing.
+
+\Needspace{9\baselineskip}
+\subsection{Parallelism Beyond Existing Tensor Dimensions}
+\label{sec:opportunities}
+
+To compare strategies on this subgraph, we use DeepSeek-V4's context-parallel boundaries~\cite{deepseekv4}: upstream layers shard tokens contiguously (0--7 on device~0, 8--15 on device~1 in Fig.~\ref{fig:dsk-optimization}), and downstream attention requires the full compressed KV tensor on every device. We count total forward traffic across both devices ($D$ elements per token or row), with matching backward volume in~(a) and~(b), and count only the three valid KV rows ($3D$) to isolate data placement from padding.
+
+Planners such as Alpa derive strategies from existing tensor dimensions~\cite{alpa}. Replicating the Gather input sends every token ($16D$), while sharding features uses an all-to-all on tokens ($8D$) and an all-gather on valid KV features ($3D$), totaling $11D$. Sharding the flat row dimension evenly assigns $c_0$ and $c_1$ to device~0 and $c_2$ to device~1 (Fig.~\ref{fig:dsk-optimization}(a)). Even with ideal deduplicated transfers, device~0 fetches tokens 8--10 and device~1 fetches token~7, giving $4D$ input traffic and $7D$ total. Because incomplete trailing blocks make row indices lag behind token positions, short documents on device~0 can leave it computing windows whose tokens all reside on device~1, making remote reads grow with the number of short documents.
+
+Computing each row on the device where its block ends avoids this misalignment. In Fig.~\ref{fig:dsk-optimization}(b), block B1 ends on device~1, so device~1 computes both $c_1$ and $c_2$. Because every window spans at most $2m$ tokens ending at its block end, remote reads stay within the $2m-1$ tokens preceding the segment regardless of packing. Device~1 fetches token~7 once for both windows, cutting input traffic from $4D$ to $D$ and total traffic from $7D$ to $4D$ under the same $3D$ KV exchange. The entire reduction comes from aligning row placement with input segments, the same locality DeepSeek-V4 exploits manually~\cite{deepseekv4}.
+
+Expressing this assignment statically requires a new logical dimension indexed by input segment. Flat row sharding binds fixed row ranges to devices, whereas the rows ending in each segment shift with document packing. Because complete blocks per segment also vary across batches (one in segment~0, two in segment~1 here), each segment holds a variable number of rows rather than fixed padded slots. The segment dimension aligns and shards statically with input segments, while runtime indices populate each segment and record correspondences to the original flat order.
+
+Whether this dimension pays off depends on input transfers, conversion overhead, and compute balance. Grouping windows and restoring document order add local metadata and reordering work. Exiting before compression may require converting larger intermediate tensors, so the exit point also affects conversion costs. Segment placement can also skew compute work. The three valid windows in Fig.~\ref{fig:dsk-optimization} hold 4, 4, and 8 tokens, so flat sharding in~(a) assigns 8 valid tokens per device, whereas segment grouping in~(b) shifts the workload to 4 and 12 tokens for kernels operating over valid lengths. The communication benefit also depends on alignment with upstream shardings, so grouping must be evaluated together with surrounding operator strategies.
+
+Panels~(c) and~(d) of Fig.~\ref{fig:dsk-tradeoff} evaluate how these factors shape full forward and backward layer time across all four strategies as sequence length per device and average document length vary.
+
+\phantomsection
+\label{sec:challenges}
+To weigh this trade-off automatically, a planner must first know that the segment dimension exists. Tensor shapes reveal neither which segment a row belongs to nor how far a Gather reads, because both properties come from the code that produces and consumes the indices. Our key observation is that \emph{the rules governing a group can be known before its members are known}. In DeepSeek-V4, indexing code guarantees on every batch that each window reads at most $2m-1$ tokens before its block end, exposing input segments as an explicit sharding dimension. Other models bound reads by shared identity instead of distance: in H-Net~\cite{hnet}, each chunk is selected from a token of one document and attends only within that document, so grouping chunks by document keeps reads and attention local.
+
+This observation turns dynamic indexing patterns into compile-time parallelization candidates, yet realizing their benefit requires coordinating three connected aspects. Because a grouping choice interacts with surrounding tensor shardings, how far grouped execution continues before returning to a flat layout, and how evenly compute load falls across devices, whether and where to group must be chosen jointly with operator sharding and interface conversions. At the same time, concrete group members and group lengths still change with each batch's indices at runtime. The next section introduces how \sysname{} expresses these alternative grouping, sharding, and conversion choices so a whole-graph planner can select them together and execute them over changing batches.
+

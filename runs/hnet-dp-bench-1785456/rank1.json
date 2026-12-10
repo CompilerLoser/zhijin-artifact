@@ -1,0 +1,2248 @@
+{
+  "status": "PASS",
+  "steps": [
+    {
+      "mode": "cfp_ddd",
+      "step": 0,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1392
+      ],
+      "max_rank_seconds": 15.421390533447266,
+      "local_seconds": 15.412211396731436,
+      "global_loss": 5.769911766052246,
+      "peak_allocated": 737507328,
+      "compile_calls": 115,
+      "new_compile": 0,
+      "autotune_calls": 14,
+      "communication": {
+        "core_internal": null,
+        "invocation": 0,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1392
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 1,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1297
+      ],
+      "max_rank_seconds": 0.2669697105884552,
+      "local_seconds": 0.2669697217643261,
+      "global_loss": 5.580395698547363,
+      "peak_allocated": 460795392,
+      "compile_calls": 17,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 1,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1297
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 2,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1370
+      ],
+      "max_rank_seconds": 0.060569681227207184,
+      "local_seconds": 0.06014849152415991,
+      "global_loss": 5.397740364074707,
+      "peak_allocated": 499237888,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 2,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1370
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 3,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1259
+      ],
+      "max_rank_seconds": 0.05355719476938248,
+      "local_seconds": 0.05355719290673733,
+      "global_loss": 5.245782852172852,
+      "peak_allocated": 443319808,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 3,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1259
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 4,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1331
+      ],
+      "max_rank_seconds": 0.05286707729101181,
+      "local_seconds": 0.05286707542836666,
+      "global_loss": 5.098841190338135,
+      "peak_allocated": 478705152,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 4,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1331
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 5,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1201
+      ],
+      "max_rank_seconds": 0.05413542687892914,
+      "local_seconds": 0.05413203686475754,
+      "global_loss": 4.977334976196289,
+      "peak_allocated": 422495744,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 5,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1201
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 6,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1270
+      ],
+      "max_rank_seconds": 0.053065039217472076,
+      "local_seconds": 0.053065039217472076,
+      "global_loss": 4.858502388000488,
+      "peak_allocated": 450639872,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 6,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1270
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 7,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1120
+      ],
+      "max_rank_seconds": 0.0542849600315094,
+      "local_seconds": 0.054284960962831974,
+      "global_loss": 4.765415191650391,
+      "peak_allocated": 395335680,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 7,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1120
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 8,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1161
+      ],
+      "max_rank_seconds": 0.05336831882596016,
+      "local_seconds": 0.053368317894637585,
+      "global_loss": 4.6688103675842285,
+      "peak_allocated": 414932480,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 8,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1161
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 9,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1044
+      ],
+      "max_rank_seconds": 0.05409996584057808,
+      "local_seconds": 0.054099966771900654,
+      "global_loss": 4.60245418548584,
+      "peak_allocated": 371189760,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 9,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1044
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 10,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1092
+      ],
+      "max_rank_seconds": 0.05279575288295746,
+      "local_seconds": 0.05279575288295746,
+      "global_loss": 4.524231910705566,
+      "peak_allocated": 392633856,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 10,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1092
+        ],
+        "entry": {
+          "incoming_rows": 0,
+          "outgoing_rows": 619,
+          "request_ids_sent": 0,
+          "request_ids_received": 619
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 619,
+          "outgoing_rows": 0,
+          "request_ids_sent": 619,
+          "request_ids_received": 0
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "cfp_ddd",
+      "step": 11,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        974
+      ],
+      "max_rank_seconds": 0.05366377532482147,
+      "local_seconds": 0.05366377532482147,
+      "global_loss": 4.471846580505371,
+      "peak_allocated": 352343552,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "core_internal": null,
+        "invocation": 11,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          974
+        ],
+        "entry": {
+          "incoming_rows": 585,
+          "outgoing_rows": 425,
+          "request_ids_sent": 585,
+          "request_ids_received": 425
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 425,
+          "outgoing_rows": 585,
+          "request_ids_sent": 425,
+          "request_ids_received": 585
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 0,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1392
+      ],
+      "max_rank_seconds": 0.055624984204769135,
+      "local_seconds": 0.05530522856861353,
+      "global_loss": 5.769911766052246,
+      "peak_allocated": 479084544,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1392
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 1,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1297
+      ],
+      "max_rank_seconds": 0.052970606833696365,
+      "local_seconds": 0.05297060776501894,
+      "global_loss": 5.580395698547363,
+      "peak_allocated": 456181248,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1297
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 2,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1370
+      ],
+      "max_rank_seconds": 0.04784189537167549,
+      "local_seconds": 0.04763732012361288,
+      "global_loss": 5.397740364074707,
+      "peak_allocated": 494929920,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1370
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 3,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1259
+      ],
+      "max_rank_seconds": 0.04812079295516014,
+      "local_seconds": 0.04812079295516014,
+      "global_loss": 5.245782375335693,
+      "peak_allocated": 441012736,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1259
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 4,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1331
+      ],
+      "max_rank_seconds": 0.04942577704787254,
+      "local_seconds": 0.04942577704787254,
+      "global_loss": 5.098841190338135,
+      "peak_allocated": 473922560,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1331
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 5,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1201
+      ],
+      "max_rank_seconds": 0.04798968881368637,
+      "local_seconds": 0.04798968881368637,
+      "global_loss": 4.977334976196289,
+      "peak_allocated": 416384000,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1201
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 6,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1270
+      ],
+      "max_rank_seconds": 0.047561127692461014,
+      "local_seconds": 0.047561127692461014,
+      "global_loss": 4.858502388000488,
+      "peak_allocated": 446322688,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1270
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 7,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1120
+      ],
+      "max_rank_seconds": 0.050540003925561905,
+      "local_seconds": 0.050085713155567646,
+      "global_loss": 4.765415191650391,
+      "peak_allocated": 390771200,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1120
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 8,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1161
+      ],
+      "max_rank_seconds": 0.047736555337905884,
+      "local_seconds": 0.04773655440658331,
+      "global_loss": 4.6688103675842285,
+      "peak_allocated": 405790720,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1161
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 9,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        1044
+      ],
+      "max_rank_seconds": 0.048749350011348724,
+      "local_seconds": 0.04874934908002615,
+      "global_loss": 4.60245418548584,
+      "peak_allocated": 365821440,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1044
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 10,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2987
+      ],
+      "selected_counts": [
+        1092
+      ],
+      "max_rank_seconds": 0.05185183137655258,
+      "local_seconds": 0.051648223772645,
+      "global_loss": 4.524231433868408,
+      "peak_allocated": 384880640,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1092
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_contiguous",
+      "step": 11,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "own_docs": [
+        1
+      ],
+      "local_lengths": [
+        2880
+      ],
+      "selected_counts": [
+        974
+      ],
+      "max_rank_seconds": 0.047599367797374725,
+      "local_seconds": 0.047599369660019875,
+      "global_loss": 4.471846580505371,
+      "peak_allocated": 346481152,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          974
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 0,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1709
+      ],
+      "max_rank_seconds": 0.058705754578113556,
+      "local_seconds": 0.058705754578113556,
+      "global_loss": 5.769911766052246,
+      "peak_allocated": 662404096,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1709
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 1,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        1303
+      ],
+      "max_rank_seconds": 0.24935384094715118,
+      "local_seconds": 0.2488113958388567,
+      "global_loss": 5.580395698547363,
+      "peak_allocated": 463651840,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1303
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 2,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1689
+      ],
+      "max_rank_seconds": 0.05020436644554138,
+      "local_seconds": 0.050204367376863956,
+      "global_loss": 5.397739887237549,
+      "peak_allocated": 676065792,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1689
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 3,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        1269
+      ],
+      "max_rank_seconds": 0.04804228991270065,
+      "local_seconds": 0.04804229084402323,
+      "global_loss": 5.245782852172852,
+      "peak_allocated": 451632640,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1269
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 4,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1637
+      ],
+      "max_rank_seconds": 0.04794991761445999,
+      "local_seconds": 0.04794991947710514,
+      "global_loss": 5.098841667175293,
+      "peak_allocated": 647817728,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1637
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 5,
+      "warm": true,
+      "window": null,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        1216
+      ],
+      "max_rank_seconds": 0.049331992864608765,
+      "local_seconds": 0.049331994727253914,
+      "global_loss": 4.977334976196289,
+      "peak_allocated": 434823168,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1216
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 6,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1536
+      ],
+      "max_rank_seconds": 0.04802413284778595,
+      "local_seconds": 0.0480241309851408,
+      "global_loss": 4.8585028648376465,
+      "peak_allocated": 594081792,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1536
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 7,
+      "warm": false,
+      "window": 0,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        1123
+      ],
+      "max_rank_seconds": 0.05105721950531006,
+      "local_seconds": 0.05090409517288208,
+      "global_loss": 4.765415191650391,
+      "peak_allocated": 403527680,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1123
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 8,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1411
+      ],
+      "max_rank_seconds": 0.047950949519872665,
+      "local_seconds": 0.04795094858855009,
+      "global_loss": 4.6688103675842285,
+      "peak_allocated": 528653312,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1411
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 9,
+      "warm": false,
+      "window": 1,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        1040
+      ],
+      "max_rank_seconds": 0.09956890344619751,
+      "local_seconds": 0.04805561248213053,
+      "global_loss": 4.60245418548584,
+      "peak_allocated": 377152000,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1040
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 10,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_0",
+      "lengths": [
+        3669,
+        2987,
+        3897,
+        3871
+      ],
+      "owners": [
+        2,
+        3,
+        0,
+        1
+      ],
+      "own_docs": [
+        3
+      ],
+      "local_lengths": [
+        3871
+      ],
+      "selected_counts": [
+        1283
+      ],
+      "max_rank_seconds": 0.049995169043540955,
+      "local_seconds": 0.049995170906186104,
+      "global_loss": 4.524231910705566,
+      "peak_allocated": 479085568,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          1283
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    },
+    {
+      "mode": "direct_balanced",
+      "step": 11,
+      "warm": false,
+      "window": 2,
+      "batch": "measurement_fourdoc_1",
+      "lengths": [
+        3145,
+        2880,
+        3459,
+        1396
+      ],
+      "owners": [
+        1,
+        2,
+        0,
+        3
+      ],
+      "own_docs": [
+        0
+      ],
+      "local_lengths": [
+        3145
+      ],
+      "selected_counts": [
+        971
+      ],
+      "max_rank_seconds": 0.04809597134590149,
+      "local_seconds": 0.04809597320854664,
+      "global_loss": 4.471846580505371,
+      "peak_allocated": 360040448,
+      "compile_calls": 0,
+      "new_compile": 0,
+      "autotune_calls": 0,
+      "communication": {
+        "selected_count_SUM_elements": 1,
+        "activation_fetches": 0,
+        "objective": "global effective-target CE + coupled global selected ratio/probability aux",
+        "selected_counts": [
+          971
+        ],
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      }
+    }
+  ],
+  "balanced_deduplicated": false,
+  "recipe": {
+    "seed": 52,
+    "lr": 0.0001,
+    "eps": 1e-08,
+    "weight_decay": 0.01,
+    "precision": "FP32",
+    "sdpa": "MATH",
+    "scan": "IEEE"
+  },
+  "scope": "Pre-read tokens outside timing: direct doc input/doc logits versus CFP row input/row logits. Same contiguous mapping isolates execution+boundary costs,not pure framework overhead. All metadata/FB/requiredstatSUM/paramSUM/Adam timed;diagnostic max/loss reduction and JSON outside. Later modes inherit warm kernel state."
+}

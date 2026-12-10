@@ -1,0 +1,19 @@
+COMPLETED: fixed research[CSA4,HCA128] LM no-oracle training entry.
+Job1785237 COMPLETED36s; one4GPU allocation; first a single serial process on GPU0, then after exit a4-rank SPMD subprocess. No oracle/audit model resident during timing.
+Source: runs/dsk-train-source-v1/manifest.json. Entry scripts/train_dsk_research.py; launcher scripts/train_dsk_research.sbatch.
+Both modes seed314 FP32/eager/dropout0 AdamW(lr1e-4,eps1e-8), same research config, vocabulary/head, mathematical operators; serial direct kernels vs distributed projected communication recipe. No compile.
+Step = one whole pack, CE summed over valid targets / pack targets + CSA KL sum / pack tokens; HCA no KL. Alternating existing3896/3947 packs,2warmup then3windows x2steps,8continuous updates total per independently initialized mode. Every measured window contains both packs,7843tokens/7837targets; no mismatched batch/step comparison.
+Full and flat-only re-solved onCPU from the SAME1785141 world4 profiles; flat-only removes grouped while retaining Feature. Both select CSA Feature/Feature and HCA Feature, query=row. SPMD executed ONCE with both labels, no grouping advantage claim. Profile source hashes in profile-provenance.json; plans/config identity and source-manifest hash recorded in outputs.
+Serial ms/optimizer-step windows:413.084,364.940,364.939.
+SPMD4 ms/optimizer-step windows(maxrank):195.021,179.314,180.350.
+Peak allocated/reserved serial9,009,137,152/22,710,059,008bytes; SPMD maximum2,587,475,968/5,882,511,360bytes. Window-end allocated stable serial584,530,944 and SPMD584,484,864bytes/rank.
+SPMD one full-parameter SUM bucket140,355,140bytes/step, core reductions deferred; serial no communication bucket.
+Warmup elapsed serial1.9315s / rank0SPMD1.7722s recorded separately. No performance threshold, formal evaluation/scaling claim, or new gradient matrix. Correctness evidence1785141 and1785206 retained; measured last losses remain close but are not a new correctness certificate.
+Inputs accepted by shape/complete-length support<=4096 and conservative LM budget; token hashes recorded for provenance, not whitelisted. No large data/cache/weights or environment changes.
+Run the demonstrated sequence from remote experiment root:
+DSK_SNAPSHOT=$PWD/runs/dsk-train-source-v1 sbatch runs/dsk-train-source-v1/scripts/train_dsk_research.sbatch
+Individual existing-allocation entry:
+python scripts/train_dsk_research.py --mode serial --output <output-directory>
+python -m torch.distributed.run --standalone --nproc_per_node=4 scripts/train_dsk_research.py --mode full --output <output-directory>
+--mode flat_only is the same selectedPlan on this profile (deduplicated by launcher). Optional --warmup / --window-steps apply equally to all compared modes. Set DSK_SNAPSHOT and PYTHONPATH to the frozen source for reproduction.
+No active owned jobs/processes.16GPU fault chain remains stopped. No PP/DP/new network test in this package.

@@ -1,0 +1,23 @@
+DSK real input preparation — 2026-12-10
+Remote: /opt/cfp-workspace/src/cfp_next/experment/workloads/dsk
+Run from remote home:
+PYTHONDONTWRITEBYTECODE=1 huwf/envs/cfp-autoparallel/bin/python huwf/src/cfp_next/experment/workloads/dsk/prepare.py
+
+Source verified from data/intro_motivation_20261027/{wikitext-repository.json,wikitext-files.json,processed/manifest.json,processed/deepseek/manifest.json}.
+Salesforce/wikitext revision b08601e04326c79dfdd32d625aee71d232d685c3, wikitext-2-raw-v1 train. Heading-delimited reconstructed complete documents (sport-table false headings excluded), not an assertion of original Wikipedia page completeness. IDs name reconstructed segments; processed/articles.json retains source row offsets and text hashes.
+Preprocessing source inspected locally: deployment/paracloud_20261027/prepare_text_data.py. Calibration sorts SHA256('cfp-calibration-20261027:'+text_sha256), selects whole articles until both tokenizers reach 9*49152 tokens, then stores selected IDs in original order; measurement is the complement. These are experiment splits within train, not WikiText validation/test.
+Tokenization: pinned DeepSeek tokenizer, no added special tokens, one EOS=1 appended. offsets[i]:offsets[i+1] is a complete tokenized document including EOS. Verified NPZ hashes against manifest, monotonic offsets, terminal sizes, ID counts and EOS for every document. Calibration 109 docs/444593 tokens, measurement 502 docs/1979201 tokens. No retokenization/download/model weights. Mainline sin/random layer-entry activations remain research inputs, not pretrained activations.
+
+Selection: original order first-fit, skip non-fitting documents, no truncation or padding, minimum 4 tokens. Default budgets 4096/8192/16384. Short controlled range [4,1024], long controlled range [2048,8192], budget 8192. Calibration short pool only fills 6117 tokens. Each split has five base settings plus three fixed permutations of default16384, 16 records total. Selected unique docs: calibration 15, measurement 17. No overlapping IDs or exact token hashes between splits, no within-split exact duplicates among selected unique documents. Settings within split intentionally overlap; not independent training batches. No fuzzy similarity claim.
+
+Statistics: direct read-only call to cfp/costing.py access, version SHA256 in settings.json. Source owner(i,N,P)=min(i//ceil(N/P),P-1). Ratio4 ends at local 3,7,... below length; reads [max(doc_start,end-7),end], previous+current complete blocks. Effective KV=sum floor(length/4). Flat assigns contiguous output rows using the same ceil convention. Grouped assigns each output to owner(block end,N,P). Per-rank population counts outputs; source_unique deduplicates needed source rows per destination; source_recv/send exclude local rows (a row requested by two destinations counts twice globally). row_conversion records grouped-to-flat output moves. P=2/4/8; these are logical CPU counts, not GPU or network measurements. No byte/time/speedup claim.
+
+Mechanism example: measurement default16384 and reverse have identical documents, N=16328 and KV=4080. At P=4 remote source rows flat/grouped change from 18/18 to 13/16. Calibration likewise N=16309/KV=4075, flat 15 to 12 after reverse. Only original/reverse/length-ascending/length-descending tested; no search. These permutations are controlled examples, not default distribution evidence.
+
+Next: mainline can load IDs/lengths/token hashes from settings.json for paired correctness and timing. Freeze costing hash per run if its implementation changes. Counts omit runtime protocol/latency and cannot predict speedup. Only this directory written; no GPU jobs, installs, data copies or shared-file modifications. Shared df showed ~70GiB free; no recursive project scan. Package below 0.2MB.
+
+Loader (NumPy only), from experment root:
+from workloads.dsk.load import load_setting
+batch = load_setting('workloads/dsk/settings.json', 'measurement_default16384')
+# batch: tokens, lengths, offsets, document_ids, split, selected_tokens_sha256
+One-time validation passed: SHA256(tokens.astype('<i4').tobytes()) equals frozen hash; lengths [4470,4593,836,1593,4055,781], sum=16328. Loader checks selected lengths only; it does not rehash corpus files. NPZ compression requires loading the split token array, currently <8MB uncompressed; no corpus copies are persisted.

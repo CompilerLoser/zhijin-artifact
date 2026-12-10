@@ -1,0 +1,52 @@
+STATUS: COMPLETE — fixed DSK PP2 x SPMD2, 2026-12-10 Beijing
+Remote root: /opt/cfp-workspace/src/cfp_next/experment
+
+Job1785044: COMPLETED, four ranks PASS. sacct elapsed32s (platform appended diagnostic reports43s); single-node4GPU. No other GPU job submitted in this package, no 8GPU needed.
+
+Implementation and ownership:
+- Added cfp/runtime/dsk_pipeline.py: explicit per-invocation records and fixed stage primitives, paired activation/gradient P2P. A record owns its row/compression VJP records, lengths, local leaves/outputs, stage group, Plan and (step,microbatch) identity. Next forward cannot overwrite a live record; backward reinstalls only the matching record.
+- Added scripts/check_dsk_pipeline.py, check_dsk_pipeline.sbatch, snapshot_dsk_pipeline.py.
+- common transport.py/executor.py now accept optional group=None; transfer/invocation records carry group into reverse communication. Default remains world behavior. RowLayer row execution and reduce_gradients accept group; subgroup replicated-query path is explicitly unsupported, not silently run on world.
+- Changes to existing DSK limited to models/dsk_row.py. Existing two-layer models/dsk_lm.py and numerical layers reused. BLT freeze confirmation received before shared edits. No BLT, baseline, H-Net numerical code, paper, data, or environment edits.
+
+Frozen executable version:
+runs/dsk-pipeline-source-v1/manifest.json hashes small source, shared transport/executor, all needed DSK model files, check/input-loader code and three old reference source modules. The snapshot models/dsk_layer.py points OLD to its own frozen vendor directory; original source still defaults to the old reference path. No environment/data archived.
+Actual command:
+DSK_SNAPSHOT=$PWD/runs/dsk-pipeline-source-v1 sbatch scripts/check_dsk_pipeline.sbatch
+Launcher executes the SNAPSHOT script with snapshot package roots first; all snapshot directories have explicit __init__.py. Runtime dependencies remained unchanged during job.
+Torch PipelineStage docs in installed2.14.1 stage.py describe dynamic metadata inferred from first microbatch. Used thin fixed script for per-microbatch shape and explicit VJPs; no framework/Dynamo detour or new generic scheduler.
+
+Executed topology/schedule:
+Stage0 ranks[0,1]: embedding + independent layer0.
+Stage1 ranks[2,3]: independent layer1 + original official weighted mHC head/norm/vocab projection.
+Stage SPMD groups [0,1]/[2,3]; adjacent matching-rank P2P pairs [0,2]/[1,3].
+Stage0 warm F0, steady F1/B0, cooldown B1; stage1 F0/B0,F1/B1. Trace confirms live records[0,1] before B0 on both stage0 ranks; distinct row-record objects and different activation shapes asserted. Stage1 maximum live record1. Completed records are retained ONLY for numeric audit, so reported peak is not a production training-only measure.
+P2P sends fixed9-int header containing step/micro ID, total/local rows, document count, tail shape and denominators, then actual document lengths/token IDs, then exact-sized contiguous row activation; backward5-int ID/shape header then exact-sized adjoint. No static padding. Stage1 runtime receives its token IDs/activations rather than deriving them from the oracle.
+All compression/window fetches/gathers, their adjoints and parameter SUM are scoped to the corresponding stage. Whole-world scalar loss aggregation/barriers/status are check-only diagnostics. One final parameter SUM per stage after BOTH microbatch VJPs: stage0 70,217,016 bytes; stage1 70,225,740 bytes; core individual SUM calls0.
+
+Inputs/objective/optimizer:
+Reused same complete real-token documents from C two-layer check, microbatch lengths[582,58] (640 tokens), [475,607] (1082 tokens), actual vocab129280/EOS1. Per-rank JSON retains IDs/hashes. Two microbatches repeat for two persistent AdamW steps. Each step total1722 tokens and1718 valid within-document next-token targets.
+CE = sum of both microbatch valid-target losses /1718.
+KL = sum of both layers' per-token indexer KL over both microbatches /1722.
+Not an unweighted average of microbatch means. FP32/dropout0; AdamW lr1e-4 eps1e-8. Eager local math deliberately avoids unrelated compile cost.
+Reused legal row/flat/flat core Plan with SPMD world2; no pipeline-global plan, mesh search, PP4, ZeRO or recomputation.
+
+Numerics versus identically initialized serial two-layer LM:
+All per-stage parameters/gradients/updates, stage input adjoints, stage0 output boundary and stage1 logits/loss checked at original rtol1e-3,atol2e-5. All top-k-set and MoE routing mismatches zero.
+Max loss abs9.53674e-7. Losses11.8368387222 then11.7676048279.
+Max logits abs1.13547e-5; max stage0 boundary output abs2.34169e-6.
+Max parameter/input gradient abs9.22009e-8. Worst relative gradient1.65992e-4 is near-zero hc_head_fn (reference norm4.05154e-7, max abs4.80016e-12).
+Max parameter update abs6.02007e-6. Raw near-zero groups retained: stage1 layer1 compression gate gradients differ9.69521e-10, hypothetical fresh-Adam sensitivity6.01954e-6 at unchanged eps1e-8. This first-step diagnostic does not attribute second-step moment-dependent updates.
+No tolerance/epsilon relaxation and no failed job hidden.
+
+Memory:
+Conservative tiny-stage training estimates: stage0 9,377,376,704 bytes (two live slots); stage1 12,206,324,320 (one live slot plus conservative vocab workspace for both microbatches). Includes32B/parameter for weights/grad/Adam/bucket/temporaries, actual boundary copies and local-activation multiplier, 4GiB per in-flight slot workspace. Not a full-size model guarantee.
+Measured pipeline phase max across steps/ranks: stage0 844,023,808 bytes, stage1 2,221,869,568. These include resident serial reference parameters/optimizer and completed audit records. Max full validation allocated4,144,470,016 bytes; do not label these pure production training peaks.
+NCCL warns unbatched P2P on eager size2 groups is serialized. Warning retained in raw log; this check establishes real multi-process 1F1B ordering/correctness, NOT achieved compute/communication overlap or throughput benefit. No P2P tuning matrix was run.
+
+Evidence:
+runs/dsk-pipeline-1785044/rank0..3.json; copied slurm.log.
+Snapshot runs/dsk-pipeline-source-v1/.
+Shared df63GiB free before run. No new environment/weights/full data; eager adds no planned compiler cache. No whole-huwf scan.
+Active owned job/process: NONE. Next only if experiment requires: steady-state throughput/memory characterization with completed audit records released; batched P2P scheduling is a known local performance limitation. No cross-node correctness blocker observed, so do not submit8GPU by default.
+

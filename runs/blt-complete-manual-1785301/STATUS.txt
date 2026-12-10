@@ -1,0 +1,4 @@
+FAILED before numerical validation: oracle cross_entropy received Int32 labels
+from byte loader. Completed calibration/CPUsolver only; no valid numerical or
+training-step conclusion. Source-v1 and job.log retained. Harness fix to Long
+and successful sequential retry1785308 documented there. No active handles.

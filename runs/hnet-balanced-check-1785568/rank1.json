@@ -1,0 +1,4167 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "setting": "measurement_controlled5_0",
+      "plan": {
+        "encoder": "document",
+        "core": "document",
+        "decoder": "document"
+      },
+      "lengths": [
+        2987,
+        3145,
+        2880,
+        1396,
+        3350
+      ],
+      "document_ids": [
+        "train:00009",
+        "train:00070",
+        "train:00076",
+        "train:00116",
+        "train:00142"
+      ],
+      "errors": [
+        {
+          "name": "row-logits",
+          "max_abs": 5.125999450683594e-06,
+          "relative_l2": 7.819504048711678e-07,
+          "reference_norm": 537.46875
+        },
+        {
+          "name": "global-loss",
+          "max_abs": 4.76837158203125e-07,
+          "relative_l2": 8.270792761777557e-08,
+          "reference_norm": 5.765313625335693
+        },
+        {
+          "name": "encoded-gradient",
+          "max_abs": 9.458744898438454e-11,
+          "relative_l2": 7.559000323453802e-07,
+          "reference_norm": 0.0072320010513067245
+        },
+        {
+          "name": "embedding.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 1.9154768438056635e-07,
+          "reference_norm": 0.06436466425657272
+        },
+        {
+          "name": "encoder.norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.280461106034636e-07,
+          "reference_norm": 0.039073701947927475
+        },
+        {
+          "name": "encoder.mixer.dt_bias-gradient",
+          "max_abs": 4.3655745685100555e-11,
+          "relative_l2": 2.536487500037765e-07,
+          "reference_norm": 0.00024042552104219794
+        },
+        {
+          "name": "encoder.mixer.A_log-gradient",
+          "max_abs": 1.1641532182693481e-10,
+          "relative_l2": 1.286831690094914e-07,
+          "reference_norm": 0.0011308328248560429
+        },
+        {
+          "name": "encoder.mixer.D-gradient",
+          "max_abs": 1.9208528101444244e-09,
+          "relative_l2": 2.1535697669605725e-07,
+          "reference_norm": 0.01354931853711605
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-gradient",
+          "max_abs": 5.587935447692871e-09,
+          "relative_l2": 1.4551133631357516e-07,
+          "reference_norm": 0.6347327828407288
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.5721009560820676e-07,
+          "reference_norm": 0.056015316396951675
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.0329493704830384e-07,
+          "reference_norm": 0.08637342602014542
+        },
+        {
+          "name": "encoder.mixer.norm.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.0758190427395675e-07,
+          "reference_norm": 0.02987196482717991
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.1736587879340732e-07,
+          "reference_norm": 0.9294200539588928
+        },
+        {
+          "name": "encoder.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1951993883485557e-07,
+          "reference_norm": 0.05462086200714111
+        },
+        {
+          "name": "core.q_proj_layer.weight-gradient",
+          "max_abs": 5.820766091346741e-10,
+          "relative_l2": 4.34486167932846e-07,
+          "reference_norm": 0.0187967661768198
+        },
+        {
+          "name": "core.k_proj_layer.weight-gradient",
+          "max_abs": 4.802132025361061e-10,
+          "relative_l2": 4.3425038143141137e-07,
+          "reference_norm": 0.018788490444421768
+        },
+        {
+          "name": "core.latent.pad_dimension-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 8.517581306932698e-08,
+          "reference_norm": 0.13813383877277374
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 7.985013894540316e-08,
+          "reference_norm": 0.017560914158821106
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.901626730699718e-08,
+          "reference_norm": 0.518475353717804
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.494191578416576e-08,
+          "reference_norm": 0.5411375761032104
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 1.223435504016379e-07,
+          "reference_norm": 0.009862388484179974
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.2817740469017735e-07,
+          "reference_norm": 0.23935294151306152
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.0976685871355585e-07,
+          "reference_norm": 0.27217626571655273
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 9.140389067852084e-08,
+          "reference_norm": 0.019950516521930695
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.904015575377343e-08,
+          "reference_norm": 0.528924286365509
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 7.382200095662483e-08,
+          "reference_norm": 0.6117441058158875
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.0522643378862995e-07,
+          "reference_norm": 0.010919187217950821
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.262462490103644e-07,
+          "reference_norm": 0.23277179896831512
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.0863850974374145e-07,
+          "reference_norm": 0.2727927267551422
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 5.627043009326371e-08,
+          "reference_norm": 0.026073241606354713
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.50486108813675e-08,
+          "reference_norm": 0.5899131894111633
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.239682986437401e-08,
+          "reference_norm": 0.6017751693725586
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.2825582018649584e-07,
+          "reference_norm": 0.008380769751966
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.2617518052593368e-07,
+          "reference_norm": 0.21587423980236053
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1109402464626328e-07,
+          "reference_norm": 0.23846688866615295
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 6.79474396747537e-08,
+          "reference_norm": 0.023735173046588898
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.417931158215652e-08,
+          "reference_norm": 0.5960001945495605
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.414889324763863e-08,
+          "reference_norm": 0.5977824926376343
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-gradient",
+          "max_abs": 6.984919309616089e-10,
+          "relative_l2": 1.540493030915968e-07,
+          "reference_norm": 0.00871164258569479
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.337430575176768e-07,
+          "reference_norm": 0.19392390549182892
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1376750563840687e-07,
+          "reference_norm": 0.23763054609298706
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 6.464626522983963e-08,
+          "reference_norm": 0.025001756846904755
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.3359338159662e-08,
+          "reference_norm": 0.5929024815559387
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.278585911763003e-08,
+          "reference_norm": 0.6122512221336365
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-gradient",
+          "max_abs": 2.9103830456733704e-10,
+          "relative_l2": 1.2858770048751467e-07,
+          "reference_norm": 0.00821638572961092
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.2701710261353583e-07,
+          "reference_norm": 0.19719702005386353
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1089915830098107e-07,
+          "reference_norm": 0.23831014335155487
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 5.8346397935338246e-08,
+          "reference_norm": 0.023480063304305077
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 7.090068976367547e-08,
+          "reference_norm": 0.5952714681625366
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.377678201692106e-08,
+          "reference_norm": 0.5299023389816284
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.125822919334496e-07,
+          "reference_norm": 0.007405273150652647
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.3368871520924586e-07,
+          "reference_norm": 0.17232513427734375
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.2286744777156855e-07,
+          "reference_norm": 0.1946137696504593
+        },
+        {
+          "name": "core.latent.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1955668810514908e-07,
+          "reference_norm": 0.061778586357831955
+        },
+        {
+          "name": "core.residual_proj.weight-gradient",
+          "max_abs": 5.587935447692871e-09,
+          "relative_l2": 1.4829882388767146e-07,
+          "reference_norm": 0.6078271269798279
+        },
+        {
+          "name": "core.residual_proj.bias-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 9.036163106657114e-08,
+          "reference_norm": 0.16996587812900543
+        },
+        {
+          "name": "decoder.norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.3153379541108734e-07,
+          "reference_norm": 0.03682230785489082
+        },
+        {
+          "name": "decoder.mixer.dt_bias-gradient",
+          "max_abs": 7.275957614183426e-11,
+          "relative_l2": 2.7950568437518086e-07,
+          "reference_norm": 0.00034253031481057405
+        },
+        {
+          "name": "decoder.mixer.A_log-gradient",
+          "max_abs": 1.4551915228366852e-10,
+          "relative_l2": 4.105645245999767e-07,
+          "reference_norm": 0.000573705998249352
+        },
+        {
+          "name": "decoder.mixer.D-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 7.79560878072516e-08,
+          "reference_norm": 0.02821592055261135
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-gradient",
+          "max_abs": 1.4901161193847656e-08,
+          "relative_l2": 1.2163501139639266e-07,
+          "reference_norm": 0.8683173060417175
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-gradient",
+          "max_abs": 2.3283064365386963e-09,
+          "relative_l2": 1.5360056693225488e-07,
+          "reference_norm": 0.07753512263298035
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 9.515068200016685e-08,
+          "reference_norm": 0.11098676174879074
+        },
+        {
+          "name": "decoder.mixer.norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.2432880680535163e-07,
+          "reference_norm": 0.036640118807554245
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.0866843780377167e-07,
+          "reference_norm": 1.0485917329788208
+        },
+        {
+          "name": "decoder.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 7.631151532905278e-08,
+          "reference_norm": 0.07507389038801193
+        },
+        {
+          "name": "head.weight-gradient",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 1.4622843025335897e-07,
+          "reference_norm": 1.46537446975708
+        },
+        {
+          "name": "doc0-reset-logits",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 499.4407958984375
+        },
+        {
+          "name": "doc1-reset-logits",
+          "max_abs": 5.066394805908203e-06,
+          "relative_l2": 7.824332897143904e-07,
+          "reference_norm": 513.4254760742188
+        },
+        {
+          "name": "doc2-reset-logits",
+          "max_abs": 7.234513759613037e-06,
+          "relative_l2": 8.639212296657206e-07,
+          "reference_norm": 492.3064270019531
+        },
+        {
+          "name": "doc3-reset-logits",
+          "max_abs": 7.271766662597656e-06,
+          "relative_l2": 9.348538583253685e-07,
+          "reference_norm": 340.98614501953125
+        },
+        {
+          "name": "doc4-reset-logits",
+          "max_abs": 6.020069122314453e-06,
+          "relative_l2": 8.80021104876505e-07,
+          "reference_norm": 530.2838745117188
+        },
+        {
+          "name": "embedding.weight-AdamW",
+          "max_abs": 2.9802322387695312e-08,
+          "relative_l2": 2.517697716974965e-10,
+          "reference_norm": 180.61569213867188
+        },
+        {
+          "name": "encoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313678741455078
+        },
+        {
+          "name": "encoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 8.207029342651367
+        },
+        {
+          "name": "encoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.966822624206543
+        },
+        {
+          "name": "encoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.999997854232788
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 6.556510925292969e-07,
+          "relative_l2": 4.282153298618141e-08,
+          "reference_norm": 16.04619026184082
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 6.332993507385254e-08,
+          "relative_l2": 5.510563561017534e-09,
+          "reference_norm": 13.092862129211426
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 5.736683350576754e-10,
+          "reference_norm": 6.493854522705078
+        },
+        {
+          "name": "encoder.mixer.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 16.00000762939453
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 8.397140760507682e-09,
+          "reference_norm": 6.520294666290283
+        },
+        {
+          "name": "encoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313732147216797
+        },
+        {
+          "name": "core.q_proj_layer.weight-AdamW",
+          "max_abs": 6.776826921850443e-08,
+          "relative_l2": 8.044498400749944e-09,
+          "reference_norm": 11.313721656799316
+        },
+        {
+          "name": "core.k_proj_layer.weight-AdamW",
+          "max_abs": 2.3232860257849097e-07,
+          "relative_l2": 2.5981162110610967e-08,
+          "reference_norm": 11.313774108886719
+        },
+        {
+          "name": "core.latent.pad_dimension-AdamW",
+          "max_abs": 1.4551915228366852e-11,
+          "relative_l2": 5.144899262177205e-08,
+          "reference_norm": 0.0007999968365766108
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856391906738281
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 1.9804119233413076e-08,
+          "reference_norm": 13.867554664611816
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-AdamW",
+          "max_abs": 4.0978193283081055e-08,
+          "relative_l2": 6.052137901946253e-09,
+          "reference_norm": 7.984212875366211
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856261253356934
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-AdamW",
+          "max_abs": 1.6111880540847778e-07,
+          "relative_l2": 1.285259809691297e-08,
+          "reference_norm": 18.449745178222656
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-AdamW",
+          "max_abs": 1.6577541828155518e-07,
+          "relative_l2": 2.204588334109303e-08,
+          "reference_norm": 8.005605697631836
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856406211853027
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-AdamW",
+          "max_abs": 2.0116567611694336e-07,
+          "relative_l2": 1.6676125369485817e-08,
+          "reference_norm": 13.858073234558105
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 2.9707336590689692e-09,
+          "reference_norm": 7.9854865074157715
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856348991394043
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-AdamW",
+          "max_abs": 2.3096799850463867e-07,
+          "relative_l2": 1.916695957504544e-08,
+          "reference_norm": 18.46674346923828
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-AdamW",
+          "max_abs": 1.601874828338623e-07,
+          "relative_l2": 2.183588776460965e-08,
+          "reference_norm": 7.9938225746154785
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856334686279297
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-AdamW",
+          "max_abs": 9.760260581970215e-07,
+          "relative_l2": 7.099803411847461e-08,
+          "reference_norm": 13.873125076293945
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-AdamW",
+          "max_abs": 1.6391277313232422e-07,
+          "relative_l2": 2.1845865560976563e-08,
+          "reference_norm": 8.028338432312012
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856522560119629
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-AdamW",
+          "max_abs": 2.086162567138672e-07,
+          "relative_l2": 2.2234123875364276e-08,
+          "reference_norm": 18.494853973388672
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-AdamW",
+          "max_abs": 6.891787052154541e-07,
+          "relative_l2": 8.953754360163657e-08,
+          "reference_norm": 7.999253749847412
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856478691101074
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-AdamW",
+          "max_abs": 2.123415470123291e-07,
+          "relative_l2": 1.769987534316897e-08,
+          "reference_norm": 13.859169960021973
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-AdamW",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 6.637383975771627e-09,
+          "reference_norm": 8.000685691833496
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856507301330566
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-AdamW",
+          "max_abs": 7.152557373046875e-07,
+          "relative_l2": 4.575099055159626e-08,
+          "reference_norm": 18.487537384033203
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-AdamW",
+          "max_abs": 1.5832483768463135e-07,
+          "relative_l2": 2.4761668271366943e-08,
+          "reference_norm": 8.007882118225098
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856406211853027
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-AdamW",
+          "max_abs": 1.5273690223693848e-07,
+          "relative_l2": 1.4119562408154707e-08,
+          "reference_norm": 13.870108604431152
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-AdamW",
+          "max_abs": 2.421438694000244e-08,
+          "relative_l2": 5.026760341309e-09,
+          "reference_norm": 8.014067649841309
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856522560119629
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-AdamW",
+          "max_abs": 2.868473529815674e-07,
+          "relative_l2": 2.6785384577010518e-08,
+          "reference_norm": 18.468162536621094
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-AdamW",
+          "max_abs": 4.284083843231201e-08,
+          "relative_l2": 1.0747379874942453e-08,
+          "reference_norm": 7.980308532714844
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856406211853027
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-AdamW",
+          "max_abs": 6.705522537231445e-08,
+          "relative_l2": 1.0539920047847318e-08,
+          "reference_norm": 13.887102127075195
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-AdamW",
+          "max_abs": 4.0279701352119446e-08,
+          "relative_l2": 7.248856181973906e-09,
+          "reference_norm": 7.993689060211182
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856492042541504
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-AdamW",
+          "max_abs": 4.4284388422966003e-07,
+          "relative_l2": 3.547208393683832e-08,
+          "reference_norm": 18.461177825927734
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 2.92034769699967e-08,
+          "reference_norm": 7.99646520614624
+        },
+        {
+          "name": "core.latent.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856363296508789
+        },
+        {
+          "name": "core.residual_proj.weight-AdamW",
+          "max_abs": 8.076312951743603e-10,
+          "relative_l2": 9.963837044324464e-08,
+          "reference_norm": 0.012799777090549469
+        },
+        {
+          "name": "core.residual_proj.bias-AdamW",
+          "max_abs": 7.275957614183426e-12,
+          "relative_l2": 1.2802483899398975e-11,
+          "reference_norm": 0.5683239102363586
+        },
+        {
+          "name": "decoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313572883605957
+        },
+        {
+          "name": "decoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 10.398725509643555
+        },
+        {
+          "name": "decoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.583123683929443
+        },
+        {
+          "name": "decoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.999997854232788
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 4.0978193283081055e-07,
+          "relative_l2": 3.5716851698452956e-08,
+          "reference_norm": 15.986757278442383
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 2.9802322387695312e-08,
+          "relative_l2": 2.784221964091671e-09,
+          "reference_norm": 13.10970687866211
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 3.522880251405347e-11,
+          "reference_norm": 6.6090989112854
+        },
+        {
+          "name": "decoder.mixer.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 16.000120162963867
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 6.51925802230835e-08,
+          "relative_l2": 1.191192122718121e-08,
+          "reference_norm": 6.526201248168945
+        },
+        {
+          "name": "decoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313148498535156
+        },
+        {
+          "name": "head.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 2.7504014621371198e-09,
+          "reference_norm": 9.199045181274414
+        }
+      ],
+      "gradient_norms": {
+        "pad": 0.13813382387161255,
+        "latent_layers": [
+          0.8327196288802463,
+          0.8849336256373564,
+          0.9024129616831679,
+          0.8984843504506865,
+          0.9070589457721854,
+          0.8386424622494557
+        ]
+      },
+      "communication": {
+        "owner_policy": "balanced",
+        "doc_owners": [
+          2,
+          1,
+          3,
+          3,
+          0
+        ],
+        "core_internal": null,
+        "invocation": 0,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1297
+        ],
+        "entry": {
+          "incoming_rows": 453,
+          "outgoing_rows": 748,
+          "request_ids_sent": 453,
+          "request_ids_received": 748
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 748,
+          "outgoing_rows": 453,
+          "request_ids_sent": 748,
+          "request_ids_received": 453
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      },
+      "seconds_including_serial": 497.92897104658186,
+      "peak_allocated": 2485741056
+    },
+    {
+      "setting": "measurement_controlled5_1",
+      "plan": {
+        "encoder": "document",
+        "core": "document",
+        "decoder": "document"
+      },
+      "lengths": [
+        3350,
+        1396,
+        2880,
+        3145,
+        2987
+      ],
+      "document_ids": [
+        "train:00142",
+        "train:00116",
+        "train:00076",
+        "train:00070",
+        "train:00009"
+      ],
+      "errors": [
+        {
+          "name": "row-logits",
+          "max_abs": 7.152557373046875e-06,
+          "relative_l2": 8.928956276577082e-07,
+          "reference_norm": 537.8694458007812
+        },
+        {
+          "name": "global-loss",
+          "max_abs": 4.76837158203125e-07,
+          "relative_l2": 8.563747400103239e-08,
+          "reference_norm": 5.568089962005615
+        },
+        {
+          "name": "encoded-gradient",
+          "max_abs": 7.639755494892597e-11,
+          "relative_l2": 7.384577997981978e-07,
+          "reference_norm": 0.007025997154414654
+        },
+        {
+          "name": "embedding.weight-gradient",
+          "max_abs": 3.259629011154175e-09,
+          "relative_l2": 2.1545606898598635e-07,
+          "reference_norm": 0.05934099853038788
+        },
+        {
+          "name": "encoder.norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.5043201528897043e-07,
+          "reference_norm": 0.03636474534869194
+        },
+        {
+          "name": "encoder.mixer.dt_bias-gradient",
+          "max_abs": 4.3655745685100555e-11,
+          "relative_l2": 3.138704016691918e-07,
+          "reference_norm": 0.00021869296324439347
+        },
+        {
+          "name": "encoder.mixer.A_log-gradient",
+          "max_abs": 1.4551915228366852e-10,
+          "relative_l2": 1.9541002416190167e-07,
+          "reference_norm": 0.0007712087826803327
+        },
+        {
+          "name": "encoder.mixer.D-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 2.3460722786694532e-07,
+          "reference_norm": 0.011271808296442032
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.5758412530431087e-07,
+          "reference_norm": 0.5991808772087097
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 1.7953061615116894e-07,
+          "reference_norm": 0.051762282848358154
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.0487016055549248e-07,
+          "reference_norm": 0.08222503960132599
+        },
+        {
+          "name": "encoder.mixer.norm.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.2931907633628725e-07,
+          "reference_norm": 0.02843908965587616
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.260657285229172e-07,
+          "reference_norm": 0.8637160658836365
+        },
+        {
+          "name": "encoder.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1793568432949542e-07,
+          "reference_norm": 0.05523950606584549
+        },
+        {
+          "name": "core.q_proj_layer.weight-gradient",
+          "max_abs": 3.2014213502407074e-10,
+          "relative_l2": 3.6305362982602674e-07,
+          "reference_norm": 0.02173260785639286
+        },
+        {
+          "name": "core.k_proj_layer.weight-gradient",
+          "max_abs": 4.0745362639427185e-10,
+          "relative_l2": 3.6083199006498035e-07,
+          "reference_norm": 0.021823901683092117
+        },
+        {
+          "name": "core.latent.pad_dimension-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 6.187048029460129e-08,
+          "reference_norm": 0.12902501225471497
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.0625201696257136e-07,
+          "reference_norm": 0.016075819730758667
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.495360503957272e-08,
+          "reference_norm": 0.48234823346138
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.978776750405814e-08,
+          "reference_norm": 0.5018713474273682
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.3866241488358355e-07,
+          "reference_norm": 0.00900172907859087
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-gradient",
+          "max_abs": 1.076841726899147e-09,
+          "relative_l2": 1.404200844490333e-07,
+          "reference_norm": 0.22435753047466278
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.2186742992525978e-07,
+          "reference_norm": 0.25440171360969543
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 9.534033296176858e-08,
+          "reference_norm": 0.019287873059511185
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.474300727812079e-08,
+          "reference_norm": 0.4928009808063507
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.259253547748813e-08,
+          "reference_norm": 0.5695666670799255
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-gradient",
+          "max_abs": 3.4924596548080444e-10,
+          "relative_l2": 1.1268088684346367e-07,
+          "reference_norm": 0.010553696192800999
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-gradient",
+          "max_abs": 1.3242242857813835e-09,
+          "relative_l2": 1.3925514963375463e-07,
+          "reference_norm": 0.21647216379642487
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.2374147217997233e-07,
+          "reference_norm": 0.254726380109787
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 1.3670346277194767e-07,
+          "reference_norm": 0.02343272790312767
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.976704807788337e-08,
+          "reference_norm": 0.5473317503929138
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.50284678222124e-08,
+          "reference_norm": 0.5519813299179077
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.2686061268141202e-07,
+          "reference_norm": 0.008257458917796612
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-gradient",
+          "max_abs": 1.2369127944111824e-09,
+          "relative_l2": 1.4283696714301186e-07,
+          "reference_norm": 0.20105156302452087
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.289518252178823e-07,
+          "reference_norm": 0.224081888794899
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 8.009718754919959e-08,
+          "reference_norm": 0.02219269424676895
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 8.164811049482523e-08,
+          "reference_norm": 0.5522363781929016
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 8.258459160970233e-08,
+          "reference_norm": 0.558992862701416
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-gradient",
+          "max_abs": 2.6921043172478676e-10,
+          "relative_l2": 1.2624225576018944e-07,
+          "reference_norm": 0.008952134288847446
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-gradient",
+          "max_abs": 1.7462298274040222e-09,
+          "relative_l2": 1.5365569083769515e-07,
+          "reference_norm": 0.18470516800880432
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-gradient",
+          "max_abs": 3.026798367500305e-09,
+          "relative_l2": 1.4223365951693268e-07,
+          "reference_norm": 0.22291676700115204
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 7.907025434406023e-08,
+          "reference_norm": 0.023385826498270035
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 8.221812919373406e-08,
+          "reference_norm": 0.5591347813606262
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.129914164101137e-08,
+          "reference_norm": 0.5788949131965637
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-gradient",
+          "max_abs": 2.9103830456733704e-10,
+          "relative_l2": 1.4105118850693543e-07,
+          "reference_norm": 0.008386879228055477
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-gradient",
+          "max_abs": 2.0954757928848267e-09,
+          "relative_l2": 1.4621114985402528e-07,
+          "reference_norm": 0.18723298609256744
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-gradient",
+          "max_abs": 1.1059455573558807e-09,
+          "relative_l2": 1.25723687460777e-07,
+          "reference_norm": 0.22567537426948547
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 7.958059455859257e-08,
+          "reference_norm": 0.023109588772058487
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 8.26629928951661e-08,
+          "reference_norm": 0.5662153959274292
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.36696401051995e-08,
+          "reference_norm": 0.5186320543289185
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-gradient",
+          "max_abs": 2.6193447411060333e-10,
+          "relative_l2": 1.4181991048189957e-07,
+          "reference_norm": 0.007186419330537319
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.5319228907628712e-07,
+          "reference_norm": 0.16697268187999725
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.7068738600301003e-07,
+          "reference_norm": 0.18950054049491882
+        },
+        {
+          "name": "core.latent.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.1641952823993051e-07,
+          "reference_norm": 0.05891147255897522
+        },
+        {
+          "name": "core.residual_proj.weight-gradient",
+          "max_abs": 1.1641532182693481e-08,
+          "relative_l2": 1.7108341410221328e-07,
+          "reference_norm": 0.5891438126564026
+        },
+        {
+          "name": "core.residual_proj.bias-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 8.981104571148535e-08,
+          "reference_norm": 0.16222697496414185
+        },
+        {
+          "name": "decoder.norm.weight-gradient",
+          "max_abs": 1.3969838619232178e-09,
+          "relative_l2": 1.4030736394943233e-07,
+          "reference_norm": 0.03566812723875046
+        },
+        {
+          "name": "decoder.mixer.dt_bias-gradient",
+          "max_abs": 4.3655745685100555e-11,
+          "relative_l2": 2.720902898545319e-07,
+          "reference_norm": 0.00020798249170184135
+        },
+        {
+          "name": "decoder.mixer.A_log-gradient",
+          "max_abs": 1.0186340659856796e-10,
+          "relative_l2": 3.667313706046116e-07,
+          "reference_norm": 0.0003554631839506328
+        },
+        {
+          "name": "decoder.mixer.D-gradient",
+          "max_abs": 1.6298145055770874e-09,
+          "relative_l2": 1.3129896103691863e-07,
+          "reference_norm": 0.018820293247699738
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-gradient",
+          "max_abs": 1.1175870895385742e-08,
+          "relative_l2": 1.250402448249588e-07,
+          "reference_norm": 0.8433873057365417
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.4823413607700786e-07,
+          "reference_norm": 0.07460026443004608
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 8.498259518319173e-08,
+          "reference_norm": 0.10598365217447281
+        },
+        {
+          "name": "decoder.mixer.norm.weight-gradient",
+          "max_abs": 1.1641532182693481e-09,
+          "relative_l2": 1.0225763702464974e-07,
+          "reference_norm": 0.0336349681019783
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-gradient",
+          "max_abs": 1.862645149230957e-08,
+          "relative_l2": 1.3351716177112394e-07,
+          "reference_norm": 1.0217524766921997
+        },
+        {
+          "name": "decoder.final_norm.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.0374147763059227e-07,
+          "reference_norm": 0.06730857491493225
+        },
+        {
+          "name": "head.weight-gradient",
+          "max_abs": 5.960464477539063e-08,
+          "relative_l2": 1.5372526718238078e-07,
+          "reference_norm": 1.4783438444137573
+        },
+        {
+          "name": "doc0-reset-logits",
+          "max_abs": 6.288290023803711e-06,
+          "relative_l2": 5.073952138445748e-07,
+          "reference_norm": 532.4824829101562
+        },
+        {
+          "name": "doc1-reset-logits",
+          "max_abs": 6.079673767089844e-06,
+          "relative_l2": 8.647368758829543e-07,
+          "reference_norm": 341.31719970703125
+        },
+        {
+          "name": "doc2-reset-logits",
+          "max_abs": 6.556510925292969e-06,
+          "relative_l2": 8.708621521691384e-07,
+          "reference_norm": 494.08087158203125
+        },
+        {
+          "name": "doc3-reset-logits",
+          "max_abs": 7.554888725280762e-06,
+          "relative_l2": 8.390243806388753e-07,
+          "reference_norm": 515.66796875
+        },
+        {
+          "name": "doc4-reset-logits",
+          "max_abs": 5.9604644775390625e-06,
+          "relative_l2": 4.601485272814898e-07,
+          "reference_norm": 499.98760986328125
+        },
+        {
+          "name": "embedding.weight-AdamW",
+          "max_abs": 5.960464477539063e-08,
+          "relative_l2": 4.879153192582919e-10,
+          "reference_norm": 180.61558532714844
+        },
+        {
+          "name": "encoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313604354858398
+        },
+        {
+          "name": "encoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 8.20703411102295
+        },
+        {
+          "name": "encoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.966858386993408
+        },
+        {
+          "name": "encoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.9999860525131226
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 6.556510925292969e-07,
+          "relative_l2": 4.319682034292782e-08,
+          "reference_norm": 16.046287536621094
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 6.332993507385254e-08,
+          "relative_l2": 6.510274541682293e-09,
+          "reference_norm": 13.092851638793945
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 5.747985976078951e-10,
+          "reference_norm": 6.493879318237305
+        },
+        {
+          "name": "encoder.mixer.norm.weight-AdamW",
+          "max_abs": 1.1920928955078125e-07,
+          "relative_l2": 7.4505619451770144e-09,
+          "reference_norm": 16.00004005432129
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 1.0163528685325218e-08,
+          "reference_norm": 6.520260810852051
+        },
+        {
+          "name": "encoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313462257385254
+        },
+        {
+          "name": "core.q_proj_layer.weight-AdamW",
+          "max_abs": 6.786285666748881e-08,
+          "relative_l2": 8.148065333557497e-09,
+          "reference_norm": 11.313733100891113
+        },
+        {
+          "name": "core.k_proj_layer.weight-AdamW",
+          "max_abs": 2.3239044821821153e-07,
+          "relative_l2": 2.604812010531532e-08,
+          "reference_norm": 11.31379508972168
+        },
+        {
+          "name": "core.latent.pad_dimension-AdamW",
+          "max_abs": 4.3655745685100555e-11,
+          "relative_l2": 6.509994676662245e-08,
+          "reference_norm": 0.0015687098493799567
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856528282165527
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 2.0437825654084918e-08,
+          "reference_norm": 13.867608070373535
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-AdamW",
+          "max_abs": 4.0978193283081055e-08,
+          "relative_l2": 7.047471939358729e-09,
+          "reference_norm": 7.98417329788208
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856156349182129
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-AdamW",
+          "max_abs": 1.6205012798309326e-07,
+          "relative_l2": 1.3978666224545577e-08,
+          "reference_norm": 18.449968338012695
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-AdamW",
+          "max_abs": 1.6577541828155518e-07,
+          "relative_l2": 2.3082238342908568e-08,
+          "reference_norm": 8.005698204040527
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856454849243164
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-AdamW",
+          "max_abs": 2.0116567611694336e-07,
+          "relative_l2": 1.7380509476083716e-08,
+          "reference_norm": 13.858030319213867
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 4.746254944620887e-09,
+          "reference_norm": 7.9856038093566895
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856402397155762
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-AdamW",
+          "max_abs": 2.3096799850463867e-07,
+          "relative_l2": 1.989861786455549e-08,
+          "reference_norm": 18.466848373413086
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-AdamW",
+          "max_abs": 1.601874828338623e-07,
+          "relative_l2": 2.2812749023159995e-08,
+          "reference_norm": 7.993992328643799
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856345176696777
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-AdamW",
+          "max_abs": 9.760260581970215e-07,
+          "relative_l2": 7.120447520492235e-08,
+          "reference_norm": 13.873262405395508
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-AdamW",
+          "max_abs": 1.6391277313232422e-07,
+          "relative_l2": 2.2131315446927147e-08,
+          "reference_norm": 8.028319358825684
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.85671615600586
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-AdamW",
+          "max_abs": 2.086162567138672e-07,
+          "relative_l2": 2.288850176057622e-08,
+          "reference_norm": 18.495040893554688
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-AdamW",
+          "max_abs": 6.891787052154541e-07,
+          "relative_l2": 8.996193656685136e-08,
+          "reference_norm": 7.999375820159912
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856639862060547
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-AdamW",
+          "max_abs": 2.123415470123291e-07,
+          "relative_l2": 1.8462326778490024e-08,
+          "reference_norm": 13.859338760375977
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-AdamW",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 7.622425357567408e-09,
+          "reference_norm": 8.000762939453125
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856695175170898
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-AdamW",
+          "max_abs": 7.152557373046875e-07,
+          "relative_l2": 4.614116022594317e-08,
+          "reference_norm": 18.48773193359375
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-AdamW",
+          "max_abs": 1.5832483768463135e-07,
+          "relative_l2": 2.5559197425195634e-08,
+          "reference_norm": 8.008231163024902
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856453895568848
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-AdamW",
+          "max_abs": 1.564621925354004e-07,
+          "relative_l2": 1.5412435772077515e-08,
+          "reference_norm": 13.870243072509766
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-AdamW",
+          "max_abs": 2.60770320892334e-08,
+          "relative_l2": 6.647838723949917e-09,
+          "reference_norm": 8.014121055603027
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856766700744629
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-AdamW",
+          "max_abs": 2.868473529815674e-07,
+          "relative_l2": 2.8744102209543598e-08,
+          "reference_norm": 18.46837615966797
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-AdamW",
+          "max_abs": 4.284083843231201e-08,
+          "relative_l2": 1.275604599726421e-08,
+          "reference_norm": 7.980564117431641
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856513023376465
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-AdamW",
+          "max_abs": 6.705522537231445e-08,
+          "relative_l2": 1.206238486872735e-08,
+          "reference_norm": 13.887054443359375
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-AdamW",
+          "max_abs": 4.0279701352119446e-08,
+          "relative_l2": 8.329831047149128e-09,
+          "reference_norm": 7.993826866149902
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.85671615600586
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-AdamW",
+          "max_abs": 4.4284388422966003e-07,
+          "relative_l2": 3.5967310907381034e-08,
+          "reference_norm": 18.461374282836914
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 3.021120775770214e-08,
+          "reference_norm": 7.9967546463012695
+        },
+        {
+          "name": "core.latent.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.85622501373291
+        },
+        {
+          "name": "core.residual_proj.weight-AdamW",
+          "max_abs": 3.67435859516263e-09,
+          "relative_l2": 3.0803161621406616e-07,
+          "reference_norm": 0.025058740749955177
+        },
+        {
+          "name": "core.residual_proj.bias-AdamW",
+          "max_abs": 2.9103830456733704e-11,
+          "relative_l2": 5.799902919045863e-11,
+          "reference_norm": 0.5682138204574585
+        },
+        {
+          "name": "decoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313425064086914
+        },
+        {
+          "name": "decoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 10.3986177444458
+        },
+        {
+          "name": "decoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.583215236663818
+        },
+        {
+          "name": "decoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.999970555305481
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 4.0978193283081055e-07,
+          "relative_l2": 3.63167309558321e-08,
+          "reference_norm": 15.98666000366211
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 2.9802322387695312e-08,
+          "relative_l2": 2.7851678741086516e-09,
+          "reference_norm": 13.10959529876709
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 7.045844463426931e-11,
+          "reference_norm": 6.609020233154297
+        },
+        {
+          "name": "decoder.mixer.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 16.00014877319336
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 6.51925802230835e-08,
+          "relative_l2": 1.304594920981117e-08,
+          "reference_norm": 6.526300430297852
+        },
+        {
+          "name": "decoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.312682151794434
+        },
+        {
+          "name": "head.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 4.704431066926418e-09,
+          "reference_norm": 9.19804859161377
+        }
+      ],
+      "gradient_norms": {
+        "pad": 0.12902501225471497,
+        "latent_layers": [
+          0.7745519179437097,
+          0.8243107233452088,
+          0.8339707094501314,
+          0.83774611704227,
+          0.8569444970088684,
+          0.8086748935447086
+        ]
+      },
+      "communication": {
+        "owner_policy": "balanced",
+        "doc_owners": [
+          0,
+          3,
+          3,
+          1,
+          2
+        ],
+        "core_internal": null,
+        "invocation": 1,
+        "plan": {
+          "encoder": "document",
+          "core": "document",
+          "decoder": "document"
+        },
+        "own_docs": [
+          3
+        ],
+        "selected_counts": [
+          1303
+        ],
+        "entry": {
+          "incoming_rows": 3145,
+          "outgoing_rows": 3440,
+          "request_ids_sent": 3145,
+          "request_ids_received": 3440
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 3440,
+          "outgoing_rows": 3145,
+          "request_ids_sent": 3440,
+          "request_ids_received": 3145
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      },
+      "seconds_including_serial": 0.4600239172577858,
+      "peak_allocated": 2269799936
+    },
+    {
+      "setting": "measurement_controlled5_0",
+      "plan": {
+        "encoder": "document",
+        "core": "selected_row",
+        "decoder": "document"
+      },
+      "lengths": [
+        2987,
+        3145,
+        2880,
+        1396,
+        3350
+      ],
+      "document_ids": [
+        "train:00009",
+        "train:00070",
+        "train:00076",
+        "train:00116",
+        "train:00142"
+      ],
+      "errors": [
+        {
+          "name": "row-logits",
+          "max_abs": 6.079673767089844e-06,
+          "relative_l2": 8.617112712272501e-07,
+          "reference_norm": 545.8167724609375
+        },
+        {
+          "name": "global-loss",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 5.387849807739258
+        },
+        {
+          "name": "encoded-gradient",
+          "max_abs": 2.0372681319713593e-10,
+          "relative_l2": 8.934462698562129e-07,
+          "reference_norm": 0.006694077514111996
+        },
+        {
+          "name": "embedding.weight-gradient",
+          "max_abs": 4.190951585769653e-09,
+          "relative_l2": 2.9242059440548474e-07,
+          "reference_norm": 0.05334444344043732
+        },
+        {
+          "name": "encoder.norm.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 1.65431629284285e-07,
+          "reference_norm": 0.032849449664354324
+        },
+        {
+          "name": "encoder.mixer.dt_bias-gradient",
+          "max_abs": 8.003553375601768e-11,
+          "relative_l2": 4.091000675998657e-07,
+          "reference_norm": 0.00021160928008612245
+        },
+        {
+          "name": "encoder.mixer.A_log-gradient",
+          "max_abs": 8.731149137020111e-11,
+          "relative_l2": 1.1939572175378999e-07,
+          "reference_norm": 0.0008788870181888342
+        },
+        {
+          "name": "encoder.mixer.D-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 9.573762582704148e-08,
+          "reference_norm": 0.011144667863845825
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-gradient",
+          "max_abs": 5.587935447692871e-09,
+          "relative_l2": 1.882001043895798e-07,
+          "reference_norm": 0.5527552962303162
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-gradient",
+          "max_abs": 3.4924596548080444e-09,
+          "relative_l2": 2.3240110635924793e-07,
+          "reference_norm": 0.04730307683348656
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-gradient",
+          "max_abs": 5.587935447692871e-09,
+          "relative_l2": 1.5340066283897613e-07,
+          "reference_norm": 0.0782061293721199
+        },
+        {
+          "name": "encoder.mixer.norm.weight-gradient",
+          "max_abs": 1.1641532182693481e-09,
+          "relative_l2": 1.535972131705421e-07,
+          "reference_norm": 0.026833651587367058
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-gradient",
+          "max_abs": 8.96397978067398e-09,
+          "relative_l2": 1.596661434177804e-07,
+          "reference_norm": 0.776387631893158
+        },
+        {
+          "name": "encoder.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.253401364920137e-07,
+          "reference_norm": 0.05888520926237106
+        },
+        {
+          "name": "core.q_proj_layer.weight-gradient",
+          "max_abs": 3.346940502524376e-10,
+          "relative_l2": 3.608652150433045e-07,
+          "reference_norm": 0.025749752297997475
+        },
+        {
+          "name": "core.k_proj_layer.weight-gradient",
+          "max_abs": 3.7834979593753815e-10,
+          "relative_l2": 3.611669683323271e-07,
+          "reference_norm": 0.025933537632226944
+        },
+        {
+          "name": "core.latent.pad_dimension-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 7.27786400034347e-08,
+          "reference_norm": 0.11591167747974396
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.4706253637086775e-07,
+          "reference_norm": 0.015302886255085468
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.392947694967006e-07,
+          "reference_norm": 0.4322584569454193
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-gradient",
+          "max_abs": 9.313225746154785e-09,
+          "relative_l2": 2.5310248474852415e-07,
+          "reference_norm": 0.44598665833473206
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-gradient",
+          "max_abs": 3.4924596548080444e-10,
+          "relative_l2": 1.5639011508028489e-07,
+          "reference_norm": 0.008327417075634003
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-gradient",
+          "max_abs": 1.0186340659856796e-09,
+          "relative_l2": 1.7704853405575705e-07,
+          "reference_norm": 0.20226167142391205
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.6373213895803929e-07,
+          "reference_norm": 0.22838127613067627
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.6244243283836113e-07,
+          "reference_norm": 0.018107391893863678
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.577223258664162e-07,
+          "reference_norm": 0.44089430570602417
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.3187862180075172e-07,
+          "reference_norm": 0.507007360458374
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 1.4713310747538344e-07,
+          "reference_norm": 0.009815052151679993
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-gradient",
+          "max_abs": 1.2223608791828156e-09,
+          "relative_l2": 1.7813572128488886e-07,
+          "reference_norm": 0.19388632476329803
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-gradient",
+          "max_abs": 2.1445885067805648e-09,
+          "relative_l2": 1.6073288122697704e-07,
+          "reference_norm": 0.22843602299690247
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-gradient",
+          "max_abs": 6.984919309616089e-10,
+          "relative_l2": 1.387326733492955e-07,
+          "reference_norm": 0.020363375544548035
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.487062490923563e-07,
+          "reference_norm": 0.48569709062576294
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.3806547372041678e-07,
+          "reference_norm": 0.48674625158309937
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-gradient",
+          "max_abs": 2.3283064365386963e-10,
+          "relative_l2": 1.5296275535092718e-07,
+          "reference_norm": 0.007968302816152573
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-gradient",
+          "max_abs": 1.2223608791828156e-09,
+          "relative_l2": 1.8419736136365827e-07,
+          "reference_norm": 0.17950136959552765
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.6609843100923172e-07,
+          "reference_norm": 0.20261625945568085
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.3285068689583568e-07,
+          "reference_norm": 0.020436624065041542
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.4353803123867692e-07,
+          "reference_norm": 0.49256592988967896
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-gradient",
+          "max_abs": 2.7939677238464355e-09,
+          "relative_l2": 1.2923960923671984e-07,
+          "reference_norm": 0.5070011615753174
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 1.7274143715440005e-07,
+          "reference_norm": 0.008948693051934242
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-gradient",
+          "max_abs": 2.3283064365386963e-09,
+          "relative_l2": 1.9424652464294923e-07,
+          "reference_norm": 0.1699073612689972
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-gradient",
+          "max_abs": 3.4924596548080444e-09,
+          "relative_l2": 1.7833013998824754e-07,
+          "reference_norm": 0.2022274285554886
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.3508149265817337e-07,
+          "reference_norm": 0.021595841273665428
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.3706176105188206e-07,
+          "reference_norm": 0.5129998922348022
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.2818459538266325e-07,
+          "reference_norm": 0.5351999998092651
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-gradient",
+          "max_abs": 4.656612873077393e-10,
+          "relative_l2": 1.5860376834098133e-07,
+          "reference_norm": 0.008461568504571915
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-gradient",
+          "max_abs": 1.7462298274040222e-09,
+          "relative_l2": 1.7933733431618748e-07,
+          "reference_norm": 0.1720110923051834
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-gradient",
+          "max_abs": 1.57160684466362e-09,
+          "relative_l2": 1.6468626995447266e-07,
+          "reference_norm": 0.2073577493429184
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.0831634256192046e-07,
+          "reference_norm": 0.022476959973573685
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.3229791306912375e-07,
+          "reference_norm": 0.5269419550895691
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.299519709618835e-07,
+          "reference_norm": 0.5065853595733643
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-gradient",
+          "max_abs": 4.0745362639427185e-10,
+          "relative_l2": 1.7495875681561301e-07,
+          "reference_norm": 0.007223745342344046
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-gradient",
+          "max_abs": 9.313225746154785e-10,
+          "relative_l2": 1.84079965492856e-07,
+          "reference_norm": 0.16048429906368256
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-gradient",
+          "max_abs": 4.190951585769653e-09,
+          "relative_l2": 2.016233935364653e-07,
+          "reference_norm": 0.18271900713443756
+        },
+        {
+          "name": "core.latent.final_norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.358154264607947e-07,
+          "reference_norm": 0.05822106823325157
+        },
+        {
+          "name": "core.residual_proj.weight-gradient",
+          "max_abs": 1.3969838619232178e-08,
+          "relative_l2": 1.911925977537976e-07,
+          "reference_norm": 0.5607481598854065
+        },
+        {
+          "name": "core.residual_proj.bias-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.0175558173841637e-07,
+          "reference_norm": 0.14991140365600586
+        },
+        {
+          "name": "decoder.norm.weight-gradient",
+          "max_abs": 1.862645149230957e-09,
+          "relative_l2": 1.7377016092723352e-07,
+          "reference_norm": 0.035816509276628494
+        },
+        {
+          "name": "decoder.mixer.dt_bias-gradient",
+          "max_abs": 1.0186340659856796e-10,
+          "relative_l2": 7.676762834307738e-07,
+          "reference_norm": 0.0001341750903520733
+        },
+        {
+          "name": "decoder.mixer.A_log-gradient",
+          "max_abs": 1.7462298274040222e-10,
+          "relative_l2": 5.770118036707572e-07,
+          "reference_norm": 0.0003172541328240186
+        },
+        {
+          "name": "decoder.mixer.D-gradient",
+          "max_abs": 2.153683453798294e-09,
+          "relative_l2": 2.2372915964297135e-07,
+          "reference_norm": 0.011474066413939
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-gradient",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 1.6134357849750813e-07,
+          "reference_norm": 0.8281734585762024
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-gradient",
+          "max_abs": 3.259629011154175e-09,
+          "relative_l2": 1.8721281946909585e-07,
+          "reference_norm": 0.07757660001516342
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.343951936405574e-07,
+          "reference_norm": 0.10515376180410385
+        },
+        {
+          "name": "decoder.mixer.norm.weight-gradient",
+          "max_abs": 2.561137080192566e-09,
+          "relative_l2": 1.501605169096365e-07,
+          "reference_norm": 0.03398336097598076
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-gradient",
+          "max_abs": 1.4901161193847656e-08,
+          "relative_l2": 1.5171335121522134e-07,
+          "reference_norm": 1.0140236616134644
+        },
+        {
+          "name": "decoder.final_norm.weight-gradient",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 1.3805686194245936e-07,
+          "reference_norm": 0.0685797706246376
+        },
+        {
+          "name": "head.weight-gradient",
+          "max_abs": 5.960464477539063e-08,
+          "relative_l2": 1.6587158313541295e-07,
+          "reference_norm": 1.5577688217163086
+        },
+        {
+          "name": "doc0-reset-logits",
+          "max_abs": 6.794929504394531e-06,
+          "relative_l2": 5.224800361247617e-07,
+          "reference_norm": 504.1070556640625
+        },
+        {
+          "name": "doc1-reset-logits",
+          "max_abs": 5.9604644775390625e-06,
+          "relative_l2": 8.519357379555004e-07,
+          "reference_norm": 521.0235595703125
+        },
+        {
+          "name": "doc2-reset-logits",
+          "max_abs": 5.4836273193359375e-06,
+          "relative_l2": 8.217385811803979e-07,
+          "reference_norm": 498.9584045410156
+        },
+        {
+          "name": "doc3-reset-logits",
+          "max_abs": 7.212162017822266e-06,
+          "relative_l2": 7.532259473919112e-07,
+          "reference_norm": 344.16424560546875
+        },
+        {
+          "name": "doc4-reset-logits",
+          "max_abs": 5.9604644775390625e-06,
+          "relative_l2": 8.840425493872317e-07,
+          "reference_norm": 537.3941040039062
+        },
+        {
+          "name": "embedding.weight-AdamW",
+          "max_abs": 1.1920928955078125e-07,
+          "relative_l2": 1.0258532912033047e-09,
+          "reference_norm": 180.61546325683594
+        },
+        {
+          "name": "encoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313516616821289
+        },
+        {
+          "name": "encoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 8.207027435302734
+        },
+        {
+          "name": "encoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.966820240020752
+        },
+        {
+          "name": "encoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.999973177909851
+        },
+        {
+          "name": "encoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 6.556510925292969e-07,
+          "relative_l2": 4.351248961143028e-08,
+          "reference_norm": 16.046417236328125
+        },
+        {
+          "name": "encoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 6.332993507385254e-08,
+          "relative_l2": 6.51342313418013e-09,
+          "reference_norm": 13.092864990234375
+        },
+        {
+          "name": "encoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 5.79250591936642e-10,
+          "reference_norm": 6.493919372558594
+        },
+        {
+          "name": "encoder.mixer.norm.weight-AdamW",
+          "max_abs": 1.1920928955078125e-07,
+          "relative_l2": 7.450537076181263e-09,
+          "reference_norm": 16.000093460083008
+        },
+        {
+          "name": "encoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 4.842877388000488e-08,
+          "relative_l2": 1.1979653713467542e-08,
+          "reference_norm": 6.520223617553711
+        },
+        {
+          "name": "encoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313033103942871
+        },
+        {
+          "name": "core.q_proj_layer.weight-AdamW",
+          "max_abs": 6.790651241317391e-08,
+          "relative_l2": 8.244118276934387e-09,
+          "reference_norm": 11.313719749450684
+        },
+        {
+          "name": "core.k_proj_layer.weight-AdamW",
+          "max_abs": 2.3239408619701862e-07,
+          "relative_l2": 2.6077302095472987e-08,
+          "reference_norm": 11.313817024230957
+        },
+        {
+          "name": "core.latent.pad_dimension-AdamW",
+          "max_abs": 5.820766091346741e-11,
+          "relative_l2": 6.376001948638077e-08,
+          "reference_norm": 0.0023190854117274284
+        },
+        {
+          "name": "core.latent.layers.0.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856711387634277
+        },
+        {
+          "name": "core.latent.layers.0.qkv.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 2.0904442621372255e-08,
+          "reference_norm": 13.867722511291504
+        },
+        {
+          "name": "core.latent.layers.0.out.weight-AdamW",
+          "max_abs": 4.0978193283081055e-08,
+          "relative_l2": 8.298347786706017e-09,
+          "reference_norm": 7.984205722808838
+        },
+        {
+          "name": "core.latent.layers.0.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856138229370117
+        },
+        {
+          "name": "core.latent.layers.0.up.weight-AdamW",
+          "max_abs": 1.6205012798309326e-07,
+          "relative_l2": 1.4800044745300056e-08,
+          "reference_norm": 18.450307846069336
+        },
+        {
+          "name": "core.latent.layers.0.down.weight-AdamW",
+          "max_abs": 1.6577541828155518e-07,
+          "relative_l2": 2.3869262122389046e-08,
+          "reference_norm": 8.005906105041504
+        },
+        {
+          "name": "core.latent.layers.1.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856549263000488
+        },
+        {
+          "name": "core.latent.layers.1.qkv.weight-AdamW",
+          "max_abs": 2.0116567611694336e-07,
+          "relative_l2": 1.8120822176115325e-08,
+          "reference_norm": 13.858037948608398
+        },
+        {
+          "name": "core.latent.layers.1.out.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 6.0417786329480805e-09,
+          "reference_norm": 7.985758304595947
+        },
+        {
+          "name": "core.latent.layers.1.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856548309326172
+        },
+        {
+          "name": "core.latent.layers.1.up.weight-AdamW",
+          "max_abs": 2.3096799850463867e-07,
+          "relative_l2": 2.053639214238956e-08,
+          "reference_norm": 18.46709442138672
+        },
+        {
+          "name": "core.latent.layers.1.down.weight-AdamW",
+          "max_abs": 1.601874828338623e-07,
+          "relative_l2": 2.362593498617116e-08,
+          "reference_norm": 7.9942803382873535
+        },
+        {
+          "name": "core.latent.layers.2.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856403350830078
+        },
+        {
+          "name": "core.latent.layers.2.qkv.weight-AdamW",
+          "max_abs": 9.760260581970215e-07,
+          "relative_l2": 7.14058359108094e-08,
+          "reference_norm": 13.873497009277344
+        },
+        {
+          "name": "core.latent.layers.2.out.weight-AdamW",
+          "max_abs": 1.6391277313232422e-07,
+          "relative_l2": 2.2517074427241823e-08,
+          "reference_norm": 8.028388977050781
+        },
+        {
+          "name": "core.latent.layers.2.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856983184814453
+        },
+        {
+          "name": "core.latent.layers.2.up.weight-AdamW",
+          "max_abs": 2.086162567138672e-07,
+          "relative_l2": 2.3494184375749683e-08,
+          "reference_norm": 18.495328903198242
+        },
+        {
+          "name": "core.latent.layers.2.down.weight-AdamW",
+          "max_abs": 6.891787052154541e-07,
+          "relative_l2": 9.01791210594638e-08,
+          "reference_norm": 7.999597549438477
+        },
+        {
+          "name": "core.latent.layers.3.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856861114501953
+        },
+        {
+          "name": "core.latent.layers.3.qkv.weight-AdamW",
+          "max_abs": 2.123415470123291e-07,
+          "relative_l2": 1.9158086672632635e-08,
+          "reference_norm": 13.859603881835938
+        },
+        {
+          "name": "core.latent.layers.3.out.weight-AdamW",
+          "max_abs": 4.470348358154297e-08,
+          "relative_l2": 8.512724747333777e-09,
+          "reference_norm": 8.000917434692383
+        },
+        {
+          "name": "core.latent.layers.3.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856971740722656
+        },
+        {
+          "name": "core.latent.layers.3.up.weight-AdamW",
+          "max_abs": 7.152557373046875e-07,
+          "relative_l2": 4.6421657629025503e-08,
+          "reference_norm": 18.488101959228516
+        },
+        {
+          "name": "core.latent.layers.3.down.weight-AdamW",
+          "max_abs": 1.5832483768463135e-07,
+          "relative_l2": 2.6284983078994628e-08,
+          "reference_norm": 8.008706092834473
+        },
+        {
+          "name": "core.latent.layers.4.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.85657024383545
+        },
+        {
+          "name": "core.latent.layers.4.qkv.weight-AdamW",
+          "max_abs": 1.564621925354004e-07,
+          "relative_l2": 1.6137228442403284e-08,
+          "reference_norm": 13.870457649230957
+        },
+        {
+          "name": "core.latent.layers.4.out.weight-AdamW",
+          "max_abs": 2.60770320892334e-08,
+          "relative_l2": 8.116733951624155e-09,
+          "reference_norm": 8.014205932617188
+        },
+        {
+          "name": "core.latent.layers.4.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.857095718383789
+        },
+        {
+          "name": "core.latent.layers.4.up.weight-AdamW",
+          "max_abs": 2.868473529815674e-07,
+          "relative_l2": 2.9232662512868046e-08,
+          "reference_norm": 18.468772888183594
+        },
+        {
+          "name": "core.latent.layers.4.down.weight-AdamW",
+          "max_abs": 4.284083843231201e-08,
+          "relative_l2": 1.418551320853112e-08,
+          "reference_norm": 7.980942249298096
+        },
+        {
+          "name": "core.latent.layers.5.norm1.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856669425964355
+        },
+        {
+          "name": "core.latent.layers.5.qkv.weight-AdamW",
+          "max_abs": 6.705522537231445e-08,
+          "relative_l2": 1.3021352884834414e-08,
+          "reference_norm": 13.887139320373535
+        },
+        {
+          "name": "core.latent.layers.5.out.weight-AdamW",
+          "max_abs": 4.0279701352119446e-08,
+          "relative_l2": 9.142010704010772e-09,
+          "reference_norm": 7.994035243988037
+        },
+        {
+          "name": "core.latent.layers.5.norm2.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.857027053833008
+        },
+        {
+          "name": "core.latent.layers.5.up.weight-AdamW",
+          "max_abs": 4.4284388422966003e-07,
+          "relative_l2": 3.6383710266818525e-08,
+          "reference_norm": 18.461694717407227
+        },
+        {
+          "name": "core.latent.layers.5.down.weight-AdamW",
+          "max_abs": 1.4156103134155273e-07,
+          "relative_l2": 3.106463353219624e-08,
+          "reference_norm": 7.997176647186279
+        },
+        {
+          "name": "core.latent.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 13.856058120727539
+        },
+        {
+          "name": "core.residual_proj.weight-AdamW",
+          "max_abs": 4.045432433485985e-09,
+          "relative_l2": 2.8521253625513054e-07,
+          "reference_norm": 0.037020664662122726
+        },
+        {
+          "name": "core.residual_proj.bias-AdamW",
+          "max_abs": 3.725290298461914e-09,
+          "relative_l2": 6.557486109670663e-09,
+          "reference_norm": 0.5681189894676208
+        },
+        {
+          "name": "decoder.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.313272476196289
+        },
+        {
+          "name": "decoder.mixer.dt_bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 10.398612022399902
+        },
+        {
+          "name": "decoder.mixer.A_log-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 4.583248615264893
+        },
+        {
+          "name": "decoder.mixer.D-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 1.9999403953552246
+        },
+        {
+          "name": "decoder.mixer.in_proj.weight-AdamW",
+          "max_abs": 4.0978193283081055e-07,
+          "relative_l2": 3.679151916458068e-08,
+          "reference_norm": 15.986503601074219
+        },
+        {
+          "name": "decoder.mixer.conv1d.weight-AdamW",
+          "max_abs": 2.9802322387695312e-08,
+          "relative_l2": 2.7872648633575636e-09,
+          "reference_norm": 13.109426498413086
+        },
+        {
+          "name": "decoder.mixer.conv1d.bias-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 6.60894775390625
+        },
+        {
+          "name": "decoder.mixer.norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 16.000137329101562
+        },
+        {
+          "name": "decoder.mixer.out_proj.weight-AdamW",
+          "max_abs": 6.51925802230835e-08,
+          "relative_l2": 1.4165861372816835e-08,
+          "reference_norm": 6.52637243270874
+        },
+        {
+          "name": "decoder.final_norm.weight-AdamW",
+          "max_abs": 0.0,
+          "relative_l2": 0.0,
+          "reference_norm": 11.3123140335083
+        },
+        {
+          "name": "head.weight-AdamW",
+          "max_abs": 7.450580596923828e-09,
+          "relative_l2": 5.6882782928369124e-09,
+          "reference_norm": 9.19724178314209
+        }
+      ],
+      "gradient_norms": {
+        "pad": 0.11591167747974396,
+        "latent_layers": [
+          0.6921869699307212,
+          0.7359642520655599,
+          0.7393076546921681,
+          0.7549394081500846,
+          0.7891330463110787,
+          0.770711000323148
+        ]
+      },
+      "communication": {
+        "owner_policy": "balanced",
+        "doc_owners": [
+          2,
+          1,
+          3,
+          3,
+          0
+        ],
+        "core_internal": {
+          "count_vector_elements": 5,
+          "global_selected_counts": [
+            1367,
+            1275,
+            1274,
+            666,
+            1452
+          ],
+          "doc_selected_ids": [
+            1367,
+            1368,
+            1369,
+            1370,
+            1371,
+            1372,
+            1373,
+            1374,
+            1375,
+            1376,
+            1377,
+            1378,
+            1379,
+            1380,
+            1381,
+            1382,
+            1383,
+            1384,
+            1385,
+            1386,
+            1387,
+            1388,
+            1389,
+            1390,
+            1391,
+            1392,
+            1393,
+            1394,
+            1395,
+            1396,
+            1397,
+            1398,
+            1399,
+            1400,
+            1401,
+            1402,
+            1403,
+            1404,
+            1405,
+            1406,
+            1407,
+            1408,
+            1409,
+            1410,
+            1411,
+            1412,
+            1413,
+            1414,
+            1415,
+            1416,
+            1417,
+            1418,
+            1419,
+            1420,
+            1421,
+            1422,
+            1423,
+            1424,
+            1425,
+            1426,
+            1427,
+            1428,
+            1429,
+            1430,
+            1431,
+            1432,
+            1433,
+            1434,
+            1435,
+            1436,
+            1437,
+            1438,
+            1439,
+            1440,
+            1441,
+            1442,
+            1443,
+            1444,
+            1445,
+            1446,
+            1447,
+            1448,
+            1449,
+            1450,
+            1451,
+            1452,
+            1453,
+            1454,
+            1455,
+            1456,
+            1457,
+            1458,
+            1459,
+            1460,
+            1461,
+            1462,
+            1463,
+            1464,
+            1465,
+            1466,
+            1467,
+            1468,
+            1469,
+            1470,
+            1471,
+            1472,
+            1473,
+            1474,
+            1475,
+            1476,
+            1477,
+            1478,
+            1479,
+            1480,
+            1481,
+            1482,
+            1483,
+            1484,
+            1485,
+            1486,
+            1487,
+            1488,
+            1489,
+            1490,
+            1491,
+            1492,
+            1493,
+            1494,
+            1495,
+            1496,
+            1497,
+            1498,
+            1499,
+            1500,
+            1501,
+            1502,
+            1503,
+            1504,
+            1505,
+            1506,
+            1507,
+            1508,
+            1509,
+            1510,
+            1511,
+            1512,
+            1513,
+            1514,
+            1515,
+            1516,
+            1517,
+            1518,
+            1519,
+            1520,
+            1521,
+            1522,
+            1523,
+            1524,
+            1525,
+            1526,
+            1527,
+            1528,
+            1529,
+            1530,
+            1531,
+            1532,
+            1533,
+            1534,
+            1535,
+            1536,
+            1537,
+            1538,
+            1539,
+            1540,
+            1541,
+            1542,
+            1543,
+            1544,
+            1545,
+            1546,
+            1547,
+            1548,
+            1549,
+            1550,
+            1551,
+            1552,
+            1553,
+            1554,
+            1555,
+            1556,
+            1557,
+            1558,
+            1559,
+            1560,
+            1561,
+            1562,
+            1563,
+            1564,
+            1565,
+            1566,
+            1567,
+            1568,
+            1569,
+            1570,
+            1571,
+            1572,
+            1573,
+            1574,
+            1575,
+            1576,
+            1577,
+            1578,
+            1579,
+            1580,
+            1581,
+            1582,
+            1583,
+            1584,
+            1585,
+            1586,
+            1587,
+            1588,
+            1589,
+            1590,
+            1591,
+            1592,
+            1593,
+            1594,
+            1595,
+            1596,
+            1597,
+            1598,
+            1599,
+            1600,
+            1601,
+            1602,
+            1603,
+            1604,
+            1605,
+            1606,
+            1607,
+            1608,
+            1609,
+            1610,
+            1611,
+            1612,
+            1613,
+            1614,
+            1615,
+            1616,
+            1617,
+            1618,
+            1619,
+            1620,
+            1621,
+            1622,
+            1623,
+            1624,
+            1625,
+            1626,
+            1627,
+            1628,
+            1629,
+            1630,
+            1631,
+            1632,
+            1633,
+            1634,
+            1635,
+            1636,
+            1637,
+            1638,
+            1639,
+            1640,
+            1641,
+            1642,
+            1643,
+            1644,
+            1645,
+            1646,
+            1647,
+            1648,
+            1649,
+            1650,
+            1651,
+            1652,
+            1653,
+            1654,
+            1655,
+            1656,
+            1657,
+            1658,
+            1659,
+            1660,
+            1661,
+            1662,
+            1663,
+            1664,
+            1665,
+            1666,
+            1667,
+            1668,
+            1669,
+            1670,
+            1671,
+            1672,
+            1673,
+            1674,
+            1675,
+            1676,
+            1677,
+            1678,
+            1679,
+            1680,
+            1681,
+            1682,
+            1683,
+            1684,
+            1685,
+            1686,
+            1687,
+            1688,
+            1689,
+            1690,
+            1691,
+            1692,
+            1693,
+            1694,
+            1695,
+            1696,
+            1697,
+            1698,
+            1699,
+            1700,
+            1701,
+            1702,
+            1703,
+            1704,
+            1705,
+            1706,
+            1707,
+            1708,
+            1709,
+            1710,
+            1711,
+            1712,
+            1713,
+            1714,
+            1715,
+            1716,
+            1717,
+            1718,
+            1719,
+            1720,
+            1721,
+            1722,
+            1723,
+            1724,
+            1725,
+            1726,
+            1727,
+            1728,
+            1729,
+            1730,
+            1731,
+            1732,
+            1733,
+            1734,
+            1735,
+            1736,
+            1737,
+            1738,
+            1739,
+            1740,
+            1741,
+            1742,
+            1743,
+            1744,
+            1745,
+            1746,
+            1747,
+            1748,
+            1749,
+            1750,
+            1751,
+            1752,
+            1753,
+            1754,
+            1755,
+            1756,
+            1757,
+            1758,
+            1759,
+            1760,
+            1761,
+            1762,
+            1763,
+            1764,
+            1765,
+            1766,
+            1767,
+            1768,
+            1769,
+            1770,
+            1771,
+            1772,
+            1773,
+            1774,
+            1775,
+            1776,
+            1777,
+            1778,
+            1779,
+            1780,
+            1781,
+            1782,
+            1783,
+            1784,
+            1785,
+            1786,
+            1787,
+            1788,
+            1789,
+            1790,
+            1791,
+            1792,
+            1793,
+            1794,
+            1795,
+            1796,
+            1797,
+            1798,
+            1799,
+            1800,
+            1801,
+            1802,
+            1803,
+            1804,
+            1805,
+            1806,
+            1807,
+            1808,
+            1809,
+            1810,
+            1811,
+            1812,
+            1813,
+            1814,
+            1815,
+            1816,
+            1817,
+            1818,
+            1819,
+            1820,
+            1821,
+            1822,
+            1823,
+            1824,
+            1825,
+            1826,
+            1827,
+            1828,
+            1829,
+            1830,
+            1831,
+            1832,
+            1833,
+            1834,
+            1835,
+            1836,
+            1837,
+            1838,
+            1839,
+            1840,
+            1841,
+            1842,
+            1843,
+            1844,
+            1845,
+            1846,
+            1847,
+            1848,
+            1849,
+            1850,
+            1851,
+            1852,
+            1853,
+            1854,
+            1855,
+            1856,
+            1857,
+            1858,
+            1859,
+            1860,
+            1861,
+            1862,
+            1863,
+            1864,
+            1865,
+            1866,
+            1867,
+            1868,
+            1869,
+            1870,
+            1871,
+            1872,
+            1873,
+            1874,
+            1875,
+            1876,
+            1877,
+            1878,
+            1879,
+            1880,
+            1881,
+            1882,
+            1883,
+            1884,
+            1885,
+            1886,
+            1887,
+            1888,
+            1889,
+            1890,
+            1891,
+            1892,
+            1893,
+            1894,
+            1895,
+            1896,
+            1897,
+            1898,
+            1899,
+            1900,
+            1901,
+            1902,
+            1903,
+            1904,
+            1905,
+            1906,
+            1907,
+            1908,
+            1909,
+            1910,
+            1911,
+            1912,
+            1913,
+            1914,
+            1915,
+            1916,
+            1917,
+            1918,
+            1919,
+            1920,
+            1921,
+            1922,
+            1923,
+            1924,
+            1925,
+            1926,
+            1927,
+            1928,
+            1929,
+            1930,
+            1931,
+            1932,
+            1933,
+            1934,
+            1935,
+            1936,
+            1937,
+            1938,
+            1939,
+            1940,
+            1941,
+            1942,
+            1943,
+            1944,
+            1945,
+            1946,
+            1947,
+            1948,
+            1949,
+            1950,
+            1951,
+            1952,
+            1953,
+            1954,
+            1955,
+            1956,
+            1957,
+            1958,
+            1959,
+            1960,
+            1961,
+            1962,
+            1963,
+            1964,
+            1965,
+            1966,
+            1967,
+            1968,
+            1969,
+            1970,
+            1971,
+            1972,
+            1973,
+            1974,
+            1975,
+            1976,
+            1977,
+            1978,
+            1979,
+            1980,
+            1981,
+            1982,
+            1983,
+            1984,
+            1985,
+            1986,
+            1987,
+            1988,
+            1989,
+            1990,
+            1991,
+            1992,
+            1993,
+            1994,
+            1995,
+            1996,
+            1997,
+            1998,
+            1999,
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006,
+            2007,
+            2008,
+            2009,
+            2010,
+            2011,
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2017,
+            2018,
+            2019,
+            2020,
+            2021,
+            2022,
+            2023,
+            2024,
+            2025,
+            2026,
+            2027,
+            2028,
+            2029,
+            2030,
+            2031,
+            2032,
+            2033,
+            2034,
+            2035,
+            2036,
+            2037,
+            2038,
+            2039,
+            2040,
+            2041,
+            2042,
+            2043,
+            2044,
+            2045,
+            2046,
+            2047,
+            2048,
+            2049,
+            2050,
+            2051,
+            2052,
+            2053,
+            2054,
+            2055,
+            2056,
+            2057,
+            2058,
+            2059,
+            2060,
+            2061,
+            2062,
+            2063,
+            2064,
+            2065,
+            2066,
+            2067,
+            2068,
+            2069,
+            2070,
+            2071,
+            2072,
+            2073,
+            2074,
+            2075,
+            2076,
+            2077,
+            2078,
+            2079,
+            2080,
+            2081,
+            2082,
+            2083,
+            2084,
+            2085,
+            2086,
+            2087,
+            2088,
+            2089,
+            2090,
+            2091,
+            2092,
+            2093,
+            2094,
+            2095,
+            2096,
+            2097,
+            2098,
+            2099,
+            2100,
+            2101,
+            2102,
+            2103,
+            2104,
+            2105,
+            2106,
+            2107,
+            2108,
+            2109,
+            2110,
+            2111,
+            2112,
+            2113,
+            2114,
+            2115,
+            2116,
+            2117,
+            2118,
+            2119,
+            2120,
+            2121,
+            2122,
+            2123,
+            2124,
+            2125,
+            2126,
+            2127,
+            2128,
+            2129,
+            2130,
+            2131,
+            2132,
+            2133,
+            2134,
+            2135,
+            2136,
+            2137,
+            2138,
+            2139,
+            2140,
+            2141,
+            2142,
+            2143,
+            2144,
+            2145,
+            2146,
+            2147,
+            2148,
+            2149,
+            2150,
+            2151,
+            2152,
+            2153,
+            2154,
+            2155,
+            2156,
+            2157,
+            2158,
+            2159,
+            2160,
+            2161,
+            2162,
+            2163,
+            2164,
+            2165,
+            2166,
+            2167,
+            2168,
+            2169,
+            2170,
+            2171,
+            2172,
+            2173,
+            2174,
+            2175,
+            2176,
+            2177,
+            2178,
+            2179,
+            2180,
+            2181,
+            2182,
+            2183,
+            2184,
+            2185,
+            2186,
+            2187,
+            2188,
+            2189,
+            2190,
+            2191,
+            2192,
+            2193,
+            2194,
+            2195,
+            2196,
+            2197,
+            2198,
+            2199,
+            2200,
+            2201,
+            2202,
+            2203,
+            2204,
+            2205,
+            2206,
+            2207,
+            2208,
+            2209,
+            2210,
+            2211,
+            2212,
+            2213,
+            2214,
+            2215,
+            2216,
+            2217,
+            2218,
+            2219,
+            2220,
+            2221,
+            2222,
+            2223,
+            2224,
+            2225,
+            2226,
+            2227,
+            2228,
+            2229,
+            2230,
+            2231,
+            2232,
+            2233,
+            2234,
+            2235,
+            2236,
+            2237,
+            2238,
+            2239,
+            2240,
+            2241,
+            2242,
+            2243,
+            2244,
+            2245,
+            2246,
+            2247,
+            2248,
+            2249,
+            2250,
+            2251,
+            2252,
+            2253,
+            2254,
+            2255,
+            2256,
+            2257,
+            2258,
+            2259,
+            2260,
+            2261,
+            2262,
+            2263,
+            2264,
+            2265,
+            2266,
+            2267,
+            2268,
+            2269,
+            2270,
+            2271,
+            2272,
+            2273,
+            2274,
+            2275,
+            2276,
+            2277,
+            2278,
+            2279,
+            2280,
+            2281,
+            2282,
+            2283,
+            2284,
+            2285,
+            2286,
+            2287,
+            2288,
+            2289,
+            2290,
+            2291,
+            2292,
+            2293,
+            2294,
+            2295,
+            2296,
+            2297,
+            2298,
+            2299,
+            2300,
+            2301,
+            2302,
+            2303,
+            2304,
+            2305,
+            2306,
+            2307,
+            2308,
+            2309,
+            2310,
+            2311,
+            2312,
+            2313,
+            2314,
+            2315,
+            2316,
+            2317,
+            2318,
+            2319,
+            2320,
+            2321,
+            2322,
+            2323,
+            2324,
+            2325,
+            2326,
+            2327,
+            2328,
+            2329,
+            2330,
+            2331,
+            2332,
+            2333,
+            2334,
+            2335,
+            2336,
+            2337,
+            2338,
+            2339,
+            2340,
+            2341,
+            2342,
+            2343,
+            2344,
+            2345,
+            2346,
+            2347,
+            2348,
+            2349,
+            2350,
+            2351,
+            2352,
+            2353,
+            2354,
+            2355,
+            2356,
+            2357,
+            2358,
+            2359,
+            2360,
+            2361,
+            2362,
+            2363,
+            2364,
+            2365,
+            2366,
+            2367,
+            2368,
+            2369,
+            2370,
+            2371,
+            2372,
+            2373,
+            2374,
+            2375,
+            2376,
+            2377,
+            2378,
+            2379,
+            2380,
+            2381,
+            2382,
+            2383,
+            2384,
+            2385,
+            2386,
+            2387,
+            2388,
+            2389,
+            2390,
+            2391,
+            2392,
+            2393,
+            2394,
+            2395,
+            2396,
+            2397,
+            2398,
+            2399,
+            2400,
+            2401,
+            2402,
+            2403,
+            2404,
+            2405,
+            2406,
+            2407,
+            2408,
+            2409,
+            2410,
+            2411,
+            2412,
+            2413,
+            2414,
+            2415,
+            2416,
+            2417,
+            2418,
+            2419,
+            2420,
+            2421,
+            2422,
+            2423,
+            2424,
+            2425,
+            2426,
+            2427,
+            2428,
+            2429,
+            2430,
+            2431,
+            2432,
+            2433,
+            2434,
+            2435,
+            2436,
+            2437,
+            2438,
+            2439,
+            2440,
+            2441,
+            2442,
+            2443,
+            2444,
+            2445,
+            2446,
+            2447,
+            2448,
+            2449,
+            2450,
+            2451,
+            2452,
+            2453,
+            2454,
+            2455,
+            2456,
+            2457,
+            2458,
+            2459,
+            2460,
+            2461,
+            2462,
+            2463,
+            2464,
+            2465,
+            2466,
+            2467,
+            2468,
+            2469,
+            2470,
+            2471,
+            2472,
+            2473,
+            2474,
+            2475,
+            2476,
+            2477,
+            2478,
+            2479,
+            2480,
+            2481,
+            2482,
+            2483,
+            2484,
+            2485,
+            2486,
+            2487,
+            2488,
+            2489,
+            2490,
+            2491,
+            2492,
+            2493,
+            2494,
+            2495,
+            2496,
+            2497,
+            2498,
+            2499,
+            2500,
+            2501,
+            2502,
+            2503,
+            2504,
+            2505,
+            2506,
+            2507,
+            2508,
+            2509,
+            2510,
+            2511,
+            2512,
+            2513,
+            2514,
+            2515,
+            2516,
+            2517,
+            2518,
+            2519,
+            2520,
+            2521,
+            2522,
+            2523,
+            2524,
+            2525,
+            2526,
+            2527,
+            2528,
+            2529,
+            2530,
+            2531,
+            2532,
+            2533,
+            2534,
+            2535,
+            2536,
+            2537,
+            2538,
+            2539,
+            2540,
+            2541,
+            2542,
+            2543,
+            2544,
+            2545,
+            2546,
+            2547,
+            2548,
+            2549,
+            2550,
+            2551,
+            2552,
+            2553,
+            2554,
+            2555,
+            2556,
+            2557,
+            2558,
+            2559,
+            2560,
+            2561,
+            2562,
+            2563,
+            2564,
+            2565,
+            2566,
+            2567,
+            2568,
+            2569,
+            2570,
+            2571,
+            2572,
+            2573,
+            2574,
+            2575,
+            2576,
+            2577,
+            2578,
+            2579,
+            2580,
+            2581,
+            2582,
+            2583,
+            2584,
+            2585,
+            2586,
+            2587,
+            2588,
+            2589,
+            2590,
+            2591,
+            2592,
+            2593,
+            2594,
+            2595,
+            2596,
+            2597,
+            2598,
+            2599,
+            2600,
+            2601,
+            2602,
+            2603,
+            2604,
+            2605,
+            2606,
+            2607,
+            2608,
+            2609,
+            2610,
+            2611,
+            2612,
+            2613,
+            2614,
+            2615,
+            2616,
+            2617,
+            2618,
+            2619,
+            2620,
+            2621,
+            2622,
+            2623,
+            2624,
+            2625,
+            2626,
+            2627,
+            2628,
+            2629,
+            2630,
+            2631,
+            2632,
+            2633,
+            2634,
+            2635,
+            2636,
+            2637,
+            2638,
+            2639,
+            2640,
+            2641
+          ],
+          "row_selected_count": 1509,
+          "entry": {
+            "incoming_rows": 376,
+            "outgoing_rows": 142,
+            "request_ids_sent": 376,
+            "request_ids_received": 142
+          },
+          "exit": {
+            "incoming_rows": 142,
+            "outgoing_rows": 376,
+            "request_ids_sent": 142,
+            "request_ids_received": 376
+          },
+          "latent": [
+            {
+              "stage": "layer0",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "counts -> IDs -> values; reverse values adjoint",
+              "metadata_reused": false
+            },
+            {
+              "stage": "layer1",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "values only; original map adjoint",
+              "metadata_reused": true
+            },
+            {
+              "stage": "layer2",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "values only; original map adjoint",
+              "metadata_reused": true
+            },
+            {
+              "stage": "layer3",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "values only; original map adjoint",
+              "metadata_reused": true
+            },
+            {
+              "stage": "layer4",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "values only; original map adjoint",
+              "metadata_reused": true
+            },
+            {
+              "stage": "layer5",
+              "send_counts": [
+                142,
+                0,
+                0,
+                0
+              ],
+              "recv_counts": [
+                0,
+                0,
+                376,
+                0
+              ],
+              "remote_rows": 142,
+              "width": 192,
+              "protocol": "values only; original map adjoint",
+              "metadata_reused": true
+            }
+          ],
+          "latent_protocol_counts": {
+            "counts_calls": 1,
+            "ids_calls": 1,
+            "value_calls": 6,
+            "adjoint_calls": 6,
+            "reuse_mapping": true,
+            "scope": "one latent invocation only",
+            "distinct_mapping_objects": 1
+          },
+          "owner_policy": "balanced",
+          "parameter_SUM": "outer LM only"
+        },
+        "invocation": 2,
+        "plan": {
+          "encoder": "document",
+          "core": "selected_row",
+          "decoder": "document"
+        },
+        "own_docs": [
+          1
+        ],
+        "selected_counts": [
+          1275
+        ],
+        "entry": {
+          "incoming_rows": 453,
+          "outgoing_rows": 748,
+          "request_ids_sent": 453,
+          "request_ids_received": 748
+        },
+        "encoder_core": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "core_decoder": {
+          "protocol": "reuse local storage",
+          "payload_rows": 0
+        },
+        "exit": {
+          "protocol": "indexed counts/IDs/values + indexed SUM adjoint",
+          "incoming_rows": 748,
+          "outgoing_rows": 453,
+          "request_ids_sent": 748,
+          "request_ids_received": 453
+        },
+        "target": {
+          "incoming_rows": 1,
+          "outgoing_rows": 1,
+          "request_ids_sent": 1,
+          "request_ids_received": 1
+        },
+        "core_aux": "one scalar count SUM for document; replica contribution divided by world",
+        "shared": "identity/owner/reset metadata reused across blocks; replicated entry bytes reused by targets",
+        "parameter_bucket": {
+          "calls": 1,
+          "elements": 3040920,
+          "bytes": 12163680,
+          "dtype": "float32",
+          "operation": "SUM"
+        }
+      },
+      "seconds_including_serial": 0.4962582979351282,
+      "peak_allocated": 2264397312
+    }
+  ]
+}

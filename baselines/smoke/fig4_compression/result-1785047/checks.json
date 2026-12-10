@@ -1,0 +1,7554 @@
+[
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": false,
+    "mode": "replicate",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 4.3655745685100555e-11,
+            "relative": 2.2879176331258577e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 8.731149137020111e-11,
+            "relative": 4.5605492715594664e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 6.419882403463362e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": false,
+    "mode": "feature",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.4172754343208e-08
+          },
+          "dx": {
+            "max_abs": 4.702087608166039e-10,
+            "relative": 2.5449890017625876e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.384185791015625e-07,
+            "relative": 3.460879582917187e-08
+          },
+          "dx": {
+            "max_abs": 5.238689482212067e-10,
+            "relative": 2.469937214755191e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 3.770736967112498e-08
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-10,
+            "relative": 2.53859894883135e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 2.384185791015625e-07,
+            "relative": 4.6705931566748404e-08
+          },
+          "dx": {
+            "max_abs": 7.566995918750763e-10,
+            "relative": 2.722031240409706e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 23376
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15616,
+            "count": [
+              244,
+              244,
+              244,
+              244
+            ],
+            "remote_send_bytes": 11712
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              974,
+              974,
+              974,
+              974
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": false,
+    "mode": "flat",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4444100315813557e-07
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-10,
+            "relative": 2.4403118459304096e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7776,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              972,
+              6,
+              0,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 124416,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.5219310967040656e-07
+          },
+          "dx": {
+            "max_abs": 6.257323548197746e-10,
+            "relative": 2.4767379613876983e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7808,
+            "count": [
+              6,
+              970,
+              0,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              0,
+              970,
+              8,
+              0
+            ],
+            "remote_send_bytes": 1024
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 124928,
+            "count": [
+              6,
+              970,
+              0,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4550714411143417e-07
+          },
+          "dx": {
+            "max_abs": 4.0745362639427185e-10,
+            "relative": 2.3388307113236806e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7816,
+            "count": [
+              0,
+              8,
+              969,
+              0
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              0,
+              0,
+              969,
+              9
+            ],
+            "remote_send_bytes": 1152
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125056,
+            "count": [
+              0,
+              8,
+              969,
+              0
+            ],
+            "remote_send_bytes": 1024
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 977,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.4556094640738593e-07
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-10,
+            "relative": 2.6260818231094163e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7856,
+            "count": [
+              0,
+              0,
+              9,
+              973
+            ],
+            "remote_send_bytes": 72
+          },
+          {
+            "name": "source/payload",
+            "bytes": 124544,
+            "count": [
+              0,
+              0,
+              0,
+              973
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125696,
+            "count": [
+              0,
+              0,
+              9,
+              973
+            ],
+            "remote_send_bytes": 1152
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 982,
+          "blocks": 244,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": false,
+    "mode": "segment",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4444100315813557e-07
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-10,
+            "relative": 2.4403118459304096e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.6788487161866215e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 5.347163267721555e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.0875477818881336e-07
+          },
+          "update/gate": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 1.8566780335405042e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.276509563780564e-07
+          },
+          "update/bias": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 8.469880796724283e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.799924226972507e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7776,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              972,
+              6,
+              0,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 15552,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 124416,
+            "count": [
+              972,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.5219310967040656e-07
+          },
+          "dx": {
+            "max_abs": 6.257323548197746e-10,
+            "relative": 2.4773879658823716e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.6788487161866215e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 5.347163267721555e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.0875477818881336e-07
+          },
+          "update/gate": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 1.8566780335405042e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.276509563780564e-07
+          },
+          "update/bias": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 8.469880796724283e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.799924226972507e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7840,
+            "count": [
+              6,
+              974,
+              0,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              0,
+              974,
+              4,
+              0
+            ],
+            "remote_send_bytes": 512
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              243,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 15616,
+            "count": [
+              0,
+              243,
+              1,
+              0
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              0,
+              243,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125440,
+            "count": [
+              6,
+              974,
+              0,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 980,
+          "blocks": 244,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4550714411143417e-07
+          },
+          "dx": {
+            "max_abs": 4.0745362639427185e-10,
+            "relative": 2.3381744540529326e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.6788487161866215e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 5.347163267721555e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.0875477818881336e-07
+          },
+          "update/gate": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 1.8566780335405042e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.276509563780564e-07
+          },
+          "update/bias": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 8.469880796724283e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.799924226972507e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7816,
+            "count": [
+              0,
+              4,
+              973,
+              0
+            ],
+            "remote_send_bytes": 32
+          },
+          {
+            "name": "source/payload",
+            "bytes": 125184,
+            "count": [
+              0,
+              0,
+              973,
+              5
+            ],
+            "remote_send_bytes": 640
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              1,
+              242,
+              0
+            ],
+            "remote_send_bytes": 8
+          },
+          {
+            "name": "output/payload",
+            "bytes": 15552,
+            "count": [
+              0,
+              0,
+              242,
+              1
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              0,
+              1,
+              242,
+              0
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125056,
+            "count": [
+              0,
+              4,
+              973,
+              0
+            ],
+            "remote_send_bytes": 512
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 977,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.4556094640738593e-07
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-10,
+            "relative": 2.6260818231094163e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.6788487161866215e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 5.347163267721555e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.0875477818881336e-07
+          },
+          "update/gate": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 1.8566780335405042e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.276509563780564e-07
+          },
+          "update/bias": {
+            "max_abs": 9.313225746154785e-10,
+            "relative": 8.469880796724283e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.799924226972507e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7824,
+            "count": [
+              0,
+              0,
+              5,
+              973
+            ],
+            "remote_send_bytes": 40
+          },
+          {
+            "name": "source/payload",
+            "bytes": 124544,
+            "count": [
+              0,
+              0,
+              0,
+              973
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1952,
+            "count": [
+              0,
+              0,
+              1,
+              243
+            ],
+            "remote_send_bytes": 8
+          },
+          {
+            "name": "output/payload",
+            "bytes": 15552,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15616,
+            "count": [
+              0,
+              0,
+              1,
+              243
+            ],
+            "remote_send_bytes": 64
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125184,
+            "count": [
+              0,
+              0,
+              5,
+              973
+            ],
+            "remote_send_bytes": 640
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 974,
+          "requested_rows": 978,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": true,
+    "mode": "replicate",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 4.124968810970131e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 1.3063652204436949e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 6.567728583206645e-10
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.350706639868804e-07
+          },
+          "update/gate": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 1.45880169055701e-10
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 6.514289907499915e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.794754318027117e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1993216,
+            "count": [
+              3893,
+              3893,
+              3893,
+              3893
+            ],
+            "remote_send_bytes": 1494912
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 3893,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": true,
+    "mode": "feature",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.4172754343208e-08
+          },
+          "dx": {
+            "max_abs": 1.6007106751203537e-10,
+            "relative": 5.011581265534915e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 2.384185791015625e-07,
+            "relative": 3.460879582917187e-08
+          },
+          "dx": {
+            "max_abs": 1.3096723705530167e-10,
+            "relative": 3.777172707941645e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 3.770736967112498e-08
+          },
+          "dx": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 5.006905325899424e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 31160
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11680
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15552,
+            "count": [
+              243,
+              243,
+              243,
+              243
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 498560
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 2.384185791015625e-07,
+            "relative": 4.6705931566748404e-08
+          },
+          "dx": {
+            "max_abs": 7.8580342233181e-10,
+            "relative": 2.567397530128801e-07
+          },
+          "grad/kv": {
+            "max_abs": 2.0116567611694336e-07,
+            "relative": 1.8671514681045664e-06
+          },
+          "update/kv": {
+            "max_abs": 4.656612873077393e-10,
+            "relative": 1.051377318539437e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.1059455573558807e-09,
+            "relative": 1.2083587535016704e-06
+          },
+          "update/gate": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 6.357267601231342e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.317626682379341e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 2.9888716501780266e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.763619187997392e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31168,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1993216,
+            "count": [
+              3893,
+              3893,
+              3893,
+              3893
+            ],
+            "remote_send_bytes": 1494912
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 15568,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 11664
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 15616,
+            "count": [
+              244,
+              244,
+              244,
+              244
+            ],
+            "remote_send_bytes": 11712
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 3892,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498688,
+            "count": [
+              1,
+              1,
+              1,
+              3893
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 3893,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 4,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": true,
+    "mode": "flat",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4444100315813557e-07
+          },
+          "dx": {
+            "max_abs": 2.1827872842550278e-10,
+            "relative": 6.185159122651385e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7776,
+            "count": [
+              1,
+              1,
+              1,
+              969
+            ],
+            "remote_send_bytes": 7768
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 124416,
+            "count": [
+              1,
+              1,
+              1,
+              969
+            ],
+            "remote_send_bytes": 124288
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.5219310967040656e-07
+          },
+          "dx": {
+            "max_abs": 2.0372681319713593e-10,
+            "relative": 6.130824772299093e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7808,
+            "count": [
+              0,
+              0,
+              0,
+              976
+            ],
+            "remote_send_bytes": 7808
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 124928,
+            "count": [
+              0,
+              0,
+              0,
+              976
+            ],
+            "remote_send_bytes": 124928
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 5.960464477539062e-07,
+            "relative": 1.4550714411143417e-07
+          },
+          "dx": {
+            "max_abs": 2.1827872842550278e-10,
+            "relative": 6.100271434661408e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7816,
+            "count": [
+              0,
+              0,
+              0,
+              977
+            ],
+            "remote_send_bytes": 7816
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125056,
+            "count": [
+              0,
+              0,
+              0,
+              977
+            ],
+            "remote_send_bytes": 125056
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 977,
+          "blocks": 243,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 7.152557373046875e-07,
+            "relative": 1.4556094640738593e-07
+          },
+          "dx": {
+            "max_abs": 6.257323548197746e-10,
+            "relative": 2.4700196377125394e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.862645149230957e-08,
+            "relative": 2.696501155696751e-07
+          },
+          "update/kv": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.8965791704370645e-10
+          },
+          "grad/gate": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 3.095702538757905e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 4.8690740328538595e-09
+          },
+          "grad/bias": {
+            "max_abs": 3.4924596548080444e-09,
+            "relative": 7.349212296503538e-07
+          },
+          "update/bias": {
+            "max_abs": 2.9103830456733704e-11,
+            "relative": 3.249245872360973e-10
+          },
+          "grad/norm": {
+            "max_abs": 1.1920928955078125e-07,
+            "relative": 4.81797371776338e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 7856,
+            "count": [
+              0,
+              0,
+              0,
+              982
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 499712,
+            "count": [
+              969,
+              976,
+              977,
+              982
+            ],
+            "remote_send_bytes": 374016
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 125696,
+            "count": [
+              0,
+              0,
+              0,
+              982
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 3893,
+          "requested_rows": 982,
+          "blocks": 244,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default4096",
+    "n": 3896,
+    "lengths": [
+      836,
+      1593,
+      1114,
+      353
+    ],
+    "skew": true,
+    "mode": "segment",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 3.259629011154175e-09,
+            "relative": 6.5243301605733e-07
+          },
+          "update/bias": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 2.8865865253635548e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.914801365885069e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 1944
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 15552
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 3.259629011154175e-09,
+            "relative": 6.5243301605733e-07
+          },
+          "update/bias": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 2.8865865253635548e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.914801365885069e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 1944
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 15552
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 3.259629011154175e-09,
+            "relative": 6.5243301605733e-07
+          },
+          "update/bias": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 2.8865865253635548e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.914801365885069e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1944,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 1944
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15552,
+            "count": [
+              0,
+              0,
+              0,
+              243
+            ],
+            "remote_send_bytes": 15552
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 243
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 3.259629011154175e-09,
+            "relative": 6.5243301605733e-07
+          },
+          "update/bias": {
+            "max_abs": 2.3283064365386963e-10,
+            "relative": 2.8865865253635548e-09
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 4.914801365885069e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 31160,
+            "count": [
+              1,
+              1,
+              1,
+              3892
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 498176,
+            "count": [
+              0,
+              0,
+              0,
+              3892
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 1952,
+            "count": [
+              0,
+              0,
+              0,
+              244
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 62272,
+            "count": [
+              243,
+              243,
+              243,
+              244
+            ],
+            "remote_send_bytes": 46656
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 15616,
+            "count": [
+              0,
+              0,
+              0,
+              244
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 498560,
+            "count": [
+              1,
+              1,
+              1,
+              3892
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 3893,
+          "requested_rows": 3895,
+          "blocks": 973,
+          "feature_columns": 16,
+          "output_rows": 244
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": false,
+    "mode": "replicate",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 4.3655745685100555e-11,
+            "relative": 3.021097372268855e-09
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 5.9757891968104104e-09
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 4.813044629514707e-09
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48072
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1026048,
+            "count": [
+              2004,
+              2004,
+              2004,
+              2004
+            ],
+            "remote_send_bytes": 769536
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2004,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": false,
+    "mode": "feature",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.149982046897094e-08
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 2.5711653961479897e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24032
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32000,
+            "count": [
+              500,
+              500,
+              500,
+              500
+            ],
+            "remote_send_bytes": 24000
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1700317865434045e-08
+          },
+          "dx": {
+            "max_abs": 2.637534635141492e-10,
+            "relative": 2.4536504383831925e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24016
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32064,
+            "count": [
+              501,
+              501,
+              501,
+              501
+            ],
+            "remote_send_bytes": 24048
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1565620279016e-08
+          },
+          "dx": {
+            "max_abs": 2.9103830456733704e-10,
+            "relative": 2.5060572284019145e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48080
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025536,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2003
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24032
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32000,
+            "count": [
+              500,
+              500,
+              500,
+              500
+            ],
+            "remote_send_bytes": 24000
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769280
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1281897011913316e-08
+          },
+          "dx": {
+            "max_abs": 3.4924596548080444e-10,
+            "relative": 2.592796306544187e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 48072
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1026048,
+            "count": [
+              2004,
+              2004,
+              2004,
+              2004
+            ],
+            "remote_send_bytes": 769536
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24016
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32064,
+            "count": [
+              501,
+              501,
+              501,
+              501
+            ],
+            "remote_send_bytes": 24048
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              2003,
+              2003,
+              2003,
+              2004
+            ],
+            "remote_send_bytes": 769152
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2004,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": false,
+    "mode": "flat",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 4.3655745685100555e-11,
+            "relative": 3.021097372268855e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16000,
+            "count": [
+              2000,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              2000,
+              7,
+              0,
+              0
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256000,
+            "count": [
+              2000,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2000,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 5.9757891968104104e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16064,
+            "count": [
+              7,
+              2001,
+              0,
+              0
+            ],
+            "remote_send_bytes": 56
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              0,
+              2001,
+              6,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257024,
+            "count": [
+              7,
+              2001,
+              0,
+              0
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2008,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 4.813044629514707e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16048,
+            "count": [
+              0,
+              6,
+              2000,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              0,
+              0,
+              2000,
+              7
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256768,
+            "count": [
+              0,
+              6,
+              2000,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2006,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16072,
+            "count": [
+              0,
+              0,
+              7,
+              2002
+            ],
+            "remote_send_bytes": 56
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256256,
+            "count": [
+              0,
+              0,
+              0,
+              2002
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257152,
+            "count": [
+              0,
+              0,
+              7,
+              2002
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2004,
+          "requested_rows": 2009,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": false,
+    "mode": "segment",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 4.3655745685100555e-11,
+            "relative": 3.021097372268855e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16000,
+            "count": [
+              2000,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              2000,
+              7,
+              0,
+              0
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4000,
+            "count": [
+              500,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 32000,
+            "count": [
+              500,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32000,
+            "count": [
+              500,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256000,
+            "count": [
+              2000,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2000,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 5.9757891968104104e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16064,
+            "count": [
+              7,
+              2001,
+              0,
+              0
+            ],
+            "remote_send_bytes": 56
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              0,
+              2001,
+              6,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4008,
+            "count": [
+              0,
+              501,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 32064,
+            "count": [
+              0,
+              501,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32064,
+            "count": [
+              0,
+              501,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257024,
+            "count": [
+              7,
+              2001,
+              0,
+              0
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2008,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 4.813044629514707e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16048,
+            "count": [
+              0,
+              6,
+              2000,
+              0
+            ],
+            "remote_send_bytes": 48
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256896,
+            "count": [
+              0,
+              0,
+              2000,
+              7
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4000,
+            "count": [
+              0,
+              0,
+              500,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 32000,
+            "count": [
+              0,
+              0,
+              500,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32000,
+            "count": [
+              0,
+              0,
+              500,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256768,
+            "count": [
+              0,
+              6,
+              2000,
+              0
+            ],
+            "remote_send_bytes": 768
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2003,
+          "requested_rows": 2006,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16072,
+            "count": [
+              0,
+              0,
+              7,
+              2002
+            ],
+            "remote_send_bytes": 56
+          },
+          {
+            "name": "source/payload",
+            "bytes": 256256,
+            "count": [
+              0,
+              0,
+              0,
+              2002
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4008,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 32064,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32064,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257152,
+            "count": [
+              0,
+              0,
+              7,
+              2002
+            ],
+            "remote_send_bytes": 896
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 2004,
+          "requested_rows": 2009,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": true,
+    "mode": "replicate",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 4.192792335544482e-09
+          },
+          "grad/kv": {
+            "max_abs": 9.313225746154785e-09,
+            "relative": 1.6575953054598358e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 8.373259419158785e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.7462298274040222e-10,
+            "relative": 1.7940635643753922e-07
+          },
+          "update/gate": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 3.841797546755288e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.9208528101444244e-09,
+            "relative": 7.875602250351221e-07
+          },
+          "update/bias": {
+            "max_abs": 7.729977369308472e-08,
+            "relative": 6.76802358157147e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 4101120,
+            "count": [
+              8010,
+              8010,
+              8010,
+              8010
+            ],
+            "remote_send_bytes": 3075840
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 8010,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": true,
+    "mode": "feature",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.149982046897094e-08
+          },
+          "dx": {
+            "max_abs": 5.4569682106375694e-11,
+            "relative": 3.633383300893911e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24032
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32000,
+            "count": [
+              500,
+              500,
+              500,
+              500
+            ],
+            "remote_send_bytes": 24000
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1700317865434045e-08
+          },
+          "dx": {
+            "max_abs": 6.730260793119669e-11,
+            "relative": 4.30267391493544e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24016
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32064,
+            "count": [
+              501,
+              501,
+              501,
+              501
+            ],
+            "remote_send_bytes": 24048
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1565620279016e-08
+          },
+          "dx": {
+            "max_abs": 9.322320693172514e-11,
+            "relative": 5.754747007813421e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 64096
+          },
+          {
+            "name": "source/payload",
+            "bytes": 512,
+            "count": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24032
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32000,
+            "count": [
+              500,
+              500,
+              500,
+              500
+            ],
+            "remote_send_bytes": 24000
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 1025536
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 4.76837158203125e-07,
+            "relative": 4.1281897011913316e-08
+          },
+          "dx": {
+            "max_abs": 3.4924596548080444e-10,
+            "relative": 2.52807694778312e-07
+          },
+          "grad/kv": {
+            "max_abs": 1.1548399925231934e-07,
+            "relative": 1.5093397678356268e-06
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.9759162063244275e-09
+          },
+          "grad/gate": {
+            "max_abs": 3.7834979593753815e-10,
+            "relative": 5.410130938798829e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 7.496462117728697e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.7462298274040222e-09,
+            "relative": 8.596761631451955e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.8555356834658596e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.438982040890551e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64104,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 4101120,
+            "count": [
+              8010,
+              8010,
+              8010,
+              8010
+            ],
+            "remote_send_bytes": 3075840
+          },
+          {
+            "name": "norm/stat",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "feature/output",
+            "bytes": 32032,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 24016
+          },
+          {
+            "name": "feature/output_inverse",
+            "bytes": 32064,
+            "count": [
+              501,
+              501,
+              501,
+              501
+            ],
+            "remote_send_bytes": 24048
+          },
+          {
+            "name": "norm/stat_inverse",
+            "bytes": 8008,
+            "count": null
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025664,
+            "count": [
+              1,
+              1,
+              1,
+              8010
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 8010,
+          "requested_rows": 8013,
+          "blocks": 2002,
+          "feature_columns": 4,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": true,
+    "mode": "flat",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16000,
+            "count": [
+              1,
+              1,
+              1,
+              1997
+            ],
+            "remote_send_bytes": 15992
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256000,
+            "count": [
+              1,
+              1,
+              1,
+              1997
+            ],
+            "remote_send_bytes": 255872
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 2000,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16064,
+            "count": [
+              0,
+              0,
+              0,
+              2008
+            ],
+            "remote_send_bytes": 16064
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257024,
+            "count": [
+              0,
+              0,
+              0,
+              2008
+            ],
+            "remote_send_bytes": 257024
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 2008,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16048,
+            "count": [
+              0,
+              0,
+              0,
+              2006
+            ],
+            "remote_send_bytes": 16048
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              1,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 256768,
+            "count": [
+              0,
+              0,
+              0,
+              2006
+            ],
+            "remote_send_bytes": 256768
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 2006,
+          "blocks": 500,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 5.820766091346741e-11,
+            "relative": 4.192792335544482e-09
+          },
+          "grad/kv": {
+            "max_abs": 1.4901161193847656e-08,
+            "relative": 2.1707012365368428e-07
+          },
+          "update/kv": {
+            "max_abs": 3.725290298461914e-09,
+            "relative": 5.977882633345644e-09
+          },
+          "grad/gate": {
+            "max_abs": 1.4551915228366852e-10,
+            "relative": 2.3415762484546576e-07
+          },
+          "update/gate": {
+            "max_abs": 2.7939677238464355e-09,
+            "relative": 4.958724986181551e-09
+          },
+          "grad/bias": {
+            "max_abs": 1.862645149230957e-09,
+            "relative": 7.740562182334543e-07
+          },
+          "update/bias": {
+            "max_abs": 5.494803190231323e-08,
+            "relative": 4.811410576621711e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.581445859410451e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 16072,
+            "count": [
+              0,
+              0,
+              0,
+              2009
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1026560,
+            "count": [
+              1997,
+              2008,
+              2006,
+              2009
+            ],
+            "remote_send_bytes": 769408
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 257152,
+            "count": [
+              0,
+              0,
+              0,
+              2009
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 8010,
+          "requested_rows": 2009,
+          "blocks": 501,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  },
+  {
+    "setting": "measurement_default8192",
+    "n": 8013,
+    "lengths": [
+      4470,
+      836,
+      1593,
+      1114
+    ],
+    "skew": true,
+    "mode": "segment",
+    "ranks": [
+      {
+        "rank": 0,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 1.8044374883174896e-09,
+            "relative": 7.534855512858485e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.859824803636002e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.352759100991534e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4000,
+            "count": [
+              0,
+              0,
+              0,
+              500
+            ],
+            "remote_send_bytes": 4000
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32000,
+            "count": [
+              0,
+              0,
+              0,
+              500
+            ],
+            "remote_send_bytes": 32000
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 1,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 1.8044374883174896e-09,
+            "relative": 7.534855512858485e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.859824803636002e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.352759100991534e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4008,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 4008
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32064,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 32064
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      },
+      {
+        "rank": 2,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 1.8044374883174896e-09,
+            "relative": 7.534855512858485e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.859824803636002e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.352759100991534e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/payload",
+            "bytes": 128,
+            "count": [
+              0,
+              0,
+              0,
+              1
+            ],
+            "remote_send_bytes": 128
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4000,
+            "count": [
+              0,
+              0,
+              0,
+              500
+            ],
+            "remote_send_bytes": 4000
+          },
+          {
+            "name": "output/payload",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32000,
+            "count": [
+              0,
+              0,
+              0,
+              500
+            ],
+            "remote_send_bytes": 32000
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 0,
+            "count": [
+              0,
+              0,
+              0,
+              0
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 1,
+          "requested_rows": 0,
+          "blocks": 0,
+          "feature_columns": 16,
+          "output_rows": 500
+        }
+      },
+      {
+        "rank": 3,
+        "errors": {
+          "output": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "dx": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/kv": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "update/gate": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          },
+          "grad/bias": {
+            "max_abs": 1.8044374883174896e-09,
+            "relative": 7.534855512858485e-07
+          },
+          "update/bias": {
+            "max_abs": 3.259629011154175e-08,
+            "relative": 2.859824803636002e-07
+          },
+          "grad/norm": {
+            "max_abs": 1.341104507446289e-07,
+            "relative": 6.352759100991534e-07
+          },
+          "update/norm": {
+            "max_abs": 0.0,
+            "relative": 0.0
+          }
+        },
+        "communication": [
+          {
+            "name": "source/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "source/ids",
+            "bytes": 64088,
+            "count": [
+              1,
+              1,
+              1,
+              8008
+            ],
+            "remote_send_bytes": 24
+          },
+          {
+            "name": "source/payload",
+            "bytes": 1025024,
+            "count": [
+              0,
+              0,
+              0,
+              8008
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/counts",
+            "bytes": 32,
+            "count": null
+          },
+          {
+            "name": "output/ids",
+            "bytes": 4008,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "output/payload",
+            "bytes": 128128,
+            "count": [
+              500,
+              501,
+              500,
+              501
+            ],
+            "remote_send_bytes": 96064
+          },
+          {
+            "name": "output/inverse",
+            "bytes": 32064,
+            "count": [
+              0,
+              0,
+              0,
+              501
+            ],
+            "remote_send_bytes": 0
+          },
+          {
+            "name": "source/inverse",
+            "bytes": 1025408,
+            "count": [
+              1,
+              1,
+              1,
+              8008
+            ],
+            "remote_send_bytes": 384
+          },
+          {
+            "name": "parameter/SUM",
+            "bytes": 8768,
+            "count": null
+          }
+        ],
+        "work": {
+          "source_rows": 8010,
+          "requested_rows": 8011,
+          "blocks": 2002,
+          "feature_columns": 16,
+          "output_rows": 501
+        }
+      }
+    ]
+  }
+]

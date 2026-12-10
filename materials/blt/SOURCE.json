@@ -1,0 +1,444 @@
+{
+  "repository": "facebookresearch/blt",
+  "commit": "bbc205c2b7feae2b66c3c76912432002285db559",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/LICENSE",
+      "bytes": 17689,
+      "sha256": "176fdd712458a69435102791f06cf14bc66f86089351415c9df9c3c263798631"
+    },
+    {
+      "path": "README.md",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/README.md",
+      "bytes": 6908,
+      "sha256": "dba215c7c229032d8c9ecedf6dc3bd5d9d38112431ffdb29f27690d188e99205"
+    },
+    {
+      "path": "bytelatent/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/__init__.py",
+      "bytes": 96,
+      "sha256": "1f2435f2f25f0be63beb82b3fb9a033a8b6a3c99433e7746991a0feb184e6afc"
+    },
+    {
+      "path": "bytelatent/args.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/args.py",
+      "bytes": 12534,
+      "sha256": "6e454df6b85d5a0c6edaece23036c5fd0564d4065a9848a8375ceff10edf5927"
+    },
+    {
+      "path": "bytelatent/base_transformer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/base_transformer.py",
+      "bytes": 19940,
+      "sha256": "644df3f1b565f82b81a16c41a8ffa38e75efad0a07571883fe207b4801917e57"
+    },
+    {
+      "path": "bytelatent/checkpoint.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/checkpoint.py",
+      "bytes": 11558,
+      "sha256": "5e30c35cff06467a522496350b96f9268dec29113aef7cbdeffef3992b2ae19c"
+    },
+    {
+      "path": "bytelatent/config_parser.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/config_parser.py",
+      "bytes": 2743,
+      "sha256": "8f704ff32b4d7ac0441ca71b2c97e94e0fed47372add2c9bb8419110ead174a4"
+    },
+    {
+      "path": "bytelatent/constants.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/constants.py",
+      "bytes": 141,
+      "sha256": "76277a7c308d6159687f03af696cc98cd021ebfa0d3dcf40b9cd29a4b7bf9545"
+    },
+    {
+      "path": "bytelatent/data/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/data/data_types.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/data_types.py",
+      "bytes": 2683,
+      "sha256": "488be365ede986d1d0f4c2a2f94914e0044b32bb9c5f75b8cc683b08d8366693"
+    },
+    {
+      "path": "bytelatent/data/file_util.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/file_util.py",
+      "bytes": 5467,
+      "sha256": "daaba00014212b9038a52f6c36649a95d19a344c29b18c144db8704b8a9c15db"
+    },
+    {
+      "path": "bytelatent/data/iterators/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/data/iterators/abstract_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/abstract_iterator.py",
+      "bytes": 994,
+      "sha256": "f66b85b9555bf1127281459a30044eecc0a08f66c273a35e2c64d4de4eeb359c"
+    },
+    {
+      "path": "bytelatent/data/iterators/arrow_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/arrow_iterator.py",
+      "bytes": 12950,
+      "sha256": "59db68e6f2c4f92d62761cb80ae3fac9863fd78b88fad0ca245b2346e6de0cae"
+    },
+    {
+      "path": "bytelatent/data/iterators/dev_iterators.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/dev_iterators.py",
+      "bytes": 2301,
+      "sha256": "04d933a2a5fff3c27748e662fe282d5c558777048757f58639af6bdd99f8bd07"
+    },
+    {
+      "path": "bytelatent/data/iterators/limit_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/limit_iterator.py",
+      "bytes": 1458,
+      "sha256": "e306d1c5834b8c139913738adab663a4634357845a0f0921869f5f4bc64b0775"
+    },
+    {
+      "path": "bytelatent/data/iterators/looping_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/looping_iterator.py",
+      "bytes": 1068,
+      "sha256": "ce32f7d28810eacc4f9c743fe8f83002bae9e17735fd72d17863bb3af472c0d9"
+    },
+    {
+      "path": "bytelatent/data/iterators/multiprocess_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/multiprocess_iterator.py",
+      "bytes": 15965,
+      "sha256": "78b72521d789933323e707399fcc55d5986118f7a942fe04464a830522218748"
+    },
+    {
+      "path": "bytelatent/data/iterators/packing_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/packing_iterator.py",
+      "bytes": 13371,
+      "sha256": "83f51b55608edc7996fa204fc078b04e7490fcb5fd4b2f07ee2077f4997fdb9f"
+    },
+    {
+      "path": "bytelatent/data/iterators/preprocess_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/preprocess_iterator.py",
+      "bytes": 4274,
+      "sha256": "b7a572d352fcba06b7a9bfb0151e978ab66d25758ae75349d7ba445f28efdddd"
+    },
+    {
+      "path": "bytelatent/data/iterators/sampling_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/sampling_iterator.py",
+      "bytes": 2335,
+      "sha256": "4c4c54c56f2b3d3f693a45e8e459c8655cbc9c582d7c972acab52402af2b444f"
+    },
+    {
+      "path": "bytelatent/data/iterators/sequence_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/sequence_iterator.py",
+      "bytes": 6911,
+      "sha256": "54e11d3060d5cadae9812f906cf2ff7140ff6ac97e2d5212243c45c6bc39c4a9"
+    },
+    {
+      "path": "bytelatent/data/iterators/test_arrow_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/test_arrow_iterator.py",
+      "bytes": 3499,
+      "sha256": "f95d9abed8f85e75be14a36c2edfd5d72f5ce770b285ae20a7a8842fabca7871"
+    },
+    {
+      "path": "bytelatent/data/iterators/test_iters.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/test_iters.py",
+      "bytes": 3019,
+      "sha256": "de50e976cda70ea84a770fe5cd220a24df6e0b091535dae3f21bc719ccb75ba8"
+    },
+    {
+      "path": "bytelatent/data/iterators/test_limit_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/test_limit_iterator.py",
+      "bytes": 1370,
+      "sha256": "0a14d62a9738edf58e8ac0baf9e3472fea3273a45973b8e155c6ab982495957a"
+    },
+    {
+      "path": "bytelatent/data/iterators/test_packing_iterator.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/iterators/test_packing_iterator.py",
+      "bytes": 8982,
+      "sha256": "10dd7fdc10bf30dd89351527f3d99665f118301ffd372ebe4ffb79c3bbeb369e"
+    },
+    {
+      "path": "bytelatent/data/ngram_processor.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/ngram_processor.py",
+      "bytes": 5587,
+      "sha256": "d18dc1dafff64314692c4673b01b7d9fed9b25d12b872eb4ea0552d32f51f2fc"
+    },
+    {
+      "path": "bytelatent/data/patcher.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/patcher.py",
+      "bytes": 24092,
+      "sha256": "8fa2eab345f981250364580e3a2a01e8c4809e9e66755294367b9c50e7b75ba1"
+    },
+    {
+      "path": "bytelatent/data/test_data.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/data/test_data.py",
+      "bytes": 1765,
+      "sha256": "6f89561b9d5174fc94f136f5b9280dbedc127159037acf62034b119b3af183c3"
+    },
+    {
+      "path": "bytelatent/distributed.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/distributed.py",
+      "bytes": 17874,
+      "sha256": "bae6c6860338e1c2260f9dfb7ebed5c5fd642bbe5ab79fe6c0815e503282b8b4"
+    },
+    {
+      "path": "bytelatent/entropy_model.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/entropy_model.py",
+      "bytes": 1437,
+      "sha256": "af03b2a9757891d4aa4ae2ef6792e209ab04904d4b8bc757082ef87ea0bd6f6a"
+    },
+    {
+      "path": "bytelatent/eval.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/eval.py",
+      "bytes": 13369,
+      "sha256": "05569e03eccafba3d76e85b3c4adad2988c6da86d0935a7cd287007faa3f4f1d"
+    },
+    {
+      "path": "bytelatent/float8.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/float8.py",
+      "bytes": 4888,
+      "sha256": "904194f90339d5ad8b1ffa04bec319fad82804b5bce872ee29d8b9f103dc6681"
+    },
+    {
+      "path": "bytelatent/generate.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/generate.py",
+      "bytes": 18147,
+      "sha256": "9dec5fcc6f4379e17cce2712bb165366288f5f7e112206b16f451344ac8e9c4e"
+    },
+    {
+      "path": "bytelatent/generate_blt.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/generate_blt.py",
+      "bytes": 7247,
+      "sha256": "ec576eaac0aa6789eea48d607b48098e0341acccf1d54ad2e989638fff0c73af"
+    },
+    {
+      "path": "bytelatent/hf.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/hf.py",
+      "bytes": 7136,
+      "sha256": "e2300eec8ad2cbfe30fa51a717abd2a5a6dd19eacc11fb983c2aadedbec911e5"
+    },
+    {
+      "path": "bytelatent/iterate_data.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/iterate_data.py",
+      "bytes": 1107,
+      "sha256": "6a8c12c2e503d269b866d579c9a0b7f74c7aca9220a964375517fdace599e7ed"
+    },
+    {
+      "path": "bytelatent/logger.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/logger.py",
+      "bytes": 4439,
+      "sha256": "50ede8c3b2513bc93b54eba5b1fc7d0498338fb8a9ae2bdc478ed23e9a3fbafb"
+    },
+    {
+      "path": "bytelatent/metrics.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/metrics.py",
+      "bytes": 7112,
+      "sha256": "44525f01f83bb7670806fc0a39f4d5711024c09aa5e89766b0f25ac51a601c31"
+    },
+    {
+      "path": "bytelatent/model/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/model/blt.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/blt.py",
+      "bytes": 39498,
+      "sha256": "1604981b9218e81f3b4f04d02d3d7d8431184d1af94d28baa41867a76c0ecf27"
+    },
+    {
+      "path": "bytelatent/model/latent_transformer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/latent_transformer.py",
+      "bytes": 5877,
+      "sha256": "2dc56c0051a7811c2f4cda57f91b1ccc30f066cbba6c418fb51c89319120654b"
+    },
+    {
+      "path": "bytelatent/model/local_models.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/local_models.py",
+      "bytes": 14530,
+      "sha256": "45c4a841ec2dcd7a8d7916fa21e1f167b2d2afaab4edbd81a72beabdbb9cf10c"
+    },
+    {
+      "path": "bytelatent/model/utils.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/model/utils.py",
+      "bytes": 6368,
+      "sha256": "a05989057bced24438b4610fe3b642f6f784778c171d37f40a9002c6d3827e7b"
+    },
+    {
+      "path": "bytelatent/norms.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/norms.py",
+      "bytes": 4339,
+      "sha256": "9e13e34e06becc4ff76ca8b3fc621b1742aa2d7fbc0542db2dd249993613b633"
+    },
+    {
+      "path": "bytelatent/optim.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/optim.py",
+      "bytes": 4608,
+      "sha256": "ccd9651d7ac1fb49975da22b529aed782952f272c2d84353b0b7b30e1fd7c5c7"
+    },
+    {
+      "path": "bytelatent/plotting/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/plotting/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/plotting/entropy_figure.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/plotting/entropy_figure.py",
+      "bytes": 2907,
+      "sha256": "a62764c02fc3d5bed24332d0e1fe677e883f1028c7d88ed0a7ae5078a527cec6"
+    },
+    {
+      "path": "bytelatent/plotting/scaling_figures.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/plotting/scaling_figures.py",
+      "bytes": 3118,
+      "sha256": "7a52ebecbb56b8a66d45b116f633e00803c7eb928181d2f92679a82b91464c29"
+    },
+    {
+      "path": "bytelatent/preprocess/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/preprocess/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/preprocess/data_pipeline.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/preprocess/data_pipeline.py",
+      "bytes": 2018,
+      "sha256": "335cea9f633034eaf796124b33920a3e43f6f7980ba1765ad1f78c3eb3a24073"
+    },
+    {
+      "path": "bytelatent/preprocess/fsspec_target.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/preprocess/fsspec_target.py",
+      "bytes": 973,
+      "sha256": "eac59fc75f12da9562a88b9118c472400939a57059c032a6fe82645cc06bc563"
+    },
+    {
+      "path": "bytelatent/preprocess/parallel_entropies.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/preprocess/parallel_entropies.py",
+      "bytes": 3193,
+      "sha256": "86c797076c57b14bd3960f58c3400f7c972ec6f730271572ef56c5f1fa6a091a"
+    },
+    {
+      "path": "bytelatent/preprocess/preprocess_entropies.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/preprocess/preprocess_entropies.py",
+      "bytes": 6378,
+      "sha256": "118a8f8129e2ed94c49c6422fe24793e4eb7a92c91821eea5d904dda16942d57"
+    },
+    {
+      "path": "bytelatent/print_config.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/print_config.py",
+      "bytes": 263,
+      "sha256": "4a0254a5da81c82c0a5bdd0f7e689a377c47daa58e1334b400cbaee60a452530"
+    },
+    {
+      "path": "bytelatent/probe.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/probe.py",
+      "bytes": 23982,
+      "sha256": "9535b02121ed875facb30f069947b1198ba1dd6f061d3badd804dab376e552d2"
+    },
+    {
+      "path": "bytelatent/profiling.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/profiling.py",
+      "bytes": 4402,
+      "sha256": "c308edd4f25ff9ae048ef3895109f72d88fe6b5f3550634ca974fc0f19c0c11a"
+    },
+    {
+      "path": "bytelatent/stool.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/stool.py",
+      "bytes": 7411,
+      "sha256": "04ce8362623b358beab9c9bc59dc1210ee47445f83c43641d840888f0acaebeb"
+    },
+    {
+      "path": "bytelatent/test_blt.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/test_blt.py",
+      "bytes": 16314,
+      "sha256": "7dd44b0326f52ff3084f521d8c0fe2410cc83b0cb19a10a8b7d0955ded8602e8"
+    },
+    {
+      "path": "bytelatent/test_config_parser.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/test_config_parser.py",
+      "bytes": 5356,
+      "sha256": "2f5e9344c3abc7fe26843ff6de25af44a787dfb1b7c49239297cddf2e474db55"
+    },
+    {
+      "path": "bytelatent/test_entropy_model.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/test_entropy_model.py",
+      "bytes": 2031,
+      "sha256": "76422def93008e0e4ac1b3e0105242387c528a8ec274a6d5208398e72a5e97d8"
+    },
+    {
+      "path": "bytelatent/tokenizers/__init__.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/__init__.py",
+      "bytes": 53,
+      "sha256": "abe836cd309d15d814afb3cf18e6eb7abd0726ea6ecc3091335bb82d7236c379"
+    },
+    {
+      "path": "bytelatent/tokenizers/abstract_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/abstract_tokenizer.py",
+      "bytes": 601,
+      "sha256": "81e9d0b79d47ff1363a16cd3b19007208a95044424281926bdd0c4e7a6a92e0a"
+    },
+    {
+      "path": "bytelatent/tokenizers/blt_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/blt_tokenizer.py",
+      "bytes": 4771,
+      "sha256": "9a77878f3026ca84790d2e656fdc77c0a565edc7bd4a5e657bf5fe71b6fdb2af"
+    },
+    {
+      "path": "bytelatent/tokenizers/build_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/build_tokenizer.py",
+      "bytes": 1875,
+      "sha256": "99f32a25373e8643bb1355c700dfc3631620661e39da122bbbd70489e3e0523b"
+    },
+    {
+      "path": "bytelatent/tokenizers/constants.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/constants.py",
+      "bytes": 185,
+      "sha256": "251c097e043ab7b6ed09916b173ec7bb611b8c1bb5e85066ef22d9cf6e1ee71d"
+    },
+    {
+      "path": "bytelatent/tokenizers/sentence_piece_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/sentence_piece_tokenizer.py",
+      "bytes": 1986,
+      "sha256": "dfdbcb3fd29e3afb1d8cc63ad518906da9c2a070dca2949ce34e1ed888b7657f"
+    },
+    {
+      "path": "bytelatent/tokenizers/test_blt_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/test_blt_tokenizer.py",
+      "bytes": 1261,
+      "sha256": "8b8ac9658380a91502e699447377592c783ce4d0f7ed83f28f20435fe02b679a"
+    },
+    {
+      "path": "bytelatent/tokenizers/tiktoken_tokenizer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/tokenizers/tiktoken_tokenizer.py",
+      "bytes": 3148,
+      "sha256": "02980d8968a2132d921382cf8ec0eaa097b52ad4a91e57473e4588f6a1374fcc"
+    },
+    {
+      "path": "bytelatent/train.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/train.py",
+      "bytes": 31719,
+      "sha256": "b4a5a7f30246b45a9612facbda934a681ddaa52d706a20273c054e3218280387"
+    },
+    {
+      "path": "bytelatent/transformer.py",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/bytelatent/transformer.py",
+      "bytes": 8264,
+      "sha256": "8a249daf1609f3a15ccc336da84da56cacd2f0d4e09a864f4b4e8b5e8f90ef47"
+    },
+    {
+      "path": "pyproject.toml",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/pyproject.toml",
+      "bytes": 188,
+      "sha256": "daf65772e078fdfdbc7f3d0c632fd7b69900a9dabebf416927a13c048f8e4852"
+    },
+    {
+      "path": "requirements.txt",
+      "url": "https://raw.githubusercontent.com/facebookresearch/blt/bbc205c2b7feae2b66c3c76912432002285db559/requirements.txt",
+      "bytes": 201,
+      "sha256": "4475d6e4b345f02a41f992f415a4043357074d0ec98780fbaf1ef6ef1420f7b0"
+    }
+  ]
+}

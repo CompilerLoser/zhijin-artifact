@@ -1,0 +1,52 @@
+BLT global-row same-step mapping reuse PASS;1785575 COMPLETED42s,4A100/32CPU.
+No activehandles/cachewriters. New option defaults OFF:
+  rt.configure_local_math(compiled=True)
+  rt.train_step(...,global_strategy='row',reuse_global_mapping=True)
+Only globalrow uses it;byteencoder/decoder,Cross,replicated strategy unchanged.
+Recipe for enabled path:blt-global-row-step-local-map-reuse-v1;no newcostprofile.
+Oldrecipes/results and defaultoff remain. No planner automatically enables it.
+
+C-owned cfp/runtime/reuse.py read from local workspace and copied unchanged ONLY
+into runs/blt-mapping-reuse-source-v1/cfp/runtime/reuse.py (hash in rank JSON).
+Sharedactivehelper/transport/H-Net untouched. Frozen compatible transport uses
+world/defaultgroup;helper respects record.group when present,getattrNone fallback
+for older frozenrecords. This check does not claim subgroup execution coverage.
+
+Firstglobal layer constructs docmask,neededIDs,qindex,qpos/kpos andTransferRecord.
+Next5layers apply_existing_transfer on eachlayer's fresh actual inputvalues.
+Allsix have distinctvaluesleaves/independentblockparams/outputs. Reverse5..0 still
+executes six localVJPs and sourceadjoints. Sharedmap/metadata lives only in local
+train_step records;nextsteprebuilds from currentpatches. No crossstep cache.
+
+Numerical:1398/351 then3671/919token/patch packs;two continuousAdamW updates,
+same originalserial,FP32/eps1e-5 and unchangedtolerances(all88parametergrads/updates).
+All4rankPASS,maxlogit1.668930e-6,paramgrad2.235174e-8,update1.192093e-7.
+Manualfixed4 semanticfixtures,unknownofficialentropycheckpoint,notformalEvaluation.
+
+Actual transparent c10d all_to_all_single observation (not theoreticalcount):
+perrank global scope OFF24calls ->ON14calls:
+counts6->1,IDs6->1,forwardvalues6->6,reverseadjoint6->6.
+Forwardlayers0..5 and backward5..0 saved with dtype,shape,split lists.
+Metadataobject count6->1,TransferRecord6->1,valuesleaves6->6.
+Wrapped calls only numericalchecks/firstwarm; measuredwindows wrappers disabled.
+Allsourcepayloads/adjoints and one7,191,040BparameterSUM remain in timedstep;
+only repeated mapping/controltraffic+metadataconstruction removed.
+Byte/Cross/parameter calls excluded from the global-only count,not from walltime.
+
+Samecompiledrow flat/row/flat policy ablation;independentidentical seed991/new
+AdamW,2warmcycles+3windows,same1398then3671sequence,10continuousupdates/option.
+Orderalternates acrosscycles;allrawperrank/windows retained. Nooracle timed.
+Maxrank ms (3windows; median):
+1398 OFF[63.488,64.873,63.411] med63.488;ON[55.098,56.027,55.820] med55.820.
+3671 OFF[66.000,65.913,65.291] med65.913;ON[56.490,56.332,56.526] med56.490.
+Latencyreduction12.077%/14.296% in this small same-run ablation only.
+Do not combine previousreplicated timings into a formal speedup conclusion.
+Dynamo1graph/120capturedcalls eachrank,graphbreak{},allwindow before/after
+counters unchanged. Oldshape returns reusecompilegraph while metadata rebuilds.
+Cache originalprivate1785495 reused withnootherwriter;du68MiB afterthisjob.
+No newcalibration,8candidate sweep,compiler/kernel change or genericgraphengine.
+
+Reproduce: sbatch scripts/check_blt_mapping_reuse.sbatch
+Frozen source runs/blt-mapping-reuse-source-v1;raw rank0..3.json/job.log/summary.json.
+Reusable result is one validated cross-model values-only helper application;
+future planner/cost identity integration must explicitly model reuse policy.

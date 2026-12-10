@@ -1,0 +1,19 @@
+{
+  "four.sbatch": "5236feb6d5964490388e600165e6f545caeae91de6fe019c42f4795ed9970ba0",
+  "segment_dynamic.py": "3162a553de2f2572b2da8f1aee11848bbcea2213ea5f5b8d4d06e5b13234612c",
+  "small32-config.json": "6372dbe694e2da91041013b06dcacf068b8869d9860b191730a31915ace4b623",
+  "deepseek_autoparallel.py": "53a2a22a3c917c8d9b5350b12b33148833b2bd6554f92bcf8e240e44e66c9130",
+  "deepseek_layer_spec.py": "20babb42f72b348a723c6a0204324a84ebf25bb8a35f1b0ef8aed804a22174e9",
+  "reference_metadata.json": "1e599766242e4d42fce7b0b9788f19a8f6cd4b2acd31bcd97a3224257a3d48f6",
+  "load_snapshot.py": "8597554a48189461dc41f78aee52817dd0a4111b12ae7977029ddb91881a73ed",
+  "wide128-config.json": "aa6a3609f4b34cce42650c7b2b9c5108d8f2dbd8039017bc1ba9fc6c9afeba85",
+  "direct_compiled.py": "de5ae8153e29d3ec7aa3e8b71db60e89a14b05366242599c2028d4369cdee6bb",
+  "segment_layer.py": "277fd89d3c72267b650ae0c8dde6ccce7deab8c6bf8066f9f78bc9c0fc9f7258",
+  "single.sbatch": "472a3702e8acfea882ba9c82344c43437b95aff5ed83e9b0d5e2be0beb2ee639",
+  "config_adapter.py": "dd4886def99eceec903e59a4794f9b44feb80cd7dbc50ad090a1ea7e3bc75d4f",
+  "deepseek_torch.py": "dde8bee11d9ead9d5efee0d6299721bdb35174b94d95ea4da892a3221a24bc56",
+  "configuration_snapshot.py": "b1d143404b4af5435fbd9a48d97ee31d229f33fadaff75b631878f6818a9042a",
+  "settings_snapshot.json": "b6500d8153e30b9421dec840ca5c438135dcf086aacc0e80ba8ee26a6ad39889",
+  "ap_wide.py": "addc4bcb72d3169e46c85eb372997ae42f2ec864b1c557347f1945988addb170",
+  "deepseek_grouped_mlp.py": "91f9ed9db070b071d94267369a9029aa1769b9f1b21f07a0b804e7aa912369b7"
+}

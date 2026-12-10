@@ -1,0 +1,62 @@
+BLT batch-policy calibration complete;1785462 COMPLETED50s,4A100/16CPU.
+All4rank recheck PASS,no active handles,no neworacle/math/kernel/cache changes.
+Old calibration and negative results1785308/1785338/1785438 remain untouched.
+Reusable command: sbatch scripts/profile_blt_research.sbatch
+CPU/GPU entry scripts/profile_blt_research.py accepts --calibration-batches PATH...
+(each PATH is manual manifest#setting; this setting requires one complete doc/step).
+Frozen runnable source runs/blt-batch-profile-source-v1.
+
+Independentcal first4eligible complete docs in original first128order:
+train:00006/00073/00115/00124,bytes2524/3560/1987/190;
+tokens2526/3562/1989/192;patches633/892/499/49;
+sum(Pdoc^2) perbatch400689/795664/249001/2401.
+IDs/text+token hashes in manual_singlecal_settings.json and request provenance.
+Fixed4manualpatch/noentropy/checkpoint unknown,no truncation/performance selection.
+Four original local-factor coverage configs eachseed991/freshAdamW,onecomplete
+warmcycle visiting all4shapes then3completeprofilecycles (16updates/config).
+Sameinputsequence;context execution order rotates/reverses. No heldoutcostfit.
+Factor rule:maxrankpersample ->medianperbatch/factor ->equalmean across4batches.
+Allraw rank phases/fullsteps/warm/accessstats retained in raw.json/calibration-rank*.
+Representative actual perbatch/context accessstats also in summary.json.
+MILP solves once for declared equal-weight single-completedoc batch distribution;
+constant factors do NOT represent arbitrarylength/packing. Budget unchanged.
+
+Newfactor globalrow34.836ms vsrep21.628ms;ysharedreplica1.586ms charged once.
+Full/flat-only both select flat/replicated/flat;objective34.063699ms(variablephases).
+Eight/two CPU-combination enumeration PASS,no onlineGPU8candidate search.
+Plans/request bind newprofile identity/config/world/precision/recipe.
+
+Small same-calibration packing diagnostic (one unprofiled and one profiled step
+per shape,afterwarm; diagnostic only, not fitted samples):
+                           unprofiled full  profiled full  profiled global(ms)
+packed[2526,192] row             69.642          69.914          34.118
+packed[2526,192] rep             79.479          81.328          44.115
+single[2526] row                 67.288          68.658          34.308
+single[2526] rep                 55.524          55.137          21.442
+single[192] row                  65.294          67.726          35.199
+single[192] rep                  52.669          52.879          21.019
+Bothpacking policies process same complete documents,but one vs two optimizer
+updates/global-loss denominators; separate-step sum is NOT perstep speedup.
+PackedP682,sumPdoc²403090;separateP633/49,squares400689/2401(sumunchanged).
+Packed perstep global calls row6/rep12;eachsingle row6/rep6 (two-step totals12/12).
+Densepacked metadata/ownership/source exchanges and batchsizes also change.
+Forwardglobal application payload sumranks:packedrow3,151,872B,rep1,047,552B;
+singlesrow2,930,688+239,616B,rep972,288+75,264B. Not networkwire measurements.
+PhaseCUDA sync overhead remains in profile fullsteps; unprofiled separately shown.
+Supports aligning cost with actualbatchconstruction,not exclusive doccount causality.
+
+Development recheck only:2989/3899tokens,already observed heldout from1785438,
+not freshblindtest. Newauto/newflat-only/fixedrep alias one program;oldauto row
+is other. Same seed991/eps1e-5,2warmcycles+3windows,10updates/program.
+Two-candidate order alternates now (previousrotation cancellation fixed);actual
+orders/perstep/maxrank/communication/SUM in recheck/rank*. No extraoracle.
+Medianmaxrank(ms),3windows:
+2989:newrep55.564 [56.567,55.560,55.564];oldrow68.470 [68.696,68.470,67.606].
+3899:newrep54.447 [55.171,54.447,54.404];oldrow68.981 [78.566,68.981,68.526].
+Oldrow23.226%/26.693% slower thannewrep in thisdevelopmentcheck; not an exhaustive
+optimum or formalEvaluation claim. Allmetadata/comm/backward/parameterSUM/AdamW
+included; inputload/init and timingbarriers/reduction excluded identically.
+
+Calibration fix is scoped to declared single-document distribution. No highdim
+regression,no measurementfeedback,no repetition tobrushwinner. Formalentropy
+weights and representativeEvaluation remain absent. This calibrationchain stops.

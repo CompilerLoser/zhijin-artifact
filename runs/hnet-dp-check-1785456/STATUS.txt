@@ -1,0 +1,1 @@
+PASS: independent direct documentDP objective/two consecutiveAdamWsteps versusserialon14424/10880completepacks. See ../hnet-dp-bench-1785456/STATUS.txt for formula,scope,errors andseparatebenchmarkprocess. Rawperparametererrors inrankJSON.

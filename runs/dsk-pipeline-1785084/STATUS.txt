@@ -1,0 +1,34 @@
+STATUS: DELIVERED WITH LIMITATION — compiled PP diagnostic + bench-only entry
+Remote root /opt/cfp-workspace/src/cfp_next/experment, 2026-12-10 Beijing.
+Default remains DSK_COMPILE=0 (validated eager). Compiled local mHC is an explicit DIAGNOSTIC option: independent two-step trajectory did NOT pass original logits threshold.
+
+Jobs/versions:
+1785062 FAILED4m50s, source-v3-compiled: compiled PP versus eager serial, rank2 second-step logits maxabs2.84910e-5 failed; other ranks, gradients/updates/routes passed. First cold complete PP fwd/back258.815s; second0.197s. Raw evidence retained.
+1785074 FAILED1m51s, source-v4-compiled-serial-policy: same compiled-mHC full serial reference, independent two-step logits still failed (maxabs3.14713e-5), all parameter gradient/update and route checks passed. First PP interval25.674s using copied private cache. No tolerance/epsilon/route change.
+1785084 COMPLETED1m39s, all ranks DIAGNOSTIC_PASS, source-v5-compiled-state-diagnostic: before SECOND step, copied actual PP stage parameters and Adam exp_avg/exp_avg_sq/step into serial oracle, then ran one same-state fwd/VJP/update diagnostic. Second-step logits maxabs9.53674e-7, loss difference0, gradient maxabs4.88944e-8, update maxabs3.01079e-7. Worst gradient relative1.44069e-4 is near-zero hc_head_fn (norm4.94811e-7, abs4.40359e-12). This supports trajectory rounding/update amplification, not a demonstrated saved-record error. Same-state pass is NOT independent-trajectory pass.
+
+Implementation:
+Only scripts/check_dsk_pipeline.py, dsk_pipeline_training.py, new dsk_pipeline_diagnostic.py, launcher/snapshot helper changed this package. common and P2P unchanged.
+configure_local(True,'none') compiles pure local mHC pre/post with donated_buffer=False. Stage0 retains two distinct variable-shape invocation records (640/1082 real tokens, local row320/541). All graph/correspondence communication stays eager.
+Per rank2 Dynamo/AOT graphs, zero graph breaks; same graph count across changed microbatch sizes, second step and12 measured optimizer steps. Warm-cache compile_inner10.28–11.07s in diagnostic job (nested compiler timers overlap, do not sum).
+CE denominator1718 and KL denominator1722, FP32/dropout0/AdamW1e-4 eps1e-8 and original rtol1e-3 atol2e-5 retained.
+
+No-oracle measurement in1785084:
+Same compiled stage model after diagnostic; reference model/optimizer/validation locals freed, audit off, two warm steps then3 windows x4 FULL optimizer steps, each with2 microbatches.
+Max-rank mean ms/full optimizer step per window193.1121,191.7980,190.8955.
+Stage0 max allocated393,076,224 / reserved499,122,176 bytes.
+Stage1 max allocated1,445,483,520 / reserved2,378,170,368 bytes.
+Window-end allocated constant on each stage:300,911,616 /300,949,504 bytes across all3 windows. Live record maxima2/1, completed records/packets0; one final stage bucket70,217,016 /70,225,740 bytes. Stage bounds9.377/12.206GB unchanged.
+Timing is diagnostic only; no overlap, PP speedup, compiled correctness-trajectory or fair cross-configuration comparison claimed. Original P2P serialization warning retained.
+
+Thin entry (run from remote root; no new framework):
+DSK_SNAPSHOT=$PWD/runs/dsk-pipeline-source-v5-compiled-state-diagnostic DSK_BENCH_ONLY=1 DSK_COMPILE=0 sbatch scripts/check_dsk_pipeline.sbatch
+No serial oracle or routing audit is constructed in bench-only mode; result status BENCH_ONLY, not numerical PASS.
+Necessary switches: DSK_SETTING=complete_640_1082 (only current existing full-document pair); DSK_PLAN=flat|grouped (row query fixed); DSK_COMPILE=0|1; DSK_WARMUP=2; DSK_MEASURE_STEPS=12; DSK_WINDOW_STEPS=4; DSK_OUTPUT=/opt/cfp-workspace/src/cfp_next/experment/runs/<independent-name>.
+For compiled diagnostic timing change DSK_COMPILE=1 (first cold run can use sbatch --time=00:15:00). Default validation stays enabled unless DSK_BENCH_ONLY=1. DSK_SAME_STATE_DIAGNOSTIC=1 is the explicit check-only alignment switch, default0. Standalone bench-only launch was not separately submitted; its shared measurement helper executed12 steps in1785084.
+
+All three jobs execute fixed small snapshots; manifests/runtime/vendor sources retained in runs/dsk-pipeline-source-v{3-compiled,4-compiled-serial-policy,5-compiled-state-diagnostic}/.
+Raw rank files/logs in runs/dsk-pipeline-{1785062,1785074,1785084}/.
+Task/rank-isolated caches: huwf/cache/cfp-next-inputs-20261210/dsk-{1785062,1785074,1785084}; each234,910,416 bytes, total704,731,248 bytes. Retry caches were copied into independent new task roots, not shared writable directories. df62GiB free. No environment/data/weights or whole-root scan.
+Active own job/PID: NONE. Stop here; keep eager default and await coordination rather than further numerical/kernel matrices.
+

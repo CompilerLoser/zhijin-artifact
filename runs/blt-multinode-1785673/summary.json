@@ -1,0 +1,59 @@
+{
+  "world": 8,
+  "status": "PASS",
+  "replay": [
+    {
+      "candidate": "flat-replicated-flat",
+      "aliases": [
+        "full",
+        "flat-only"
+      ],
+      "packs": [
+        {
+          "pack": 0,
+          "median_ms": 45.90214920043945,
+          "windows_ms": [
+            45.664833068847656,
+            45.90214920043945,
+            46.3663444519043
+          ]
+        },
+        {
+          "pack": 1,
+          "median_ms": 47.28022384643555,
+          "windows_ms": [
+            47.28022384643555,
+            47.85875701904297,
+            47.15752410888672
+          ]
+        }
+      ]
+    },
+    {
+      "candidate": "flat-row-flat",
+      "aliases": [],
+      "packs": [
+        {
+          "pack": 0,
+          "median_ms": 53.5749626159668,
+          "windows_ms": [
+            53.5749626159668,
+            53.60104751586914,
+            52.784141540527344
+          ]
+        },
+        {
+          "pack": 1,
+          "median_ms": 54.82098388671875,
+          "windows_ms": [
+            54.42301940917969,
+            55.44321060180664,
+            54.82098388671875
+          ]
+        }
+      ]
+    }
+  ],
+  "cache_growth_bytes": 58011166,
+  "scope": "Two-node singleworld feasibility; no formal strongscaling comparison acrossjobs; manualfixed4fixture"
+}

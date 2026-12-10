@@ -1,0 +1,157 @@
+{
+  "candidate_mode": "full",
+  "configuration": {
+    "name": "blt-research128-global6-fp32-eager-v1",
+    "width": 128,
+    "heads": 4,
+    "local_encoder_layers": 1,
+    "global_layers": 6,
+    "local_decoder_layers": 1,
+    "ffn_multiple_of": 8,
+    "ffn_hidden": 344,
+    "encoder_window": 2,
+    "decoder_window": 2,
+    "local_window": 64,
+    "dropout": 0.0,
+    "dtype": "float32",
+    "adamw_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "norm_eps": 1e-05,
+    "hash_embeddings": false,
+    "cross_k": 1,
+    "scope": "Research width/depth; not published size; explicit patch memberships"
+  },
+  "configuration_sha256": "33bda9cc223cb36f66fddb2c41e06fc6cbe7f406d7a91d4dfca257bbe2ef1ef8",
+  "global_stack_layers": 6,
+  "memory_budget_bytes": 12884901888,
+  "global_memory_envelope_bytes": {
+    "row": 6363500544,
+    "replicated": 6363500544
+  },
+  "organizations": [
+    "flat",
+    "flat"
+  ],
+  "global_strategy": "row",
+  "active_variables": [
+    "x:encoder:flat",
+    "x:global:row",
+    "x:decoder:flat",
+    "z:global_decoder:row:flat"
+  ],
+  "factor_costs": {
+    "x:encoder:flat": 5.565121071413159,
+    "x:encoder:grouped": 5.949285579845309,
+    "x:global:row": 34.68085010536015,
+    "x:global:replicated": 42.0697508379817,
+    "x:decoder:flat": 0.0,
+    "x:decoder:grouped": 0.0,
+    "z:global_decoder:row:flat": 6.167361978441477,
+    "z:global_decoder:row:grouped": 6.504468619823456,
+    "z:global_decoder:replicated:flat": 5.179516971111298,
+    "z:global_decoder:replicated:grouped": 5.5539957247674465,
+    "y:global_patch_replica": 1.7855744808912277
+  },
+  "objective_value": 46.41333315521479,
+  "objective_units": "measured_variable_phase_ms",
+  "executable_plan": {
+    "organizations": [
+      "flat",
+      "flat"
+    ],
+    "global_strategy": "row",
+    "gradient_mode": "bucket"
+  },
+  "relation": "0 <= query_patch-source_patch < 2",
+  "scope": "Three nodes x; global-output/decoder local factors z; actual patch replica materialization y. Encoder exits row. Replicated global -> decoder local source read, row global -> deduplicated source fetch. Actual phase profile on artificial calibration only; common byte halos/head/optimizer omitted constants, not fullstep prediction.",
+  "status": 0,
+  "binding": {
+    "profile_sha256": "cfb3ba3d321f08a9361227af7cb04fee583f1f68cac9e8ff477aefba0ec57e2e",
+    "configuration_sha256": "33bda9cc223cb36f66fddb2c41e06fc6cbe7f406d7a91d4dfca257bbe2ef1ef8",
+    "world": 4,
+    "precision": "float32",
+    "recipe": "blt-global6-eager-row-halo-or-replica-cross-v1-bucket-sum",
+    "profile_job": 1785438
+  },
+  "source_provenance": {
+    "runtime_sha256": "72c8b2adb0494fb2416b43dd1356b9f28161cce0788874f622822ecd6e69ae96"
+  },
+  "shape_domain": {
+    "max_tokens": 4096,
+    "max_doc_tokens": 4096,
+    "max_patches": 1152,
+    "max_docs": 8
+  },
+  "original_profile_memory_envelope_bytes": {
+    "row": 6363500544,
+    "replicated": 6363500544
+  },
+  "memory_scope": "Conservative dense FP32 training estimate, not measured liveness guarantee; no division by world; oracle separate",
+  "enumeration": [
+    {
+      "choice": [
+        "flat",
+        "flat",
+        "row"
+      ],
+      "objective": 46.41333315521479
+    },
+    {
+      "choice": [
+        "flat",
+        "grouped",
+        "row"
+      ],
+      "objective": 46.750439796596766
+    },
+    {
+      "choice": [
+        "flat",
+        "flat",
+        "replicated"
+      ],
+      "objective": 54.599963361397386
+    },
+    {
+      "choice": [
+        "flat",
+        "grouped",
+        "replicated"
+      ],
+      "objective": 54.974442115053535
+    },
+    {
+      "choice": [
+        "grouped",
+        "flat",
+        "row"
+      ],
+      "objective": 46.797497663646936
+    },
+    {
+      "choice": [
+        "grouped",
+        "grouped",
+        "row"
+      ],
+      "objective": 47.134604305028915
+    },
+    {
+      "choice": [
+        "grouped",
+        "flat",
+        "replicated"
+      ],
+      "objective": 54.984127869829535
+    },
+    {
+      "choice": [
+        "grouped",
+        "grouped",
+        "replicated"
+      ],
+      "objective": 55.358606623485684
+    }
+  ],
+  "enumeration_check": "PASS"
+}

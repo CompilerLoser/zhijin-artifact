@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "framework": "independent existing JAX V4",
+  "dtype": "float32",
+  "configuration": {
+    "vocab_size": 128,
+    "width": 32,
+    "ratios": [
+      0,
+      0,
+      4,
+      128
+    ],
+    "heads": 4,
+    "head_dim": 16,
+    "query_rank": 16,
+    "index_heads": 4,
+    "index_dim": 8,
+    "rope_dim": 8,
+    "output_groups": 2,
+    "output_rank": 16,
+    "window": 8,
+    "top_k": 2,
+    "expert_width": 64,
+    "experts": 256,
+    "active_experts": 6,
+    "hash_layers": 3,
+    "hash_seed": 917031,
+    "hash_table_path": null,
+    "route_scale": 1.5,
+    "swiglu_limit": 10.0,
+    "hc_mult": 4,
+    "hc_sinkhorn_iters": 20,
+    "hc_eps": 1e-06,
+    "norm_eps": 1e-06,
+    "rope_theta": 10000,
+    "compress_rope_theta": 160000,
+    "original_seq_len": 65536,
+    "rope_factor": 16,
+    "beta_fast": 32,
+    "beta_slow": 1,
+    "compute_dtype": "float32"
+  },
+  "document_lengths": [
+    63,
+    64,
+    73,
+    57
+  ],
+  "trainable_parameter_leaves": 33,
+  "source_sha256": {
+    "src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_port_reference.py": "34877a82967cc791f71cf22a413f1c586a1077a4000d3b8377c262666165b315",
+    "src/cfp_next/prototype/experiments/layer_bench_20261028/deepseek_layer_spec.py": "62a6f1e36790126590319a9125424845ad04ea0229a63a3b8d25dd4c6ca1ceba",
+    "src/cfp_next/prototype/engines/deepseek/src/aircraft/workloads/v4.py": "f2de6f355f00e42d11fdbf3417c38efab76b9b98a32f5462c25cc6860578c21e"
+  },
+  "archive_sha256": "74f245b8f1e8f062e43e5b8c5b8fe055db9c433d1a6ec34d1ff03eb4aa657407",
+  "wall_seconds": 12.095226656645536,
+  "role": "small full-layer port diagnostic"
+}

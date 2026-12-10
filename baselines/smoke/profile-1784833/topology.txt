@@ -1,0 +1,31 @@
+	[4mGPU0	GPU1	GPU2	GPU3	NIC0	NIC1	NIC2	NIC3	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	PHB	SYS	SYS	SYS	SYS	SYS	SYS	0-7	0-3		N/A
+GPU1	PHB	 X 	SYS	SYS	SYS	SYS	SYS	SYS	0-7	0-3		N/A
+GPU2	SYS	SYS	 X 	PHB	SYS	SYS	SYS	SYS	0-7	0-3		N/A
+GPU3	SYS	SYS	PHB	 X 	SYS	SYS	SYS	SYS	0-7	0-3		N/A
+NIC0	SYS	SYS	SYS	SYS	 X 	PIX	SYS	SYS				
+NIC1	SYS	SYS	SYS	SYS	PIX	 X 	SYS	SYS				
+NIC2	SYS	SYS	SYS	SYS	SYS	SYS	 X 	PIX				
+NIC3	SYS	SYS	SYS	SYS	SYS	SYS	PIX	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+  NIC2: mlx5_2
+  NIC3: mlx5_3
+
+
+observed 4MiB allreduce bus GB/s=6.34004412996908; seconds=0.0009923363104462624
+NCCLTopoConfig(arch=<GpuArch.AMPERE: 0>, num_nodes=1, gpus_per_node=4, bw_intra=6.34004412996908, bw_inter=0.0, num_channels=None, has_nvswitch=False, has_collnet=False, net_latency=0.0)
+LIMIT: API still hardcodes NVLink intra latency; bandwidth is one observed point, not calibrated PCIe model.

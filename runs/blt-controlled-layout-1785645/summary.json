@@ -1,0 +1,368 @@
+{
+  "layouts": [
+    {
+      "layout": "short_to_long",
+      "strategies": {
+        "flat": {
+          "median_ms": 49.76647186279297,
+          "windows_ms": [
+            49.88909149169922,
+            49.76647186279297,
+            49.444515228271484
+          ]
+        },
+        "grouped": {
+          "median_ms": 49.55706787109375,
+          "windows_ms": [
+            49.7794189453125,
+            49.493385314941406,
+            49.55706787109375
+          ]
+        }
+      }
+    },
+    {
+      "layout": "long_to_short",
+      "strategies": {
+        "flat": {
+          "median_ms": 48.962646484375,
+          "windows_ms": [
+            48.962646484375,
+            49.1103401184082,
+            48.841514587402344
+          ]
+        },
+        "grouped": {
+          "median_ms": 49.4945068359375,
+          "windows_ms": [
+            51.493919372558594,
+            49.0247802734375,
+            49.4945068359375
+          ]
+        }
+      }
+    }
+  ],
+  "cpu_access": {
+    "short_to_long": {
+      "flat": {
+        "population": [
+          230,
+          230,
+          230,
+          229
+        ],
+        "source_remote_rows": [
+          0,
+          231,
+          1377,
+          692
+        ],
+        "source_remote_total": 2300,
+        "query_regroup_rows": 0,
+        "output_row_conversion_rows": 0,
+        "unique_source_rows": [
+          230,
+          231,
+          1610,
+          1609
+        ],
+        "source_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            231,
+            0,
+            0,
+            0
+          ],
+          [
+            459,
+            918,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            692,
+            0
+          ]
+        ],
+        "exit_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "application_forward_source_bytes": 1177600,
+        "application_forward_exit_bytes": 0,
+        "counts_bytes_per_rank": 48,
+        "ids_bytes_total": 18400
+      },
+      "grouped": {
+        "population": [
+          525,
+          131,
+          131,
+          132
+        ],
+        "source_remote_rows": [
+          0,
+          11,
+          12,
+          13
+        ],
+        "source_remote_total": 36,
+        "query_regroup_rows": 0,
+        "output_row_conversion_rows": 523,
+        "unique_source_rows": [
+          914,
+          924,
+          924,
+          930
+        ],
+        "source_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            12,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            13,
+            0
+          ]
+        ],
+        "exit_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            230,
+            0,
+            0,
+            0
+          ],
+          [
+            65,
+            131,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            97,
+            0
+          ]
+        ],
+        "application_forward_source_bytes": 18432,
+        "application_forward_exit_bytes": 267776,
+        "counts_bytes_per_rank": 48,
+        "ids_bytes_total": 4472
+      }
+    },
+    "long_to_short": {
+      "flat": {
+        "population": [
+          230,
+          230,
+          230,
+          229
+        ],
+        "source_remote_rows": [
+          686,
+          1377,
+          236,
+          0
+        ],
+        "source_remote_total": 2299,
+        "query_regroup_rows": 0,
+        "output_row_conversion_rows": 0,
+        "unique_source_rows": [
+          1604,
+          1616,
+          236,
+          229
+        ],
+        "source_send_counts": [
+          [
+            0,
+            686,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            918,
+            459
+          ],
+          [
+            0,
+            0,
+            0,
+            236
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "exit_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "application_forward_source_bytes": 1177088,
+        "application_forward_exit_bytes": 0,
+        "counts_bytes_per_rank": 48,
+        "ids_bytes_total": 18392
+      },
+      "grouped": {
+        "population": [
+          132,
+          131,
+          131,
+          525
+        ],
+        "source_remote_rows": [
+          0,
+          7,
+          8,
+          9
+        ],
+        "source_remote_total": 24,
+        "query_regroup_rows": 0,
+        "output_row_conversion_rows": 525,
+        "unique_source_rows": [
+          918,
+          924,
+          924,
+          926
+        ],
+        "source_send_counts": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            9,
+            0
+          ]
+        ],
+        "exit_send_counts": [
+          [
+            0,
+            98,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            131,
+            66
+          ],
+          [
+            0,
+            0,
+            0,
+            230
+          ],
+          [
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "application_forward_source_bytes": 12288,
+        "application_forward_exit_bytes": 268800,
+        "counts_bytes_per_rank": 48,
+        "ids_bytes_total": 4392
+      }
+    }
+  }
+}

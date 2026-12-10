@@ -1,0 +1,41 @@
+STATUS: COMPLETE — H-Net whole-LM block-level planning, 2026-12-10 Beijing
+Remote root: /opt/cfp-workspace/src/cfp_next/experment
+
+Implemented paths:
+models/hnet_block.py: fixed encoder/core/decoder driver with independent document/replicated choices; same row-byte input and row-logit output. Whole documents reset official Mamba convolution/SSM, causal latent RoPE/attention and official IEEE EMA. Same layout reuses local payload; replicated->document locally selects and backward scatters; document->replicated explicitly fetches rows with indexed SUM adjoint; document decoder exits to row via paired fetch. Replicated entry bytes also supply CE targets without a second fetch. Local VJPs and global aux/CE normalization; one final 21,132-element FP32 SUM bucket. Empty owners remain protocol participants.
+cfp/hnet_block_analysis.py: extends trusted operator semantic adapter across embedding and both Mamba prefix blocks. Propagates document identity, verifies reset-sensitive accesses, derives document eligibility for all three blocks. Actual members/selection counts remain runtime values.
+cfp/hnet_block_planner.py: 20 binary variables = 6 node x + 8 adjacent-pair z + 6 shared/boundary/common y. MILP selects blocks jointly; eight whole assignments are ONLY post-solve CPU oracle. Shared entry byte replica consumed by encoder/CE targets; identity/reset owner metadata computed once for all blocks. Conservative full-LM memory constraint is included. No nested search with old two-node core planner, whose existing entry remains unchanged.
+scripts/hnet_block_calibrate.py: independent actual forward+VJP node costs, actual conversion+adjoint costs, entry/targets, exit, metadata, local head/CE, true parameter bucket and AdamW. Uses calibration_4096 [2524,190] and calibration_2048 [1987] after actual initialized byte embedding/Mamba encoder/Router. No whole-LM timing in candidate coefficients and no preselected manual winner.
+scripts/check_hnet_block.py: mixed conversion checks, automatic two-heldout-batch training, and short full-step same-kernel comparison.
+
+Versions:
+- runs/hnet-versions/whole-lm-block-4/: pre-submit manifest and small sources used by GPU job 1785028. These execution dependencies remained unchanged during the job.
+- runs/hnet-versions/whole-lm-block-derived/: final source including explicit identity propagation and candidate gating. This small CPU analysis integration occurred AFTER GPU completion. CPU replay of SAME request returned exactly the same selected assignments, coefficients and estimate; saved plan-derived.json. No additional GPU test was needed: runtime and numeric kernels did not change. Original plan.json and raw job evidence are retained unchanged.
+Reproduction command (actual run):
+CFP_HNET_SNAPSHOT=runs/hnet-versions/whole-lm-block-4 CFP_HNET_COMPILE=1 CFP_ENTRY=scripts/check_hnet_block.py sbatch --time=00:08:00 scripts/check_hnet_lm_multi.sbatch
+CPU final analysis replay:
+/opt/cfp-workspace/envs/cfp-reference/bin/python -m cfp.hnet_block_planner runs/hnet-block-1785028/request.json runs/hnet-block-1785028/plan-derived.json
+
+GPU job 1785028 COMPLETED PASS, 4 GPU, 108 seconds. No other own GPU job submitted this package.
+- Two mixed assignments D/R/D and R/D/R verify both conversion directions on both distinct edges, including empty document owners.
+- Automatic plan D/D/D trains consecutively on heldout measurement_2048 [1396] then measurement_4096 [3669], persistent AdamW; local selected counts on owning rank change 696 -> 1976.
+- Full row logits, global CE+aux loss, encoded-input adjoint (check-only global aggregation), all parameter gradients and all AdamW updates match serial same-math eager-latent reference. Current tolerance unchanged (rtol5e-4, atol2e-5).
+- Max gradient relative-L2: D/R/D 1.0995e-6, R/D/R 8.4412e-7, auto 2.03316e-5 (decoder.mixer.D, max absolute error 3.43425e-9). Max encoded-input relative-L2 6.18813e-7. No tolerance relaxation.
+- Same compiled latent/official IEEE scan/Mamba policy on auto and all baselines. One latent graph per rank, no graph breaks, no additional graphs across variable inputs/compared paths. Single bucket 84,528 bytes per full training step.
+
+Planning/measurement distinction:
+Calibration 73.3008s including compiler/warmup/solver. Estimated calibration whole-step costs: DDD 35.9568ms; DDR 39.2844; DRD 39.2706; DRR 41.1173; RDD 41.1573; RDR 44.4849; RRD 43.0094; RRR 44.8560. These empirical averages over small calibration inputs are NOT predictions fitted to the heldout full-step times and carry no ranking/extrapolation guarantee.
+Heldout measurement_4096 is the unchanged default SINGLE complete 3669-byte document. Warm one step then 3 windows x 2 complete fwd/back/metadata/communication/bucket/AdamW steps, max-rank timing:
+auto DDD: [31.2907,31.3887,31.3994] ms, median31.3887
+manual whole-document oracle: [30.9913,31.0216,31.0037], median31.0037
+original replicated outer + replicated old core: [38.3125,38.3367,73.9782], median38.3367
+Keep the original-outer outlier. Auto and manual document are equivalent compute ownership with different fixed drivers; do not overinterpret their ~0.4ms difference or claim formal speedup from this short sample. Final losses auto/manual document 5.728057861, old replica 5.728058815. Independent gradient checks, not loss agreement, establish correctness.
+Peak allocated max across ranks, training only: auto43,391,488 bytes; manual42,715,136; old replica48,484,352. Full tiny LM max4096 conservative bound 2,806,496,544 bytes includes parameters/optimizer, two Mamba stages, latent scores, logits, transports and 2GiB reserve. Not a general LM memory guarantee.
+
+Raw evidence: runs/hnet-block-1785028/{request,plan,plan-derived,result,check-rank0..3,bench-rank0..3}.json.
+Log: /opt/cfp-workspace/logs/cfp-hnet-1785028.log.
+Storage checked before run: shared63GiB free; scoped H-Net caches Inductor22MiB, official Triton2.5GiB. No root du, new environments, data, weights, or activation dumps. No shared runtime/DSK/BLT/baseline/paper/workload changes.
+
+Current active own job/PID: NONE. Job1785028 terminal COMPLETED; scoped cache check finished.
+Next: this restricted whole-LM automatic path is now runnable. A separately labeled multi-complete-document pack could diagnose document imbalance, if needed for the experiment; default input unchanged and no winner search performed. Wider formal settings or nested core-layout search remain future scope. Do not repeat 8-card checks or kernel tuning merely for closure.
+

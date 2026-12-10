@@ -1,0 +1,1 @@
+FAILED import before profile/model training: missing frozen cfp.dsk_projected_analysis dependency. Add analysis.py and dsk_projected_analysis.py, CPU import preflight, one bounded snapshot repair; original source/log retained. No new8K numeric/performance evidence from this job.

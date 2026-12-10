@@ -1,0 +1,3877 @@
+{
+  "source": "/opt/cfp-project/experment/baselines/smoke/fig4_compression/projected/result-1785058/checks.json",
+  "source_sha256": "48831aa427dc157c8eeed0c192e2754b60b94529090d4d67f4bdb0f46619e8b9",
+  "job": 1785058,
+  "width": 128,
+  "dim": 32,
+  "n": 3896,
+  "valid_kv": 973,
+  "boundary": "raw source row shard -> KV row shard",
+  "nccl_wire_bytes": null,
+  "events": [
+    {
+      "strategy": "replicate",
+      "rank": 0,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 0,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        3896
+      ],
+      "output_shape": [
+        3896
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 3896,
+      "logical_operand_bytes": 31168,
+      "logical_remote_elements": 2922,
+      "logical_remote_bytes": 23376,
+      "self_copy_bytes": 7792,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 0,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 0,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 0,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 1,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 1,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        3896
+      ],
+      "output_shape": [
+        3896
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 3896,
+      "logical_operand_bytes": 31168,
+      "logical_remote_elements": 2922,
+      "logical_remote_bytes": 23376,
+      "self_copy_bytes": 7792,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 1,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 1,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 1,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 2,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 2,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        3896
+      ],
+      "output_shape": [
+        3896
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 3896,
+      "logical_operand_bytes": 31168,
+      "logical_remote_elements": 2922,
+      "logical_remote_bytes": 23376,
+      "self_copy_bytes": 7792,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 2,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 2,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 2,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 3,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 3,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        3896
+      ],
+      "output_shape": [
+        3896
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 3896,
+      "logical_operand_bytes": 31168,
+      "logical_remote_elements": 2922,
+      "logical_remote_bytes": 23376,
+      "self_copy_bytes": 7792,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 3,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 3,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        128
+      ],
+      "output_shape": [
+        3896,
+        128
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 498688,
+      "logical_operand_bytes": 1994752,
+      "logical_remote_elements": 374016,
+      "logical_remote_bytes": 1496064,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "replicate",
+      "rank": 3,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "projected_feature/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "projected_feature/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "norm/stat",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "feature/output",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        8
+      ],
+      "output_shape": [
+        972,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "logical_operand_elements": 7784,
+      "logical_operand_bytes": 31136,
+      "logical_remote_elements": 5840,
+      "logical_remote_bytes": 23360,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "feature/output_inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        972,
+        8
+      ],
+      "output_shape": [
+        973,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 5832,
+      "logical_remote_bytes": 23328,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "norm/stat_inverse",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "projected_feature/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 0,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "projected_feature/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "projected_feature/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "norm/stat",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "feature/output",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        8
+      ],
+      "output_shape": [
+        972,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "logical_operand_elements": 7784,
+      "logical_operand_bytes": 31136,
+      "logical_remote_elements": 5840,
+      "logical_remote_bytes": 23360,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "feature/output_inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        972,
+        8
+      ],
+      "output_shape": [
+        973,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 5832,
+      "logical_remote_bytes": 23328,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "norm/stat_inverse",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "projected_feature/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 1,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "projected_feature/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "projected_feature/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "norm/stat",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "feature/output",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        8
+      ],
+      "output_shape": [
+        972,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "logical_operand_elements": 7784,
+      "logical_operand_bytes": 31136,
+      "logical_remote_elements": 5840,
+      "logical_remote_bytes": 23360,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "feature/output_inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        972,
+        8
+      ],
+      "output_shape": [
+        973,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        243
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 5832,
+      "logical_remote_bytes": 23328,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "norm/stat_inverse",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "projected_feature/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 2,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "projected_feature/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "projected_feature/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "norm/stat",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "feature/output",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        8
+      ],
+      "output_shape": [
+        976,
+        8
+      ],
+      "input_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "output_splits": [
+        244,
+        244,
+        244,
+        244
+      ],
+      "logical_operand_elements": 7784,
+      "logical_operand_bytes": 31136,
+      "logical_remote_elements": 5832,
+      "logical_remote_bytes": 23328,
+      "self_copy_bytes": 7808,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "feature/output_inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        976,
+        8
+      ],
+      "output_shape": [
+        973,
+        8
+      ],
+      "input_splits": [
+        244,
+        244,
+        244,
+        244
+      ],
+      "output_splits": [
+        243,
+        243,
+        243,
+        244
+      ],
+      "logical_operand_elements": 7808,
+      "logical_operand_bytes": 31232,
+      "logical_remote_elements": 5856,
+      "logical_remote_bytes": 23424,
+      "self_copy_bytes": 7808,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "norm/stat_inverse",
+      "category": "feature_rms_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        973,
+        1
+      ],
+      "output_shape": [
+        973,
+        1
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 973,
+      "logical_operand_bytes": 3892,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "projected_feature/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        3896,
+        32
+      ],
+      "output_shape": [
+        3896,
+        32
+      ],
+      "input_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "output_splits": [
+        974,
+        974,
+        974,
+        974
+      ],
+      "logical_operand_elements": 124672,
+      "logical_operand_bytes": 498688,
+      "logical_remote_elements": 93504,
+      "logical_remote_bytes": 374016,
+      "self_copy_bytes": 124672,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "feature",
+      "rank": 3,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 0,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 0,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        972
+      ],
+      "output_shape": [
+        978
+      ],
+      "input_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "logical_operand_elements": 972,
+      "logical_operand_bytes": 7776,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 0,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        978,
+        128
+      ],
+      "output_shape": [
+        972,
+        128
+      ],
+      "input_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "logical_operand_elements": 125184,
+      "logical_operand_bytes": 500736,
+      "logical_remote_elements": 768,
+      "logical_remote_bytes": 3072,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 0,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        972,
+        128
+      ],
+      "output_shape": [
+        978,
+        128
+      ],
+      "input_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "logical_operand_elements": 124416,
+      "logical_operand_bytes": 497664,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 0,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 1,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 1,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        976
+      ],
+      "output_shape": [
+        978
+      ],
+      "input_splits": [
+        6,
+        970,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        970,
+        8,
+        0
+      ],
+      "logical_operand_elements": 976,
+      "logical_operand_bytes": 7808,
+      "logical_remote_elements": 6,
+      "logical_remote_bytes": 48,
+      "self_copy_bytes": 7760,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 1,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        978,
+        128
+      ],
+      "output_shape": [
+        976,
+        128
+      ],
+      "input_splits": [
+        0,
+        970,
+        8,
+        0
+      ],
+      "output_splits": [
+        6,
+        970,
+        0,
+        0
+      ],
+      "logical_operand_elements": 125184,
+      "logical_operand_bytes": 500736,
+      "logical_remote_elements": 1024,
+      "logical_remote_bytes": 4096,
+      "self_copy_bytes": 496640,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 1,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        976,
+        128
+      ],
+      "output_shape": [
+        978,
+        128
+      ],
+      "input_splits": [
+        6,
+        970,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        970,
+        8,
+        0
+      ],
+      "logical_operand_elements": 124928,
+      "logical_operand_bytes": 499712,
+      "logical_remote_elements": 768,
+      "logical_remote_bytes": 3072,
+      "self_copy_bytes": 496640,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 1,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 2,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 2,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        976
+      ],
+      "output_shape": [
+        977
+      ],
+      "input_splits": [
+        0,
+        8,
+        968,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        968,
+        9
+      ],
+      "logical_operand_elements": 976,
+      "logical_operand_bytes": 7808,
+      "logical_remote_elements": 8,
+      "logical_remote_bytes": 64,
+      "self_copy_bytes": 7744,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 2,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        977,
+        128
+      ],
+      "output_shape": [
+        976,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        968,
+        9
+      ],
+      "output_splits": [
+        0,
+        8,
+        968,
+        0
+      ],
+      "logical_operand_elements": 125056,
+      "logical_operand_bytes": 500224,
+      "logical_remote_elements": 1152,
+      "logical_remote_bytes": 4608,
+      "self_copy_bytes": 495616,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 2,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        976,
+        128
+      ],
+      "output_shape": [
+        977,
+        128
+      ],
+      "input_splits": [
+        0,
+        8,
+        968,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        968,
+        9
+      ],
+      "logical_operand_elements": 124928,
+      "logical_operand_bytes": 499712,
+      "logical_remote_elements": 1024,
+      "logical_remote_bytes": 4096,
+      "self_copy_bytes": 495616,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 2,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 3,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 3,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        980
+      ],
+      "output_shape": [
+        971
+      ],
+      "input_splits": [
+        0,
+        0,
+        9,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "logical_operand_elements": 980,
+      "logical_operand_bytes": 7840,
+      "logical_remote_elements": 9,
+      "logical_remote_bytes": 72,
+      "self_copy_bytes": 7768,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 3,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        971,
+        128
+      ],
+      "output_shape": [
+        980,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        9,
+        971
+      ],
+      "logical_operand_elements": 124288,
+      "logical_operand_bytes": 497152,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 497152,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 3,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        980,
+        128
+      ],
+      "output_shape": [
+        971,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        9,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "logical_operand_elements": 125440,
+      "logical_operand_bytes": 501760,
+      "logical_remote_elements": 1152,
+      "logical_remote_bytes": 4608,
+      "self_copy_bytes": 497152,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "flat",
+      "rank": 3,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        972
+      ],
+      "output_shape": [
+        978
+      ],
+      "input_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "logical_operand_elements": 972,
+      "logical_operand_bytes": 7776,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        978,
+        128
+      ],
+      "output_shape": [
+        972,
+        128
+      ],
+      "input_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "logical_operand_elements": 125184,
+      "logical_operand_bytes": 500736,
+      "logical_remote_elements": 768,
+      "logical_remote_bytes": 3072,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "output/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "output/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        243
+      ],
+      "output_shape": [
+        243
+      ],
+      "input_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "logical_operand_elements": 243,
+      "logical_operand_bytes": 1944,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 1944,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "output/payload",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "output/inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        243,
+        0,
+        0,
+        0
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        972,
+        128
+      ],
+      "output_shape": [
+        978,
+        128
+      ],
+      "input_splits": [
+        972,
+        0,
+        0,
+        0
+      ],
+      "output_splits": [
+        972,
+        6,
+        0,
+        0
+      ],
+      "logical_operand_elements": 124416,
+      "logical_operand_bytes": 497664,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 0,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        980
+      ],
+      "output_shape": [
+        978
+      ],
+      "input_splits": [
+        6,
+        974,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        974,
+        4,
+        0
+      ],
+      "logical_operand_elements": 980,
+      "logical_operand_bytes": 7840,
+      "logical_remote_elements": 6,
+      "logical_remote_bytes": 48,
+      "self_copy_bytes": 7792,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        978,
+        128
+      ],
+      "output_shape": [
+        980,
+        128
+      ],
+      "input_splits": [
+        0,
+        974,
+        4,
+        0
+      ],
+      "output_splits": [
+        6,
+        974,
+        0,
+        0
+      ],
+      "logical_operand_elements": 125184,
+      "logical_operand_bytes": 500736,
+      "logical_remote_elements": 512,
+      "logical_remote_bytes": 2048,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "output/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "output/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        243
+      ],
+      "output_shape": [
+        244
+      ],
+      "input_splits": [
+        0,
+        243,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        243,
+        1,
+        0
+      ],
+      "logical_operand_elements": 243,
+      "logical_operand_bytes": 1944,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 1944,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "output/payload",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        244,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        0,
+        243,
+        1,
+        0
+      ],
+      "output_splits": [
+        0,
+        243,
+        0,
+        0
+      ],
+      "logical_operand_elements": 7808,
+      "logical_operand_bytes": 31232,
+      "logical_remote_elements": 32,
+      "logical_remote_bytes": 128,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "output/inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        244,
+        32
+      ],
+      "input_splits": [
+        0,
+        243,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        243,
+        1,
+        0
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        980,
+        128
+      ],
+      "output_shape": [
+        978,
+        128
+      ],
+      "input_splits": [
+        6,
+        974,
+        0,
+        0
+      ],
+      "output_splits": [
+        0,
+        974,
+        4,
+        0
+      ],
+      "logical_operand_elements": 125440,
+      "logical_operand_bytes": 501760,
+      "logical_remote_elements": 768,
+      "logical_remote_bytes": 3072,
+      "self_copy_bytes": 498688,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 1,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        976
+      ],
+      "output_shape": [
+        977
+      ],
+      "input_splits": [
+        0,
+        4,
+        972,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        972,
+        5
+      ],
+      "logical_operand_elements": 976,
+      "logical_operand_bytes": 7808,
+      "logical_remote_elements": 4,
+      "logical_remote_bytes": 32,
+      "self_copy_bytes": 7776,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        977,
+        128
+      ],
+      "output_shape": [
+        976,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        972,
+        5
+      ],
+      "output_splits": [
+        0,
+        4,
+        972,
+        0
+      ],
+      "logical_operand_elements": 125056,
+      "logical_operand_bytes": 500224,
+      "logical_remote_elements": 640,
+      "logical_remote_bytes": 2560,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "output/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "output/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        243
+      ],
+      "output_shape": [
+        243
+      ],
+      "input_splits": [
+        0,
+        1,
+        242,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        242,
+        1
+      ],
+      "logical_operand_elements": 243,
+      "logical_operand_bytes": 1944,
+      "logical_remote_elements": 1,
+      "logical_remote_bytes": 8,
+      "self_copy_bytes": 1936,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "output/payload",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        0,
+        0,
+        242,
+        1
+      ],
+      "output_splits": [
+        0,
+        1,
+        242,
+        0
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 32,
+      "logical_remote_bytes": 128,
+      "self_copy_bytes": 30976,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "output/inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        0,
+        1,
+        242,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        242,
+        1
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 32,
+      "logical_remote_bytes": 128,
+      "self_copy_bytes": 30976,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        976,
+        128
+      ],
+      "output_shape": [
+        977,
+        128
+      ],
+      "input_splits": [
+        0,
+        4,
+        972,
+        0
+      ],
+      "output_splits": [
+        0,
+        0,
+        972,
+        5
+      ],
+      "logical_operand_elements": 124928,
+      "logical_operand_bytes": 499712,
+      "logical_remote_elements": 512,
+      "logical_remote_bytes": 2048,
+      "self_copy_bytes": 497664,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 2,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "projected_source/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "projected_source/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        976
+      ],
+      "output_shape": [
+        971
+      ],
+      "input_splits": [
+        0,
+        0,
+        5,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "logical_operand_elements": 976,
+      "logical_operand_bytes": 7808,
+      "logical_remote_elements": 5,
+      "logical_remote_bytes": 40,
+      "self_copy_bytes": 7768,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "projected_source/payload",
+      "category": "source_projected_value",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        971,
+        128
+      ],
+      "output_shape": [
+        976,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        5,
+        971
+      ],
+      "logical_operand_elements": 124288,
+      "logical_operand_bytes": 497152,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 497152,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "output/counts",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        4
+      ],
+      "output_shape": [
+        4
+      ],
+      "input_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "output_splits": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "logical_operand_elements": 4,
+      "logical_operand_bytes": 32,
+      "logical_remote_elements": 3,
+      "logical_remote_bytes": 24,
+      "self_copy_bytes": 8,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "output/ids",
+      "category": "metadata",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "int64",
+      "input_shape": [
+        244
+      ],
+      "output_shape": [
+        243
+      ],
+      "input_splits": [
+        0,
+        0,
+        1,
+        243
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        243
+      ],
+      "logical_operand_elements": 244,
+      "logical_operand_bytes": 1952,
+      "logical_remote_elements": 1,
+      "logical_remote_bytes": 8,
+      "self_copy_bytes": 1944,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "output/payload",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        243,
+        32
+      ],
+      "output_shape": [
+        244,
+        32
+      ],
+      "input_splits": [
+        0,
+        0,
+        0,
+        243
+      ],
+      "output_splits": [
+        0,
+        0,
+        1,
+        243
+      ],
+      "logical_operand_elements": 7776,
+      "logical_operand_bytes": 31104,
+      "logical_remote_elements": 0,
+      "logical_remote_bytes": 0,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "output/inverse",
+      "category": "output_conversion",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        244,
+        32
+      ],
+      "output_shape": [
+        243,
+        32
+      ],
+      "input_splits": [
+        0,
+        0,
+        1,
+        243
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        243
+      ],
+      "logical_operand_elements": 7808,
+      "logical_operand_bytes": 31232,
+      "logical_remote_elements": 32,
+      "logical_remote_bytes": 128,
+      "self_copy_bytes": 31104,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "projected_source/inverse",
+      "category": "source_projection_adjoint",
+      "api": "all_to_all_single",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        976,
+        128
+      ],
+      "output_shape": [
+        971,
+        128
+      ],
+      "input_splits": [
+        0,
+        0,
+        5,
+        971
+      ],
+      "output_splits": [
+        0,
+        0,
+        0,
+        971
+      ],
+      "logical_operand_elements": 124928,
+      "logical_operand_bytes": 499712,
+      "logical_remote_elements": 640,
+      "logical_remote_bytes": 2560,
+      "self_copy_bytes": 497152,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    },
+    {
+      "strategy": "segment",
+      "rank": 3,
+      "event": "parameter/SUM",
+      "category": "parameter_sum",
+      "api": "all_reduce_SUM",
+      "call_count": 1,
+      "dtype": "float32",
+      "input_shape": [
+        16672
+      ],
+      "output_shape": [
+        16672
+      ],
+      "input_splits": null,
+      "output_splits": null,
+      "logical_operand_elements": 16672,
+      "logical_operand_bytes": 66688,
+      "logical_remote_elements": null,
+      "logical_remote_bytes": null,
+      "self_copy_bytes": null,
+      "nccl_wire_bytes": null,
+      "evidence": "1785058 recorded event/bytes/splits; dtype+shape reconstructed from frozen source; recv splits peer-transpose"
+    }
+  ],
+  "summaries": [
+    {
+      "strategy": "replicate",
+      "calls_per_rank": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5
+      },
+      "calls_all_ranks": 20,
+      "application_global_collectives": 5,
+      "work_per_rank": [
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 32,
+          "output_rows": 244
+        }
+      ],
+      "categories": {
+        "metadata": {
+          "calls": 8,
+          "logical_operand_bytes": 124800,
+          "logical_remote_bytes": 93600,
+          "self_copy_bytes": 31200
+        },
+        "parameter_sum": {
+          "calls": 4,
+          "logical_operand_bytes": 266752,
+          "logical_remote_bytes": null,
+          "self_copy_bytes": null
+        },
+        "source_projected_value": {
+          "calls": 4,
+          "logical_operand_bytes": 7979008,
+          "logical_remote_bytes": 5984256,
+          "self_copy_bytes": 1994752
+        },
+        "source_projection_adjoint": {
+          "calls": 4,
+          "logical_operand_bytes": 7979008,
+          "logical_remote_bytes": 5984256,
+          "self_copy_bytes": 1994752
+        }
+      }
+    },
+    {
+      "strategy": "feature",
+      "calls_per_rank": {
+        "0": 8,
+        "1": 8,
+        "2": 8,
+        "3": 8
+      },
+      "calls_all_ranks": 32,
+      "application_global_collectives": 8,
+      "work_per_rank": [
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 3896,
+          "blocks": 973,
+          "feature_columns": 8,
+          "output_rows": 244
+        }
+      ],
+      "categories": {
+        "feature_rms_sum": {
+          "calls": 8,
+          "logical_operand_bytes": 31136,
+          "logical_remote_bytes": null,
+          "self_copy_bytes": null
+        },
+        "metadata": {
+          "calls": 4,
+          "logical_operand_bytes": 128,
+          "logical_remote_bytes": 96,
+          "self_copy_bytes": 32
+        },
+        "output_conversion": {
+          "calls": 8,
+          "logical_operand_bytes": 249088,
+          "logical_remote_bytes": 186816,
+          "self_copy_bytes": 62272
+        },
+        "parameter_sum": {
+          "calls": 4,
+          "logical_operand_bytes": 266752,
+          "logical_remote_bytes": null,
+          "self_copy_bytes": null
+        },
+        "source_projected_value": {
+          "calls": 4,
+          "logical_operand_bytes": 1994752,
+          "logical_remote_bytes": 1496064,
+          "self_copy_bytes": 498688
+        },
+        "source_projection_adjoint": {
+          "calls": 4,
+          "logical_operand_bytes": 1994752,
+          "logical_remote_bytes": 1496064,
+          "self_copy_bytes": 498688
+        }
+      }
+    },
+    {
+      "strategy": "flat",
+      "calls_per_rank": {
+        "0": 5,
+        "1": 5,
+        "2": 5,
+        "3": 5
+      },
+      "calls_all_ranks": 20,
+      "application_global_collectives": 5,
+      "work_per_rank": [
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 980,
+          "blocks": 244,
+          "feature_columns": 32,
+          "output_rows": 244
+        }
+      ],
+      "categories": {
+        "metadata": {
+          "calls": 8,
+          "logical_operand_bytes": 31360,
+          "logical_remote_bytes": 280,
+          "self_copy_bytes": 31080
+        },
+        "parameter_sum": {
+          "calls": 4,
+          "logical_operand_bytes": 266752,
+          "logical_remote_bytes": null,
+          "self_copy_bytes": null
+        },
+        "source_projected_value": {
+          "calls": 4,
+          "logical_operand_bytes": 1998848,
+          "logical_remote_bytes": 11776,
+          "self_copy_bytes": 1987072
+        },
+        "source_projection_adjoint": {
+          "calls": 4,
+          "logical_operand_bytes": 1998848,
+          "logical_remote_bytes": 11776,
+          "self_copy_bytes": 1987072
+        }
+      }
+    },
+    {
+      "strategy": "segment",
+      "calls_per_rank": {
+        "0": 9,
+        "1": 9,
+        "2": 9,
+        "3": 9
+      },
+      "calls_all_ranks": 36,
+      "application_global_collectives": 9,
+      "work_per_rank": [
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 972,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 980,
+          "blocks": 244,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 243
+        },
+        {
+          "source_rows": 974,
+          "projected_rows": 974,
+          "projection_columns": 128,
+          "requested_rows": 976,
+          "blocks": 243,
+          "feature_columns": 32,
+          "output_rows": 244
+        }
+      ],
+      "categories": {
+        "metadata": {
+          "calls": 16,
+          "logical_operand_bytes": 39272,
+          "logical_remote_bytes": 328,
+          "self_copy_bytes": 38944
+        },
+        "output_conversion": {
+          "calls": 8,
+          "logical_operand_bytes": 249088,
+          "logical_remote_bytes": 512,
+          "self_copy_bytes": 248576
+        },
+        "parameter_sum": {
+          "calls": 4,
+          "logical_operand_bytes": 266752,
+          "logical_remote_bytes": null,
+          "self_copy_bytes": null
+        },
+        "source_projected_value": {
+          "calls": 4,
+          "logical_operand_bytes": 1998848,
+          "logical_remote_bytes": 7680,
+          "self_copy_bytes": 1991168
+        },
+        "source_projection_adjoint": {
+          "calls": 4,
+          "logical_operand_bytes": 1998848,
+          "logical_remote_bytes": 7680,
+          "self_copy_bytes": 1991168
+        }
+      }
+    }
+  ]
+}

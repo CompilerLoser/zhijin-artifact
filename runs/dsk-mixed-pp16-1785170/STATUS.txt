@@ -1,0 +1,11 @@
+BLOCKED: PP2 x SPMD8 cross-node subgroup execution, job 1785170.
+One 4-node / 16-GPU allocation, 8-minute limit, FP32/eager [CSA4,HCA128].
+Frozen source: runs/dsk-mixed-pp16-source-v1/manifest.json.
+Entry: DSK_SNAPSHOT=$PWD/runs/dsk-mixed-pp16-source-v1 sbatch runs/dsk-mixed-pp16-source-v1/scripts/check_dsk_mixed_pipeline_16.sbatch
+Calibration now uses stage-local rank, stage-group collectives, parameter SUM, local writer; world8 feature dimensions remain legal. No world4 profile reused.
+Allocation nodes: agent-23,49,149,242. Launcher assigns ranks0..3/4..7/8..11/12..15 respectively; stage0 group0..7, stage1 group8..15, P2P peer offset8. Runtime topology assertion completed before calibration, but result mapping was not persisted before failure.
+Failure during first flat recipe count exchange: transport.fetch line35 all_to_all_single, SeqNum3, NumelIn/Out8. Both CSA PG1 and HCA PG2 report ncclRemoteError / NET/IB IBV_WC_RETRY_EXC_ERR(12), vendor_err129 on mlx5_2/3. This is before payload Feature exchange, RMS, backward, numerical validation, or training timing.
+No complete world8 profile/Plan or PASS result produced. Do not claim Feature cross-node correctness. Log shows transport failure; underlying fabric/configuration versus library issue remains unisolated.
+Own job explicitly cancelled after reported asynchronous errors, elapsed2m14s; no retry or scale expansion.
+Changes limited to DSK profiling/PP scripts; shared transport/executor and model math unchanged. No new cache/environment/data.
+Next: resolve NCCL cross-node count-exchange failure on allocated topology, then rerun this fixed entry if separately authorized. No benchmark-only command can yet bypass calibration because no valid world8 Plan exists.

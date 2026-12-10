@@ -1,0 +1,58 @@
+Controlled BLT access-layout example PASS;1785645 COMPLETED37s,4A100/32CPU.
+All4ranks numerical andCPU-vs-runtime access checks PASS;no activehandles.
+Reproduce: sbatch scripts/check_blt_controlled_layout.sbatch
+Manifest workloads/blt/controlled_patch_layout.json (formalsettings unchanged).
+Source runs/blt-controlled-layout-source-v1;cpu_access.json fixed BEFORE GPU.
+
+Samecomplete measurement_4096text/train:00003,N3671/P919/W128/global6.
+Firstpatch1;remaining918lengths multiset459x1+458x7+1x6,sum3671.
+Two predeterminedorders ascending(short_to_long) anddescending(long_to_short).
+No boundary/performance search. SumlengthsN+1,decoder dropfirst causalshift kept.
+Long_to_short ends length1,legitimate emptyencoderlastpatch handled and checked.
+This is CONTROLLED SYNTHETIC PATCH LAYOUT,notrealentropy/representativebenefit.
+
+CPUderive/access andactualrecord send/recvcounts,IDelementcounts,unique source
+rows,querypopulation,forward/pairedreverse applicationsizes agree on everyrank.
+Global fixedreplicated,decoder fixedflat;only encoder flat/grouped varies.
+                  flat remote-source  grouped remote-source  grouped exitrows
+short_to_long             2300                   36                  523
+long_to_short             2299                   24                  525
+Flatpopulation[230,230,230,229]both;grouped[525,131,131,132]then[132,131,131,525].
+Flatremote source byrank:[0,231,1377,692] then[686,1377,236,0].
+Groupedremote source byrank:[0,11,12,13] then[0,7,8,9].
+Deduplicatedsourcerows/rank:
+short flat[230,231,1610,1609],grouped[914,924,924,930];
+long flat[1604,1616,236,229],grouped[918,924,924,926].
+Encoder queryregroup0;grouped outputconversion restoresfixed row boundary.
+
+Applicationforward bytes(source+exit):
+short flat1,177,600+0;grouped18,432+267,776;
+long flat1,177,088+0;grouped12,288+268,800.
+Pairedreverse payload mirrors source+exit rowcounts. RequestIDs totalbytes:
+short flat18,400/grouped4,472;long flat18,392/grouped4,392.
+Eachrank48logicalremotecountbytes perforwardencoder(two world4count exchanges,
+selfslots excluded). ID sizes and splitcounts checked fromactualTransferRecords;
+protocol callcounts are source-derived,not separatelyinstrumented c10dcalltrace.
+Not measured NCCLwiretraffic. Allperrank counts/IDs/source/exit records retained.
+
+Eachencoderstrategy same seed991/newAdamW,twolayouts ascontinuous2updates,
+originalserial reference,all88paramgrad/update,FP32/eps1e-5/originaltolerances.
+Maxlogit1.907349e-6,paramgrad2.980232e-8,update2.384186e-7.
+No newmath/transport/kernel,Chelper/H-Net/DSK changes.
+
+Nooracle samecompiledlocalpolicy (Cross eager),2warmcycles+3windows,10updateseach,
+sameinitialstate/inputsequence;encoderorder alternates bycycle. Same corresponding
+updatecount acrossstrategies;layout1/2 themselves occur at differenttrajectory steps.
+Fullstep includesmetadata,communications,FB,7,191,040BparameterSUM/AdamW.
+Maxrankms(3windows):
+short flat[49.889,49.766,49.445] median49.766;
+short grouped[49.779,49.493,49.557] median49.557;
+long flat[48.963,49.110,48.842] median48.963;
+long grouped[51.494,49.025,49.495] median49.495.
+Keep near-tie/negative result:sourcebytes savings are not a sufficient fullstep
+latency predictor. Exitconversion and query/localsource population differ; no
+single-factor causal timing attribution. No claim tinyshort advantage is robust.
+Allranks1Dynamograph/120calls,graphbreak{},no windowrecapture;privatecache reused.
+No newprofile/MILPsearch/8candidate matrix;oldreplicatedtimes notmixed into speedup.
+Goal evidenced:identicalN/P/text/multiset can have different actual access/workload
+placement;shape alone does not describe perrank work. Formalentropy gap remains.

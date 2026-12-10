@@ -1,0 +1,14 @@
+[
+  {
+    "name": "_c10d_functional::all_gather_into_tensor",
+    "count": 2
+  },
+  {
+    "name": "c10d::allgather_into_tensor_coalesced_",
+    "count": 2
+  },
+  {
+    "name": "nccl:all_gather_into_tensor_coalesced",
+    "count": 2
+  }
+]

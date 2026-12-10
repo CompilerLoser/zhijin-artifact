@@ -1,0 +1,123 @@
+{
+  "source_root": "/opt/cfp-workspace/data/intro_motivation_20261027",
+  "selection": "Controlled short-doc setting:existing measurement first128 policy;select shortest5(length/source-index tie),restore original global order forpack0;pack1 declaredreverse.Samefive documents,not independent datasets.No performance/route filter.",
+  "encoding": "complete UTF-8 uint8,no specials",
+  "domain": {
+    "max_tokens": 16384,
+    "max_doc_bytes": 4096
+  },
+  "settings": [
+    {
+      "name": "measurement_controlled5_0",
+      "split": "measurement",
+      "budget_bytes": 16384,
+      "document_indices": [
+        6,
+        58,
+        62,
+        94,
+        115
+      ],
+      "document_ids": [
+        "train:00009",
+        "train:00070",
+        "train:00076",
+        "train:00116",
+        "train:00142"
+      ],
+      "byte_lengths": [
+        2987,
+        3145,
+        2880,
+        1396,
+        3350
+      ],
+      "text_sha256": [
+        "cb1c13d961045126ae0f94b458ea76f9069a21e26d4239f17ef117f3a4d85350",
+        "1342bfdadc7620a177f416a9791bf0c342ca061f6abbe1841031d26d19904892",
+        "b23c467f155d836f0888831389412c9b791795e4ba7a1165373a6f4e6dc628aa",
+        "5d2ee7c98d109ff625c4a9bcbc7bd11e25ac3e6448fded8defeb87572cd7ed53",
+        "a269ed942b3a02321ef4b9a8b45856c6be8078fc5fa0f2f345f52f41e9e5087e"
+      ],
+      "bytes": 13758,
+      "source_rows": [
+        [
+          464,
+          480
+        ],
+        [
+          4557,
+          4573
+        ],
+        [
+          5103,
+          5122
+        ],
+        [
+          7132,
+          7149
+        ],
+        [
+          8827,
+          8844
+        ]
+      ]
+    },
+    {
+      "name": "measurement_controlled5_1",
+      "split": "measurement",
+      "budget_bytes": 16384,
+      "document_indices": [
+        115,
+        94,
+        62,
+        58,
+        6
+      ],
+      "document_ids": [
+        "train:00142",
+        "train:00116",
+        "train:00076",
+        "train:00070",
+        "train:00009"
+      ],
+      "byte_lengths": [
+        3350,
+        1396,
+        2880,
+        3145,
+        2987
+      ],
+      "text_sha256": [
+        "a269ed942b3a02321ef4b9a8b45856c6be8078fc5fa0f2f345f52f41e9e5087e",
+        "5d2ee7c98d109ff625c4a9bcbc7bd11e25ac3e6448fded8defeb87572cd7ed53",
+        "b23c467f155d836f0888831389412c9b791795e4ba7a1165373a6f4e6dc628aa",
+        "1342bfdadc7620a177f416a9791bf0c342ca061f6abbe1841031d26d19904892",
+        "cb1c13d961045126ae0f94b458ea76f9069a21e26d4239f17ef117f3a4d85350"
+      ],
+      "bytes": 13758,
+      "source_rows": [
+        [
+          8827,
+          8844
+        ],
+        [
+          7132,
+          7149
+        ],
+        [
+          5103,
+          5122
+        ],
+        [
+          4557,
+          4573
+        ],
+        [
+          464,
+          480
+        ]
+      ]
+    }
+  ]
+}

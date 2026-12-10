@@ -1,0 +1,39 @@
+H-Net complete training comparison package, 2026-12-10 (Beijing)
+Remote root: /opt/cfp-workspace/src/cfp_next/experment
+
+Implementation:
+- models/hnet_training.py: one FP32 SUM bucket after all local outer/core VJPs, 21,132 elements/84,528 bytes; local latent torch.compile(dynamic=True, fullgraph=True), no communication/counts/CUDA graph capture; explicit tiny LM memory estimate.
+- models/hnet_reference.py: factored same latent math per document; eager remains available. models/hnet_distributed.py and hnet_lm.py defer core parameter reduction to whole-LM bucket.
+- models/hnet_document.py: MANUAL document-owner oracle, original row byte IDs fetched to document owners; actual embedding/Mamba encoder/core/Mamba decoder; hidden output returned to row boundary, row head/next-byte CE, globally normalized aux, paired restore backward and one parameter bucket. Empty owners participate. Not included in core-only automatic planner.
+- scripts/check_hnet_lm_multi.py and check_hnet_lm_{multi,8}.sbatch; check_hnet_document.py; hnet_lm_calibrate.py and bench_hnet_lm.py; snapshot_hnet.py.
+- No DSK/BLT/baseline/shared transport or workload source modifications in this package.
+
+Frozen PRE-SUBMISSION versions: runs/hnet-versions/{bucket-compile-4,bucket-8,manual-document-4,lm-heldout-bench-4}/manifest.json plus copied small owned source. Execution remained at remote source root, unchanged during respective jobs. No environment/data archived.
+
+Correctness:
+1784966 COMPLETED (4 GPU, compiled local latent): two consecutive settings calibration_4096 [2524,190], measurement_2048 [1396], selected [1333,97] then [696], persistent AdamW. Full logits/global loss/encoder-output gradient/all parameter gradients/update match eager-latent serial oracle using same official IEEE scan and Mamba. Maximum parameter-gradient relative-L2 4.5079028e-6. One compiled graph on each nonempty owner; no graph breaks; second size did not recompile. First combined cold compile+validation 336-343s includes official kernels/oracle; NOT pure compiler or training timing. Validation peak 319,307,776 bytes includes simultaneous serial oracle.
+1784997 COMPLETED (2 nodes/8 GPU, 81s): same two settings, eager latent to isolate cross-node communication and empty owners; maximum parameter-gradient relative-L2 3.7408543e-6. Only one 8-GPU task this package. Results runs/hnet-lm-multi-{1784966,1784997}/rank*.json.
+1785005 COMPLETED (4 GPU, 143s): manual full-document oracle, compiled latent, same two settings and persistent AdamW; logits/loss/all parameter gradients/updates match serial reference. Max gradient relative-L2 2.7045116e-6. One graph per nonempty owner, zero graph breaks/no second-call recompile. Torch _compile.compile_inner cumulative 10.63-10.74s with warm disk cache; nested compiler timer categories overlap and must not be summed. Results runs/hnet-document-1785005/.
+All complete-LM paths use official Mamba2 and official scan, FP32 parameters/optimizer; no Transformer replacement or Python-EMA performance baseline.
+
+Reproduction:
+CFP_HNET_SNAPSHOT=runs/hnet-versions/bucket-compile-4 CFP_HNET_COMPILE=1 sbatch scripts/check_hnet_lm_multi.sbatch
+CFP_HNET_SNAPSHOT=runs/hnet-versions/bucket-8 CFP_HNET_COMPILE=0 sbatch scripts/check_hnet_lm_8.sbatch
+CFP_HNET_SNAPSHOT=runs/hnet-versions/manual-document-4 CFP_HNET_COMPILE=1 CFP_ENTRY=scripts/check_hnet_document.py sbatch --time=00:08:00 scripts/check_hnet_lm_multi.sbatch
+CFP_HNET_SNAPSHOT=runs/hnet-versions/lm-heldout-bench-4 CFP_HNET_COMPILE=1 CFP_ENTRY=scripts/bench_hnet_lm.py sbatch --time=00:12:00 scripts/check_hnet_lm_multi.sbatch
+Read launcher for fixed environment/cache settings. Keep snapshot and source stable during runs; these commands document runs, not requests to repeat them.
+
+Current active own job: 1785010, heldout full-LM benchmark. Calibration uses actual byte embedding+Mamba encoder+Router on calibration-only documents; heldout measurement_4096 is one complete 3669-byte document. Four labels use identical initialization, same compiled latent/official scan/Mamba kernels and optimizer policy, warm one step then 3 windows x 2 steps; planning/calibration separate. The manual document oracle is outside current two-node core planner. Results and next step to be appended after completion.
+Memory: models/hnet_training.lm_budget covers tiny width16/state16 FP32 model, outer activations, latent scores, logits, transport, optimizer and 2GiB reserve at max4096 tokens; distinct from old core-only bound, not general LM memory guarantee. Training-only peak comes from benchmark without serial oracle.
+Storage: shared df 64GiB free before benchmark. Reused official rank caches, copied rank0..3 to private rank4..7 for the single cross-node check (~1.2GiB added). No new environment/data/weights. No root du rescan or unmanaged process actions.
+
+COMPLETED heldout replay 1785010 (4 GPU, 128s):
+- runs/hnet-lm-bench-1785010/{request,plan,result,rank0..3}.json. Fresh calibration 61.936s (includes warmup/compile/solver); Torch compile_inner cumulative 11.04-33.30s by rank, overlapping timer categories not added. One latent graph each rank, no graph breaks and no further graphs through all compared paths.
+- Corrected nonnegative core cost model selected replicated latent + replicated EMA (11 node/local-factor/shared-conversion variables). Estimated calibration core cost 19.3526ms vs grouped/grouped 19.4412ms: essentially tied, not a confident separation. These are core estimates, NOT full-LM step predictions.
+- Heldout true measurement_4096 [3669], same initialization, kernel policy and optimizer; full fwd/back/metadata/communication/parameter bucket/AdamW timed. Max-rank ms/step windows (2 steps each): auto_core [43.804,40.295,38.572], manual_core_grouped [38.845,38.604,38.763], manual_core_replicated [38.149,38.283,38.098], manual_document [30.329,30.256,30.166]. Medians 40.295/38.763/38.149/30.256 ms. Auto and manual replicated are the SAME strategy; their timing difference reveals short-window/order effects. No claim of stable sub-percent ranking or new auto speedup. Manual replicated was slightly faster than grouped on this input, consistent in sign with selection but too close for strong validation.
+- Final global losses after seven total updates: core paths 5.728058815, document oracle 5.728057861; previous full gradient checks are correctness evidence, loss agreement alone is not.
+- Training-only allocated peak maximum across ranks: auto 47,935,488 bytes; grouped core 47,888,896; replicated core 48,167,424; manual document 42,629,632. No simultaneous serial oracle in these measurements. Tiny LM conservative estimate max4096 = 2,806,496,544 bytes incl 2GiB reserve; actual current run below bound, no universal memory guarantee.
+- No new controlled pack was needed; single complete default measurement document retained, no input chosen for a winner. Whole-document oracle lower time suggests current replicated outer stages remain an important opportunity. It is a manual whole-model grouping reference, not an automatic result or fair claim about distributed scaling on many documents.
+
+Handoff: ALL own jobs 1784966/1784997/1785005/1785010 COMPLETED. No active own GPU job or owned background process launched by this package remains. No more 8-GPU checks needed. Next small package: expose full Mamba encoder/core/decoder document identity and outer document-vs-replicated choice to the existing local-factor planner, preserving external row boundary and the verified manual oracle. Avoid another kernel/sweep package. Shared caches remain rank-isolated in huwf/packages/hnet-{inductor,triton-ieee}; no deletion of evidence/shared environment.
+Telemetry note: the legacy outer_parameter_allreduce_elements=13132 field describes outer parameter size, NOT an additional reduction; actual communication is the one root parameter_bucket (84,528 bytes), while nested core bucket is deferred with calls=0.

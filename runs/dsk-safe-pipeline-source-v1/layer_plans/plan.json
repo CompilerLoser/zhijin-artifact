@@ -1,0 +1,593 @@
+{
+  "full": {
+    "selected": {
+      "query": "row",
+      "attention_compression": "feature",
+      "indexer_compression": "feature",
+      "world": 4
+    },
+    "backend": "projected",
+    "ratio": 4,
+    "parameter_elements": 1006414,
+    "parameter_shapes": {
+      "p.attention__compress__bias": [
+        4,
+        64
+      ],
+      "p.attention__compress__gate": [
+        128,
+        64
+      ],
+      "p.attention__compress__kv": [
+        128,
+        64
+      ],
+      "p.attention__compress__norm": [
+        32
+      ],
+      "p.attention__indexer__compress__bias": [
+        4,
+        32
+      ],
+      "p.attention__indexer__compress__gate": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__kv": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__norm": [
+        16
+      ],
+      "p.attention__indexer__q_up": [
+        64,
+        128
+      ],
+      "p.attention__indexer__weights": [
+        128,
+        8
+      ],
+      "p.attention__out_a": [
+        2,
+        128,
+        64
+      ],
+      "p.attention__out_b": [
+        128,
+        128
+      ],
+      "p.attention__q_down": [
+        128,
+        64
+      ],
+      "p.attention__q_norm": [
+        64
+      ],
+      "p.attention__q_up": [
+        64,
+        256
+      ],
+      "p.attention__sink": [
+        8
+      ],
+      "p.attention__window_kv": [
+        128,
+        32
+      ],
+      "p.attention__window_norm": [
+        32
+      ],
+      "p.attn_norm": [
+        128
+      ],
+      "p.ffn_norm": [
+        128
+      ],
+      "p.hc_attn__base": [
+        24
+      ],
+      "p.hc_attn__fn": [
+        512,
+        24
+      ],
+      "p.hc_attn__scale": [
+        3
+      ],
+      "p.hc_ffn__base": [
+        24
+      ],
+      "p.hc_ffn__fn": [
+        512,
+        24
+      ],
+      "p.hc_ffn__scale": [
+        3
+      ],
+      "p.moe__experts__down": [
+        8,
+        256,
+        128
+      ],
+      "p.moe__experts__gate": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__experts__up": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__gate": [
+        128,
+        8
+      ],
+      "p.moe__shared__down": [
+        256,
+        128
+      ],
+      "p.moe__shared__gate": [
+        128,
+        256
+      ],
+      "p.moe__shared__up": [
+        128,
+        256
+      ]
+    },
+    "identity": {
+      "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+      "world": 4,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+      "kernel": "FP32 eager full-layer YaRN"
+    },
+    "flat_only": false,
+    "allowed": {
+      "attention": [
+        "flat",
+        "grouped",
+        "feature"
+      ],
+      "indexer": [
+        "flat",
+        "grouped",
+        "feature"
+      ]
+    },
+    "analysis": {
+      "relation": {
+        "kind": "bounded_offset",
+        "anchor": "ends",
+        "offset": [
+          -7,
+          0
+        ],
+        "expression": "ends[:, None, None] - (branches[None, :, None] + 1) * 4 + 1 + torch.arange(4, device=device)[None, None]",
+        "validity": "(pos[ends, None] >= (branches[None] + 1) * 4 - 1).expand(-1, -1)",
+        "assumptions": [
+          "anchor is a nonnegative token index",
+          "original validity mask retained",
+          "source clipping min=0"
+        ],
+        "propagation": "Compressor softmax/reduction only over window positions; no cross-output-row interaction",
+        "grouping_rule": "interval(anchor, ceil(total_source_rows/world_size))",
+        "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-hca-mixed-source-v1/models/dsk_compress.py",
+        "supported_scope": "this affine indexed compressor; unsupported expressions reject grouping"
+      },
+      "projection": "pointwise kv/gate projection preserves source token/document identity; placed once on original row owner for every candidate",
+      "candidates": {
+        "attention": [
+          "flat",
+          "grouped",
+          "feature"
+        ],
+        "indexer": [
+          "flat",
+          "grouped",
+          "feature"
+        ]
+      },
+      "feature_obligations": [
+        "dimension divides stage SPMD width",
+        "each rotary pair local",
+        "use actual layer YaRN frequency and end_position-3",
+        "cross-feature RMS statistic and adjoint SUM"
+      ],
+      "query_domain": [
+        "row"
+      ],
+      "output": "replicated valid KV bank shared by all local consumers",
+      "indexer_source": "input detached; projection parameters remain differentiable"
+    },
+    "variables": [
+      "x_query_row",
+      "y_shared_metadata",
+      "y_parameter_update",
+      "x_attention_flat",
+      "z_attention_row_flat",
+      "y_attention_flat_bank",
+      "x_attention_grouped",
+      "z_attention_row_grouped",
+      "y_attention_grouped_bank",
+      "x_attention_feature",
+      "z_attention_row_feature",
+      "y_attention_feature_bank",
+      "x_indexer_flat",
+      "z_indexer_row_flat",
+      "y_indexer_flat_bank",
+      "x_indexer_grouped",
+      "z_indexer_row_grouped",
+      "y_indexer_grouped_bank",
+      "x_indexer_feature",
+      "z_indexer_row_feature",
+      "y_indexer_feature_bank"
+    ],
+    "selected_variables": [
+      "x_attention_feature",
+      "x_indexer_feature",
+      "x_query_row",
+      "y_attention_feature_bank",
+      "y_indexer_feature_bank",
+      "y_parameter_update",
+      "y_shared_metadata",
+      "z_attention_row_feature",
+      "z_indexer_row_feature"
+    ],
+    "costs": {
+      "x_query_row": 0.0,
+      "y_shared_metadata": 0.6823534965515137,
+      "y_parameter_update": 1.7988239526748657,
+      "x_attention_flat": 5.1202991008758545,
+      "z_attention_row_flat": 0.0,
+      "y_attention_flat_bank": 1.0102078914642334,
+      "x_attention_grouped": 4.670137166976929,
+      "z_attention_row_grouped": 0.0,
+      "y_attention_grouped_bank": 1.00746750831604,
+      "x_attention_feature": 4.607770621776581,
+      "z_attention_row_feature": 0.0,
+      "y_attention_feature_bank": 0.8546183705329895,
+      "x_indexer_flat": 4.669043302536011,
+      "z_indexer_row_flat": 0.0,
+      "y_indexer_flat_bank": 1.0072672367095947,
+      "x_indexer_grouped": 4.620751142501831,
+      "z_indexer_row_grouped": 0.0,
+      "y_indexer_grouped_bank": 1.0018270015716553,
+      "x_indexer_feature": 5.031876742839813,
+      "z_indexer_row_feature": 0.0,
+      "y_indexer_feature_bank": 0.390001118183136
+    },
+    "estimated_selected_scope_ms": 13.365444302558899,
+    "oracle": [
+      {
+        "attention": "flat",
+        "indexer": "flat",
+        "ms": 14.287994980812073
+      },
+      {
+        "attention": "flat",
+        "indexer": "grouped",
+        "ms": 14.234262585639954
+      },
+      {
+        "attention": "flat",
+        "indexer": "feature",
+        "ms": 14.033562302589417
+      },
+      {
+        "attention": "grouped",
+        "indexer": "flat",
+        "ms": 13.835092663764954
+      },
+      {
+        "attention": "grouped",
+        "indexer": "grouped",
+        "ms": 13.781360268592834
+      },
+      {
+        "attention": "grouped",
+        "indexer": "feature",
+        "ms": 13.580659985542297
+      },
+      {
+        "attention": "feature",
+        "indexer": "flat",
+        "ms": 13.619876980781555
+      },
+      {
+        "attention": "feature",
+        "indexer": "grouped",
+        "ms": 13.566144585609436
+      },
+      {
+        "attention": "feature",
+        "indexer": "feature",
+        "ms": 13.365444302558899
+      }
+    ],
+    "memory_bound_bytes": 5669349824,
+    "scope": "row-query projected compression choices; both chains choose jointly with fixed local query factors and shared banks/metadata. Noncompression decoder compute is candidate-invariant and excluded from cost; not whole-layer latency prediction.",
+    "limitations": "short empirical real-length calibration; bank cost subtracted from total and clamped nonnegative when noisy; no ranking guarantee. Old source backend profile incompatible."
+  },
+  "flat_only": {
+    "selected": {
+      "query": "row",
+      "attention_compression": "feature",
+      "indexer_compression": "feature",
+      "world": 4
+    },
+    "backend": "projected",
+    "ratio": 4,
+    "parameter_elements": 1006414,
+    "parameter_shapes": {
+      "p.attention__compress__bias": [
+        4,
+        64
+      ],
+      "p.attention__compress__gate": [
+        128,
+        64
+      ],
+      "p.attention__compress__kv": [
+        128,
+        64
+      ],
+      "p.attention__compress__norm": [
+        32
+      ],
+      "p.attention__indexer__compress__bias": [
+        4,
+        32
+      ],
+      "p.attention__indexer__compress__gate": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__kv": [
+        128,
+        32
+      ],
+      "p.attention__indexer__compress__norm": [
+        16
+      ],
+      "p.attention__indexer__q_up": [
+        64,
+        128
+      ],
+      "p.attention__indexer__weights": [
+        128,
+        8
+      ],
+      "p.attention__out_a": [
+        2,
+        128,
+        64
+      ],
+      "p.attention__out_b": [
+        128,
+        128
+      ],
+      "p.attention__q_down": [
+        128,
+        64
+      ],
+      "p.attention__q_norm": [
+        64
+      ],
+      "p.attention__q_up": [
+        64,
+        256
+      ],
+      "p.attention__sink": [
+        8
+      ],
+      "p.attention__window_kv": [
+        128,
+        32
+      ],
+      "p.attention__window_norm": [
+        32
+      ],
+      "p.attn_norm": [
+        128
+      ],
+      "p.ffn_norm": [
+        128
+      ],
+      "p.hc_attn__base": [
+        24
+      ],
+      "p.hc_attn__fn": [
+        512,
+        24
+      ],
+      "p.hc_attn__scale": [
+        3
+      ],
+      "p.hc_ffn__base": [
+        24
+      ],
+      "p.hc_ffn__fn": [
+        512,
+        24
+      ],
+      "p.hc_ffn__scale": [
+        3
+      ],
+      "p.moe__experts__down": [
+        8,
+        256,
+        128
+      ],
+      "p.moe__experts__gate": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__experts__up": [
+        8,
+        128,
+        256
+      ],
+      "p.moe__gate": [
+        128,
+        8
+      ],
+      "p.moe__shared__down": [
+        256,
+        128
+      ],
+      "p.moe__shared__gate": [
+        128,
+        256
+      ],
+      "p.moe__shared__up": [
+        128,
+        256
+      ]
+    },
+    "identity": {
+      "configuration_sha256": "7f0f88488d9656826c38023d1022ccf34999ed1ea41d0be16395d8f6e48bb856",
+      "world": 4,
+      "compute_dtype": "float32",
+      "width": 128,
+      "head_dim": 32,
+      "index_dim": 16,
+      "input_row_width": 512,
+      "recipe": "dsk-csa4-rowowner-projection-feature-bank-v1",
+      "kernel": "FP32 eager full-layer YaRN"
+    },
+    "flat_only": true,
+    "allowed": {
+      "attention": [
+        "flat",
+        "feature"
+      ],
+      "indexer": [
+        "flat",
+        "feature"
+      ]
+    },
+    "analysis": {
+      "relation": {
+        "kind": "bounded_offset",
+        "anchor": "ends",
+        "offset": [
+          -7,
+          0
+        ],
+        "expression": "ends[:, None, None] - (branches[None, :, None] + 1) * 4 + 1 + torch.arange(4, device=device)[None, None]",
+        "validity": "(pos[ends, None] >= (branches[None] + 1) * 4 - 1).expand(-1, -1)",
+        "assumptions": [
+          "anchor is a nonnegative token index",
+          "original validity mask retained",
+          "source clipping min=0"
+        ],
+        "propagation": "Compressor softmax/reduction only over window positions; no cross-output-row interaction",
+        "grouping_rule": "interval(anchor, ceil(total_source_rows/world_size))",
+        "source": "/opt/cfp-workspace/src/cfp_next/experment/runs/dsk-hca-mixed-source-v1/models/dsk_compress.py",
+        "supported_scope": "this affine indexed compressor; unsupported expressions reject grouping"
+      },
+      "projection": "pointwise kv/gate projection preserves source token/document identity; placed once on original row owner for every candidate",
+      "candidates": {
+        "attention": [
+          "flat",
+          "grouped",
+          "feature"
+        ],
+        "indexer": [
+          "flat",
+          "grouped",
+          "feature"
+        ]
+      },
+      "feature_obligations": [
+        "dimension divides stage SPMD width",
+        "each rotary pair local",
+        "use actual layer YaRN frequency and end_position-3",
+        "cross-feature RMS statistic and adjoint SUM"
+      ],
+      "query_domain": [
+        "row"
+      ],
+      "output": "replicated valid KV bank shared by all local consumers",
+      "indexer_source": "input detached; projection parameters remain differentiable"
+    },
+    "variables": [
+      "x_query_row",
+      "y_shared_metadata",
+      "y_parameter_update",
+      "x_attention_flat",
+      "z_attention_row_flat",
+      "y_attention_flat_bank",
+      "x_attention_feature",
+      "z_attention_row_feature",
+      "y_attention_feature_bank",
+      "x_indexer_flat",
+      "z_indexer_row_flat",
+      "y_indexer_flat_bank",
+      "x_indexer_feature",
+      "z_indexer_row_feature",
+      "y_indexer_feature_bank"
+    ],
+    "selected_variables": [
+      "x_attention_feature",
+      "x_indexer_feature",
+      "x_query_row",
+      "y_attention_feature_bank",
+      "y_indexer_feature_bank",
+      "y_parameter_update",
+      "y_shared_metadata",
+      "z_attention_row_feature",
+      "z_indexer_row_feature"
+    ],
+    "costs": {
+      "x_query_row": 0.0,
+      "y_shared_metadata": 0.6823534965515137,
+      "y_parameter_update": 1.7988239526748657,
+      "x_attention_flat": 5.1202991008758545,
+      "z_attention_row_flat": 0.0,
+      "y_attention_flat_bank": 1.0102078914642334,
+      "x_attention_feature": 4.607770621776581,
+      "z_attention_row_feature": 0.0,
+      "y_attention_feature_bank": 0.8546183705329895,
+      "x_indexer_flat": 4.669043302536011,
+      "z_indexer_row_flat": 0.0,
+      "y_indexer_flat_bank": 1.0072672367095947,
+      "x_indexer_feature": 5.031876742839813,
+      "z_indexer_row_feature": 0.0,
+      "y_indexer_feature_bank": 0.390001118183136
+    },
+    "estimated_selected_scope_ms": 13.365444302558899,
+    "oracle": [
+      {
+        "attention": "flat",
+        "indexer": "flat",
+        "ms": 14.287994980812073
+      },
+      {
+        "attention": "flat",
+        "indexer": "feature",
+        "ms": 14.033562302589417
+      },
+      {
+        "attention": "feature",
+        "indexer": "flat",
+        "ms": 13.619876980781555
+      },
+      {
+        "attention": "feature",
+        "indexer": "feature",
+        "ms": 13.365444302558899
+      }
+    ],
+    "memory_bound_bytes": 5669349824,
+    "scope": "row-query projected compression choices; both chains choose jointly with fixed local query factors and shared banks/metadata. Noncompression decoder compute is candidate-invariant and excluded from cost; not whole-layer latency prediction.",
+    "limitations": "short empirical real-length calibration; bank cost subtracted from total and clamped nonnegative when noisy; no ranking guarantee. Old source backend profile incompatible."
+  }
+}

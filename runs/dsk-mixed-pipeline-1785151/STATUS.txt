@@ -1,0 +1,36 @@
+STATUS: COMPLETE — projected[CSA4,HCA128] PP2 x SPMD4, 2026-12-10 Beijing
+Remote root /opt/cfp-workspace/src/cfp_next/experment
+1785151 COMPLETED56s, one2node/8GPU allocation, no retries or active owned job/PID.
+
+Actual topology: stage0 ranks0..3 on cluster-node; stage1 ranks4..7 on cluster-node. Pairs0<->4,1<->5,2<->6,3<->7.
+Copied1785141 per-layer calibration Plans/profile identities into executable snapshot layer_plans/. Runtime checks ratio, configuration hash and stage width4. CSA Feature/Feature; HCA Feature/none. This is per-layer choice plus FIXED PP, not global/cross-layer/pipeline planning.
+Feature column ownership, RMS statistics/adjoints, banks and reverse collectives use their own4-rank stage group. Exactly one parameter SUM per stage:70,217,016 bytes on[0,1,2,3],70,138,124 on[4,5,6,7]. No outer world parameter SUM. World scalar loss/max-time/status collectives are diagnostics only.
+CSA KL summed across both microbatches /1722 totaltokens; HCA KL0 and no Indexer. CE sum/1718 validtargets. FP32/eager/dropout0/AdamW1e-4 eps1e-8 and original rtol1e-3 atol2e-5. Independent two steps, no state alignment.
+Validation eight PASS; stage0 peak live records2 with different320/541-equivalent global-row batch sizes (actual stage-SPMD4 local160/271 or269), stage1 one. All stage input/parameter gradients, parameter updates, logits/loss and routes checked. KV/MoE mismatches0.
+Max gradient abs9.31323e-8; near-zero worstrelative1.77751e-4 is hc_head_base (norm1.98936e-6, abs2.36412e-10). Update maxabs4.14997e-6, logits9.56655e-6, loss9.53674e-7. Raw near-zero data preserved.
+
+Same job then exited ALL validation processes, releasing oracle/optimizer/audit/tensors, and launched actual DSK_BENCH_ONLY=1 processes with fresh seed-initialized stage models. No serial oracle was created in that subrun. This is not continuation of validation optimizer state. Within training subrun the two data pairs run sequentially with persistent optimizer state.
+Each pair2 warm +3 windows x4 complete optimizer steps, each step2 variable microbatches. No truncation/padding or new dataset.
+Small pair640/1082:1722 tokens/1718 validtargets; max-rank window means217.1042,172.9353,173.4762ms/step (median173.4762). Keep first-window variation.
+Large pair3896/3947:7843 tokens/7837 validtargets;252.2521,241.9683,241.9020ms/step (median241.9683).
+Both satisfy existing per-MB max4096 and conservative stage budget; large stage1 bound37,816,313,952 bytes fits device. New full-pack diagnosis is not a separately serial-validated training trajectory.
+Small stage0/1 max allocated384,989,696 /876,311,552 bytes; reserved476,053,504 /1,262,485,504.
+Large stage0/1 max allocated425,741,312 /2,395,781,632; reserved538,968,064 /5,477,761,024.
+Window-end allocated constant within each pair on each stage. Every completed step asserts no live core/row record, empties stage0 record/packet dictionaries, and completes/drops stage1 sends; completed_records_and_packets=0 in each pair result. No expensive memory trace.
+All timings prototype diagnostics only; no scaling ratio, cross-configuration speedup or demonstrated overlap. Original unbatched P2P and deprecated collective-name warnings retained.
+
+Files:
+cfp/runtime/dsk_pipeline.py handles HCA causal-bank audit and stage ratio/group records.
+scripts/check_dsk_pipeline.py adds explicit DSK_RATIOS=4,128 / DSK_BACKEND=projected, selected Plan identity checking, validation-only and two-pair bench modes. Defaults4,4/source remain compatible.
+scripts/dsk_pipeline_inputs.py only loads the two existing complete-document pairs and computes stage memory bound.
+scripts/check_dsk_mixed_pipeline_8.sbatch executes validation then bench-only subprocess phases; snapshot helper freezes actual runtime/vendor/input loader and copied Plans.
+common transport/executor, model numerical kernels, H-Net/BLT/baselines unchanged this package.
+
+Version: runs/dsk-mixed-pipeline-source-v1/manifest.json, executed FROM fixed snapshot. Evidence runs/dsk-mixed-pipeline-1785151/{validation,training}/rank0..7.json + summary.json + slurm.log.
+Full command:
+DSK_SNAPSHOT=$PWD/runs/dsk-mixed-pipeline-source-v1 sbatch scripts/check_dsk_mixed_pipeline_8.sbatch
+No-oracle only:
+DSK_SNAPSHOT=$PWD/runs/dsk-mixed-pipeline-source-v1 DSK_ONLY_BENCH=1 sbatch scripts/check_dsk_mixed_pipeline_8.sbatch
+The benchmark body and DSK_BENCH_ONLY mode were actually executed in1785151; DSK_ONLY_BENCH simply skips the preceding validation launch. Source input/Plan choices remain fixed as tested.
+No compile, wider model, new environment/data/weights or whole-root scan. Hand back this combined §6 path; no further jobs scheduled.
+

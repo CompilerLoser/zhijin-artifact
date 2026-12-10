@@ -1,0 +1,36 @@
+DSK optional ordered bank — 2026-12-10
+Job 1785782 COMPLETED (21 s), four ranks PASS, FP32/eager, research width128/head_dim32.
+Frozen source: runs/dsk-ordered-bank-source-v3-valid-id-proof
+Entry: scripts/check_dsk_ordered_bank.sbatch -> scripts/check_dsk_ordered_bank.py
+Runtime: cfp/runtime/dsk_ordered_bank.py; opt-in bank_policy=ordered in dsk_projected.py / dsk_projected_hca.py.
+Legacy is still default. Feature recipe unchanged. New identity dsk-ordered-bank-v1; old profiles unchanged. Automatic Plan/profile integration PENDING.
+
+Reference alignment:
+Original CSA reference includes invalid capacity slots. Select reference rows by their actual valid end IDs (end < N), then assert exact equality with runtime end IDs and doc-relative rotary positions/frequencies; no prefix truncation and no reference mathematics change.
+640-token [582,58]: 160 capacity slots,159 valid; 1082-token [475,607]:270 slots,269 valid.
+CPU mapping proof: ../dsk-ordered-bank-1785752/cpu-reference-map.json.
+1785752 FAILED (23 s) at the former harness shape mismatch; its source/log/status retained. 1785782 is the sole authorized corrected GPU continuation.
+
+Validated scope: compression subgraph only, row-sharded normalized source -> replicated KV bank.
+CSA4 and HCA128: flat then grouped over the two variable-length packs, output/input gradient/four compression parameter gradients and two independent AdamW updates (lr1e-4,eps1e-8,original tolerances).
+Additional HCA grouped475: three output rows distributed [0,1,1,1]; empty-output rank0 still supplies119 source rows. No Adam update for that extra case.
+Four-rank184 checks PASS: output max abs4.7684e-7; gradient max abs5.9605e-8, max relative-L2 2.7129e-7; update max abs5.9605e-8, max relative-L2 8.7175e-7.
+CPU Gloo helper additionally checked global-empty banks (not a new GPU full-model claim).
+No complete decoder/LM or new automatic Plan validated here.
+
+Recipe:
+Known monotone owner counts and contiguous local output rows, checked per invocation.
+One native variable-split all_to_all_single forward replicates local rows in sender/global-index order; one reverse all_to_all_single returns consumer contributions, followed by local SUM. No count/ID exchange or fixed padding; empty owners participate.
+For8172-token calibration: CSA K2041, HCA K61. Total non-self payload per direction = K*32*4*(4-1):783744 /23424 bytes. Actual per-rank splits/bytes recorded in rank JSON. These are logical tensor payload, not physical NIC/header bytes.
+Legacy bank:3 forward collectives (2 count/ID) +1 backward full-bank SUM; ordered:1 forward+1 backward values collective. Feature unchanged.
+
+Short matched compression F+B diagnostics (ms median;3 warm+3 samples):
+                   legacy   ordered
+CSA4 flat           6.981     7.277
+CSA4 grouped        6.843     7.527
+HCA128 flat         6.036     5.608
+HCA128 grouped      6.013     5.528
+Same8172-token calibration document pack, source->replicated-bank boundary, projection/pooling/bank/paired reverse and parameter SUM; no AdamW in timed window. Includes per-invocation host metadata conversions/checks and local backward SUM.
+CSA slower/HCA modestly faster in this short diagnostic. No stable speedup, strategy winner, full-LM or scaling conclusion; no comparison with differently instrumented historical Feature timings.
+
+Terminal handles:1785752 FAILED;1785782 COMPLETED; CPU helper/reference checks exited. No active process/job belonging to this package. No further GPU run.

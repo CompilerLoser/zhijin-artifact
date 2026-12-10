@@ -1,0 +1,20 @@
+{
+  "objective": 20000000008302.02,
+  "status": 1,
+  "memory_budget": -1.0,
+  "high_nodes": [],
+  "high_edges": [
+    {
+      "edge": 1,
+      "source": 14,
+      "target": 16,
+      "cost": 10000000000000.0
+    },
+    {
+      "edge": 68,
+      "source": 39,
+      "target": 41,
+      "cost": 10000000000000.0
+    }
+  ]
+}

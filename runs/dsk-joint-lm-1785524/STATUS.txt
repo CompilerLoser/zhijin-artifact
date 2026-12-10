@@ -1,0 +1,16 @@
+PASS: joint CSA Plan consumed by single-stage[CSA4,HCA128] LM.
+Job1785524 COMPLETED37s,4GPU FP32/eager/eps1e-8, original thresholds. Prior1785505 failed before model execution at loader identity guard (HCA ratio128 compared to baseCSA config); v1/log retained, one exact per-layer config repair verified CPU before retry.
+cfp/runtime/dsk_lm.py accepts replicated query ONLY for default-world(group=None), ratio4 CSA, projected backend. HCA row and all subgroup row restrictions remain. Each layer external row->row; reverse crosslayer VJP fixed; core gradient_mode=none, outer single full-parameter SUM.
+Manual CSA replicatedFeature/Feature +HCA rowFeature:640/1082 complete packs,2independent continuous AdamW steps, full serial reference comparisons all4rankPASS. Allparams gradient/update, logits/loss/KL, both boundary gradients/routes tested. Then actual automatic Plan(rowFeature/Feature CSA +rowFeature HCA) one heldout640 optimizer step passes.
+Max logits abs1.2964e-6, inputgrad abs6.4028e-9 relativeL2 2.1675e-6, paramgrad abs7.4506e-8, update abs2.3644e-6, loss abs9.5367e-7. Allroutes0.
+Every case outerSUM1, percoreSUM[0,0], bucket140355140bytes; replica_record=None, compression invocations cleared, paired_records_remaining0. No extra world multiplier.
+New scripts/dsk_lm_plans.py validates per-layer configuration hash/dtype/world/kernel/recipe, ratio128 HCArow and legal CSAquery. Plan source hashes recorded, no token hash whitelist.
+train_dsk_research.py accepts --csa-plan/--hca-plan; fresh independent no-oracle process actually ran automatic jointCSA+HCA paths on3896/3947 alternating packs:1warm+3single-step windows,4updates. Times205.9/174.8/176.6ms are only prototype diagnostics. No audit/oracle model retained in that process.
+models/dsk_lm.py budget(plans=...) adds full-token replicated entry/normalized buffers and full queryxKV score workspace without dividing byworld. Atmax4096: row baseline26,657,763,872bytes; replicatedCSA extra4,395,630,592, total31,053,394,464bytes. Vocab/head budget counted once; generic existing core margin retained conservatively. This is configured upper estimate, not generic memory guarantee.
+Joint solver analysis now explicitly query_domain[row,replicated], trusted local projection/shared-entry/pairedVJP semantics. Old row-only analysis unchanged. Re-solved prior1785476 profile onCPU, no reprofile; new Plan shows corrected analysis. Scope CSA-internal query/compression joint, independent HCArow plan; NOT crosslayer/global mesh optimization.
+Frozen tested source runs/dsk-joint-lm-source-v2-layer-config/manifest.json, projectvendor/dsk. Old row LM/PP/DP entries/snapshots unchanged except compatible optional LM gate/budget inputs; no common transport/HNet/BLT changes.
+Shortest tested chain:
+DSK_SNAPSHOT=$PWD/runs/dsk-joint-lm-source-v2-layer-config sbatch runs/dsk-joint-lm-source-v2-layer-config/scripts/check_dsk_joint_lm.sbatch
+Within an existing4GPU allocation, no-oracle entry:
+PYTHONPATH=$DSK_SNAPSHOT:$PWD python -m torch.distributed.run --standalone --nproc_per_node=4 $DSK_SNAPSHOT/scripts/train_dsk_research.py --mode full --csa-plan $DSK_SNAPSHOT/layer_plans/plan.json --hca-plan $DSK_SNAPSHOT/layer_plans/hca-plan.json --output <output-directory>
+Evidence rank0..3.json and training/rank0..3.json,slurm.log. No active owned jobs/processes.

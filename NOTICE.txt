@@ -1,0 +1,21 @@
+CFP research review snapshot, evidence cutoff 2026-12-10.
+
+This publication does not select a new project-wide license for CFP-authored
+code or manuscript text. Third-party material retains its supplied license
+and attribution; those licenses do not automatically apply to other files.
+
+Included upstream reference/dependency notices:
+- materials/dsk/LICENSE and source metadata: DeepSeek reference material.
+- materials/hnet/LICENSE and SOURCE.json: H-Net reference material.
+- materials/blt/LICENSE and SOURCE.json: BLT reference material.
+- third_party/mamba/LICENSE and SOURCE.json: pinned Mamba numerical modules.
+- third_party/python_deps/einops-0.8.1.dist-info/licenses/LICENSE: einops.
+
+vendor/dsk contains project-local research numerical source, with provenance
+recorded in vendor/dsk/SOURCE.json; it is not represented as an unmodified
+release of an entire upstream model package.
+
+Deployment paths and private host/account identifiers were normalized in the
+public export. PUBLIC_MANIFEST.json records original and public file hashes.
+Model weights, corpus archives, credentials, original chat transcripts and
+raw cluster operational logs are outside this publication.

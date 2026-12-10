@@ -1,0 +1,2 @@
+default exit=0
+socket exit=124
